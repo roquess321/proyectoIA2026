@@ -1,0 +1,127 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{Copiloto Acad\'emico FIUNA: Predicci\'on Temprana y Secuencial del Rendimiento Estudiantil Mediante Ensambles Temporales, Redes LSTM y Agentes LLM}
+
+\author{
+\IEEEauthorblockN{Roque Andres B. Suarez Souza}
+\IEEEauthorblockA{Facultad de Ingenier\'ia (FIUNA)\\Universidad Nacional de Asunci\'on\\C.I.: 4529546 -- suarezroque@fiuna.edu.py}
+\and
+\IEEEauthorblockN{Esteban David Arevalo Jara}
+\IEEEauthorblockA{Facultad de Ingenier\'ia (FIUNA)\\Universidad Nacional de Asunci\'on\\C.I.: 4662170 -- Ingenier\'ia Mecatr\'onica}
+}
+
+\maketitle
+
+\begin{abstract}
+La alta tasa de reprobaci\'on en asignaturas filtro de ingenier\'ia exige herramientas predictivas capaces de anticipar el riesgo acad\'emico antes de finalizar el semestre. Este trabajo presenta el dise\~no, optimizaci\'on y despliegue en producci\'on del Copiloto Acad\'emico FIUNA. Sobre 64295 registros institucionales se aplic\'o deduplicaci\'on estricta ignorando identificadores sint\'eticos, obteniendo 29687 registros \'unicos en 326 asignaturas y eliminando 34608 clones responsables de fuga de datos. Se generaron cinco atributos de trayectoria y un tensor secuencial normalizado para evaluar Regresi\'on Log\'istica, \'Arbol de Decisi\'on, Random Forest, Gradient Boosting multi-hito y la red recurrente AcademicLSTM en PyTorch (13857 par\'ametros entrenables). Con GridSearchCV (5-fold) sobre registros \'unicos de Est\'atica (N=853) se alcanz\'o 0,9314 AUC-ROC en validaci\'on (Random Forest) y 0,9296 (Gradient Boosting), mientras que en cohorte base (N=1.798) Gradient Boosting Hito 3 logr\'o 0,9816 AUC-ROC y 3,76\% de falsos positivos. El sistema se integra con Google Gemini mediante Function Calling, scraper Playwright SSE y despliegue h\'ibrido Vercel--Cloudflare.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Miner\'ia de Datos Educativos, Aprendizaje Autom\'atico, Series Temporales, LSTM, GridSearchCV, Data Leakage, Agentes LLM.
+\end{IEEEkeywords}
+
+\section{Introducci\'on}
+En la Facultad de Ingenier\'ia de la Universidad Nacional de Asunci\'on (FIUNA), materias filtro como \textit{Est\'atica} presentan una tasa de aprobaci\'on deduplicada de 30.48\% (260 aprobados frente a 593 no aprobados). Los enfoques est\'aticos tradicionales de miner\'ia de datos educativos~\cite{romero2020,baker2014} exigen contar con todas las notas al final del curso, impidiendo alertas tempranas tras el primer parcial. Este proyecto articula ensambles cl\'asicos~\cite{breiman2001,friedman2001}, redes recurrentes LSTM~\cite{hochreiter1997}, m\'etricas robustas frente a desbalance~\cite{fawcett2006} y agentes LLM con \textit{Function Calling}~\cite{gemini_fc} dentro de una aplicaci\'on web moderna~\cite{fastapi,svelte5,playwright}.
+
+\section{Metodolog\'ia y Dise\~no Experimental}
+\subsection{Preprocesamiento y Prevenci\'on de Data Leakage}
+Se eliminaron 34608 filas duplicadas ignorando \texttt{ALUMNO\_ID} antes de la partici\'on estratificada 75/25 ($N_{train}=639$, $N_{test}=214$), consolidando \texttt{dataset\_fiuna\_compact.csv} (29687 filas, 1,12 MB).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig1_eda_distribucion.png}
+\caption{Perfil de calificaciones en Est\'atica deduplicada e impacto de la eliminaci\'on de clones sint\'eticos.}
+\label{fig:eda}
+\end{figure}
+
+\subsection{Features Generados}
+Se generaron cinco caracter\'isticas de entrada: (1) unificaci\'on experimental $\mathrm{TP}_{\mathrm{unif}}$ consolidando \texttt{Lab.} cuando \texttt{TPLab.=0}; (2) $\Delta_{TP,P1}=\mathrm{TP}_{\mathrm{unif}}-P1$; (3) promedio intermedio $\bar{x}_{12}=(P1+\mathrm{TP}_{\mathrm{unif}})/2$; (4) pendiente $\Delta_{P2,P1}=P2-P1$; y (5) promedio de proceso $\bar{x}_{\mathrm{proc}}=(P1+P2+\mathrm{TP}_{\mathrm{unif}})/3$, junto al tensor secuencial $\mathbf{x}_t=[s_t/100,\bar{s}_{1:t}/100,(s_t-s_{t-1})/100,t/3]$ para \textit{AcademicLSTM}.
+
+\subsection{Optimizaci\'on GridSearchCV y Modelos}
+Se compararon cinco paradigmas: Regresi\'on Log\'istica (+StandardScaler), \'Arbol de Decisi\'on, Random Forest, Gradient Boosting multi-hito y \textit{AcademicLSTM} (13857 par\'ametros, 2 capas LSTM ocultas de 32 unidades, p\'erdida ponderada $0.25 L_{H1}+0.35 L_{H2}+0.40 L_{H3}$ con \texttt{BCEWithLogitsLoss(pos\_weight)}). La b\'usqueda de hiperpar\'ametros emple\'o \texttt{GridSearchCV} (5-fold) evaluando AUC-ROC, F1, Exactitud, FPR y RMSE.
+
+\section{Arquitectura Full-Stack y Agente LLM}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig2_arquitectura_ieee.png}
+\caption{Arquitectura cliente-servidor publicada en producci\'on (Vercel + Cloudflare Tunnel + FastAPI + Gemini + ML/LSTM).}
+\label{fig:arch}
+\end{figure}
+
+El sistema protege credenciales en \texttt{backend/.env}, cifra cuentas con PBKDF2-HMAC-SHA256, impide doble registro por c\'edula (\texttt{409 Conflict}) y ofrece eliminaci\'on total certificada (\texttt{POST /api/auth/delete-data}).
+
+\section{Resultados Experimentales}
+\begin{table*}[htbp]
+\caption{Resultados de GridSearchCV (5-Fold) vs. Modelos Base sobre Est\'atica Deduplicada}
+\label{tab:grid}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Modelo & CV AUC (5-f) & Test AUC & Test Acc. & Test F1 & Test FPR & Test RMSE \\
+\midrule
+Reg. Log\'istica (Base / \'Opt.) & 0,9242 & 0.8872 / 0.8878 & 86.45\% / 86.45\% & 0.7883 / 0.7820 & 12.08\% / 10.74\% & 0.3300 / 0.3331 \\
+\'Arbol Decisi\'on (Base / \'Opt.) & 0,9134 & 0.7480 / 0.8602 & 78.50\% / 80.84\% & 0.6462 / 0.7248 & 15.44\% / 20.13\% & 0.4596 / 0.3853 \\
+Random Forest (Base / \'Opt.) & \textbf{0,9314} & 0.8997 / \textbf{0.9121} & 83.18\% / 84.58\% & 0.7353 / \textbf{0.7724} & 14.09\% / 16.11\% & 0.3402 / 0.3473 \\
+GB Hito 3 (Base / \'Opt.) & 0,9296 & 0.9060 / 0.9029 & 85.05\% / 84.58\% & 0.7576 / 0.7442 & 11.41\% / \textbf{10.74\%} & 0.3243 / \textbf{0.3277} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig3_gridsearch_heatmap.png}
+\caption{Mapa de calor de GridSearchCV en Gradient Boosting H3 e impacto frente a baselines por defecto.}
+\label{fig:gs}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig4_convergencia_lstm.png}
+\caption{Convergencia de p\'erdida y AUC-ROC de AcademicLSTM en 60 \'epocas sobre CPU local (2.76 s).}
+\label{fig:conv}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig5_learning_curves.png}
+\caption{Curvas de aprendizaje 5-fold CV para Random Forest y Gradient Boosting Hito 3.}
+\label{fig:lc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig6_matrices_confusion.png}
+\caption{Matrices de confusi\'on en el conjunto de prueba deduplicado ($N_{test}=214$).}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig7_histograma_errores.png}
+\caption{Histograma de errores residuales ($\mu_{GB}=-0.0105$, $\mu_{LSTM}=-0.0912$) y separabilidad probabil\'istica.}
+\label{fig:err}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig8_hitos_y_generalizacion.png}
+\caption{Evoluci\'on temporal H1--H3 y generalizaci\'on en cuatro asignaturas adicionales mediante complementaci\'on de cohorte.}
+\label{fig:gen}
+\end{figure}
+
+\section{Conclusiones y Trabajos Futuros}
+El sistema logra predicciones auditables en CPU en $\sim 2,85\text{ s}$ promedio por materia, eliminando fugas de datos y optimizando el equilibrio entre sensibilidad temprana (LSTM H1) y control estricto de falsos positivos (GB H3). Como trabajos futuros se plantean la calibraci\'on isot\'onica de umbral para LSTM, extracci\'on OCR autom\'atica de horarios PDF y migraci\'on del contenedor Docker a infraestructura cloud dedicada.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}

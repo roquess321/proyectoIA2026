@@ -1,0 +1,37 @@
+{
+  "materia": "PROBABILIDAD",
+  "materia_slug": "probabilidad",
+  "materia_dataset": "PROBABILIDAD",
+  "fallback_global": false,
+  "parcial_origen": "primer_parcial",
+  "total_muestras": 640,
+  "tasa_aprobacion_real": 0.5391,
+  "variables": [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab."
+  ],
+  "metricas": {
+    "regresion_logistica": {
+      "accuracy": 0.8542,
+      "auc_roc": 0.9158,
+      "precision": 0.8866,
+      "recall": 0.835,
+      "f1": 0.86
+    },
+    "arbol_decision": {
+      "accuracy": 0.875,
+      "auc_roc": 0.9117,
+      "precision": 0.9072,
+      "recall": 0.8544,
+      "f1": 0.88
+    },
+    "random_forest": {
+      "accuracy": 0.8646,
+      "auc_roc": 0.9341,
+      "precision": 0.914,
+      "recall": 0.8252,
+      "f1": 0.8673
+    }
+  }
+}

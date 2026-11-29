@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Defensa: IA &amp; Lenguajes de Programación Visual — FIUNA</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ia: #a78bfa;
+      --lpv: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .progress-bg {
+      width: 120px;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ia), var(--lpv), var(--ok));
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--lpv); }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+      border-color: var(--lpv);
+    }
+    .tab-btn.tab-ia.active {
+      background: rgba(167, 139, 250, 0.18);
+      border-color: var(--ia);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--lpv); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .detail-panel { position: static !important; }
+    }
+
+    .section-block {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-ia {
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .pill-lpv {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .pill-arch {
+      background: rgba(52, 211, 153, 0.15);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+    }
+
+    .topic-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+      border-color: var(--lpv);
+    }
+
+    .topic-card.ia-card:hover { border-color: var(--ia); }
+
+    .topic-card.selected {
+      border-color: var(--lpv);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+      background: var(--card-hover);
+    }
+    .topic-card.ia-card.selected {
+      border-color: var(--ia);
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.28);
+    }
+
+    .topic-card.studied::after {
+      content: "✓ Estudiado";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .card-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      padding-right: 76px;
+    }
+
+    .card-summary {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .card-files {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--lpv);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: auto;
+      word-break: break-word;
+    }
+    .ia-card .card-files { color: #c4b5fd; }
+
+    /* Detail Panel */
+    .detail-panel {
+      position: sticky;
+      top: 112px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 132px);
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .detail-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-box h3 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .h-teoria { color: var(--ia); }
+    .h-app { color: var(--lpv); }
+    .h-defensa { color: var(--ok); }
+    .h-qa { color: var(--warn); }
+
+    .detail-box p, .detail-box li {
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .detail-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: #7dd3fc;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .qa-item {
+      background: var(--surface-2);
+      border-left: 3px solid var(--warn);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: #fde68a;
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+
+    .qa-a {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--ok);
+      color: #052e16;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-primary.is-studied {
+      background: var(--surface-2);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+    }
+
+    .nav-pair {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-msg {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <h1>Guía Interactiva de Defensa: IA &amp; Lenguajes de Programación Visual</h1>
+        <p>Copiloto Académico FIUNA (2C 2026) — Haz clic en cualquier tema de DOCUMENTACION_IA_Y_LPV.md para estudiar su teoría, aplicación y defensa</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">0 / 16 estudiados</span>
+        <button class="btn-ghost" id="resetBtn" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="ALL" type="button">Todos los Puntos (16)</button>
+        <button class="tab-btn tab-ia" data-filter="IA" type="button">Inteligencia Artificial — Cód. 5738 (7)</button>
+        <button class="tab-btn" data-filter="LPV" type="button">Lenguajes de Prog. Visual — Cód. 5728 (6)</button>
+        <button class="tab-btn" data-filter="INTEGRACION" type="button">Arquitectura, Nube &amp; Mapa Cruzado (3)</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar tema, archivo o métrica..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div id="topicsContainer"></div>
+
+    <aside class="detail-panel" id="detailPanel">
+      <!-- Renderizado dinámicamente -->
+    </aside>
+  </main>
+
+  <script>
+    const TOPICS = [
+      // ===================== INTEGRACION =====================
+      {
+        id: "arch-general",
+        group: "INTEGRACION",
+        code: "SECCIÓN 1",
+        title: "Visión General del Proyecto Integrador",
+        summary: "Unión de IA (Cód. 5738) y Lenguajes de Programación Visual (Cód. 5728) publicada en Vercel + Cloudflare Tunnel.",
+        files: "README.md • DOCUMENTACION_IA_Y_LPV.md • https://fiunai-helper.vercel.app/",
+        teoria: "La separación de responsabilidades (SoC) desacopla la interfaz visual reactiva del motor de inferencia y persistencia, garantizando mantenibilidad, seguridad de credenciales y escalabilidad.",
+        aplicacion: [
+          "Frontend publicado en Vercel (https://fiunai-helper.vercel.app/) en Svelte 5 + TypeScript estricto y Tailwind CSS.",
+          "Backend orquestador en FastAPI + SQLAlchemy sobre SQLite (backend/copilot.db), enlazado vía Cloudflare Tunnel HTTPS.",
+          "Capa de IA con 5 modelos (3 Clásicos + Gradient Boosting Temporal + Red LSTM PyTorch) y Google Gemini con Function Calling.",
+          "Ingesta automatizada con Playwright (InsWeb) y lectura de horarios oficiales FIUNA (Res. CD Nº 1637/2026/006)."
+        ],
+        defensa: "Resalta que no es un prototipo aislado de Jupyter Notebook ni una web estática: es un producto Full-Stack funcional que resuelve la incertidumbre de aprobación en materias filtro de FIUNA combinando ambas cátedras.",
+        qa: [
+          {
+            q: "¿Por qué no pusieron el modelo o la clave de Gemini directo en el navegador?",
+            a: "Por dos motivos: seguridad (exponer GEMINI_API_KEY en el cliente sería una vulnerabilidad crítica) y capacidad de cómputo/librerías (PyTorch, scikit-learn, Playwright y SQLite corren de forma nativa en Python/FastAPI)."
+          }
+        ]
+      },
+
+      // ===================== PARTE I: IA =====================
+      {
+        id: "ia-preproc",
+        group: "IA",
+        code: "IA • 2.1",
+        title: "Preprocesamiento, Limpieza y Anti-Data Leakage",
+        summary: "Deduplicación estricta ignorando ALUMNO_ID, unificación de Lab. en TPLab. y dataset compacto de 29.687 filas (1,12 MB).",
+        files: "backend/services/ml/trainer.py • dataset_fiuna_compact.csv",
+        teoria: "Si existen registros duplicados antes de dividir Train y Test, el mismo alumno cae en ambos conjuntos (data leakage), produciendo métricas artificialmente perfectas que fallan en producción.",
+        aplicacion: [
+          "Elimina duplicados exactos ignorando ALUMNO_ID (34.608 filas duplicadas detectadas en el CSV original de 64.295 filas).",
+          "Genera y utiliza backend/services/ml/dataset_fiuna_compact.csv (29.687 registros únicos, 1.12 MB) con paridad exacta verificada (DLD 395, Estática 853).",
+          "Convierte Primer.Par, Segundo.Par, TPLab. y Lab. a valores numéricos seguros y fusiona Lab. dentro de TPLab. cuando TPLab. = 0."
+        ],
+        defensa: "Menciona que descubriste y corregiste un caso real de data leakage: en Diseño Lógico Digital las 70 filas eran 35 alumnos repetidos 2 veces, lo que inflaba el AUC a 100% antes de deduplicar.",
+        qa: [
+          {
+            q: "¿Por qué no bastaba con df.drop_duplicates() normal?",
+            a: "Porque cada fila clonada tenía un ALUMNO_ID distinto autogenerado; recién al deduplicar excluyendo la columna ALUMNO_ID se detectaron los clones exactos."
+          }
+        ]
+      },
+      {
+        id: "ia-clasicos",
+        group: "IA",
+        code: "IA • 2.2",
+        title: "ML Supervisado Clásico y Desbalance de Clases",
+        summary: "Regresión Logística (+Scaler), Árbol de Decisión y Random Forest (200) con class_weight='balanced' y Matrices de Confusión.",
+        files: "backend/services/ml/trainer.py • predictor.py",
+        teoria: "En materias filtro como Estática solo aprueba el 29,03% (ratio 1:2,44). La Accuracy sola engaña; se requiere class_weight='balanced' y evaluar AUC-ROC, Recall, F1 y Tasa de Falsos Positivos (FPR).",
+        aplicacion: [
+          "Regresión Logística: AUC 0.9319 | Recall 94.27% (máxima sensibilidad, pero 87 FP / 22.72% FPR).",
+          "Árbol de Decisión (max_depth=6, min_samples_leaf=10): AUC 0.9399 | 58 FP (15.14% FPR), interpretable por reglas.",
+          "Random Forest (200 árboles): mejor balance clásico con AUC 0.9523, Accuracy 86.85% y F1 0.8044 (60 FP)."
+        ],
+        defensa: "Explica que en el contexto académico un Falso Positivo (predecir que aprueba cuando reprueba) genera falsa confianza; por eso comparamos no solo AUC sino también las Matrices de Confusión.",
+        qa: [
+          {
+            q: "¿Por qué la Regresión Logística necesita StandardScaler y los árboles no?",
+            a: "Porque la Regresión Logística optimiza coeficientes con regularización L2 sensibles a la escala de los atributos, mientras que los árboles dividen por umbrales invariantes a transformaciones monótonas."
+          }
+        ]
+      },
+      {
+        id: "ia-series",
+        group: "IA",
+        code: "IA • 2.3",
+        title: "Series Temporales Multi-Hito (Gradient Boosting)",
+        summary: "Predicción progresiva en Hito 1 (P1), Hito 2 (P1+TP) y Hito 3 (Completo), logrando 0.9816 AUC y 3.76% FPR en Estática.",
+        files: "backend/services/ml/sequential_tracker.py",
+        teoria: "Modelar el semestre como una secuencia temporal con features derivadas (deltas entre evaluaciones y promedio acumulado) permite actuar temprano sin esperar al cierre del proceso.",
+        aplicacion: [
+          "Hito 1 (solo P1): AUC 0.8124 (alerta temprana tras el primer parcial).",
+          "Hito 2 (P1 + TP/Lab + delta_tp_pp + avg_tp_pp): AUC 0.9212.",
+          "Hito 3 (Proceso completo + delta_sp_pp + promedio_proceso): AUC 0.9816, Accuracy 94.89%, F1 0.9125 y solo 12 FP (3.76% FPR).",
+          "Manejo neutral cuando tplab = None para materias puramente teóricas sin laboratorio."
+        ],
+        defensa: "Destaca que Gradient Boosting Hito 3 es el modelo más estricto contra Falsos Positivos de todo el proyecto (solo 3.76% FPR) y resuelve la limitación de los modelos clásicos estáticos.",
+        qa: [
+          {
+            q: "¿Qué pasa si una materia no tiene laboratorio, como Probabilidad?",
+            a: "El tracker detecta tplab = None y evita forzar un 0 que penalizaría injustamente al alumno, proyectando la trayectoria en el hito correspondiente solo con sus parciales."
+          }
+        ]
+      },
+      {
+        id: "ia-lstm",
+        group: "IA",
+        code: "IA • 2.4",
+        title: "Deep Learning Secuencial: Red Neuronal LSTM (PyTorch)",
+        summary: "Arquitectura recurrente de 2 capas (hidden=32, dropout=0.2) que procesa secuencias de longitud 1, 2 o 3 en un único modelo.",
+        files: "backend/services/ml/lstm_tracker.py → AcademicLSTM",
+        teoria: "Las celdas LSTM utilizan compuertas de olvido, entrada y salida (f_t, i_t, o_t) y un estado de celda C_t para capturar dependencias temporales y evitar el desvanecimiento del gradiente.",
+        aplicacion: [
+          "Implementada en PyTorch (AcademicLSTM) y entrenada con pérdida multi-horizonte (0.25·L1 + 0.35·L2 + 0.40·L3).",
+          "Usa BCEWithLogitsLoss(pos_weight) para balancear la proporción histórica de aprobados.",
+          "En Estática alcanza AUC 0.8043 (H1) → 0.8706 (H2) → 0.9256 (H3, F1=0.8000); en Hito 1 temprano logra mayor Recall (70.2%) y F1 (0.6053) que GB.",
+          "Opera en consenso híbrido junto a Gradient Boosting y los 3 modelos clásicos."
+        ],
+        defensa: "Subraya la diferencia arquitectónica clave: GB necesita 3 modelos separados con features manuales, mientras que una sola red LSTM acepta cualquier longitud de secuencia (1, 2 o 3 pasos).",
+        qa: [
+          {
+            q: "¿Por qué la LSTM tiene menor AUC que Gradient Boosting en Hito 3?",
+            a: "En datos tabulares con secuencias cortas (3 pasos) y tamaño moderado, los árboles boosted (GB) suelen dominar en AUC puro; sin embargo, la LSTM aporta mayor sensibilidad temprana en H1 y un consenso independiente basado en redes neuronales."
+          }
+        ]
+      },
+      {
+        id: "ia-retrain",
+        group: "IA",
+        code: "IA • 2.5",
+        title: "Reentrenamiento Dinámico y Complementación de Cohorte",
+        summary: "Reentrenamiento por asignatura con umbral mínimo (≥20 S y ≥20 N), complementación de cohorte y métricas validadas.",
+        files: "backend/services/ml/predictor.py • trainer.py • POST /api/ml/retrain",
+        teoria: "Evaluar una curva ROC con 1 o 2 casos negativos en Test produce AUC = 100% sin validez estadística. Complementar muestras críticas con una cohorte homogénea de la misma carrera estabiliza la frontera de decisión.",
+        aplicacion: [
+          "Si cumple N ≥ 60 y ≥ 20 por clase (ej. Probabilidad: 640 únicos 345 S / 295 N; Estática: 853 únicos), entrena 100% con datos propios.",
+          "Si no cumple (ej. Diseño Lógico Digital: 35 únicos 31 S / 4 N), suma 360 alumnos de Cohorte Carrera MCT logrando 90.2%–91.8% reales.",
+          "Modelos reentrenados en versión final: Electrónica 1 (N=421, GB H3 0.9183, LSTM 0.8925), Probabilidad y Estadística (N=365, RL 0.9301) y LPV (N=379, RL 0.9351, LSTM 0.8750)."
+        ],
+        defensa: "Esta es una de tus mejores cartas ante el tribunal: demuestra criterio científico real frente a métricas sospechosas (100% en Diseño Lógico Digital y 99.2% en Electrónica 1 antes de deduplicar).",
+        qa: [
+          {
+            q: "¿Por qué no simplemente bloquear el entrenamiento cuando hay pocos datos?",
+            a: "Porque el estudiante igual necesita una estimación para esa materia; complementar conservando el 100% de los alumnos reales de la cátedra más su cohorte de carrera permite predecir sin caer en un 100% engañoso y se informa transparentemente en la UI."
+          }
+        ]
+      },
+      {
+        id: "ia-llm",
+        group: "IA",
+        code: "IA • 2.6",
+        title: "LLMs, Contexto SQLite y Agente con Function Calling",
+        summary: "Agente con Google Gemini (gemini-3.5-flash-lite), memoria persistente e invocación automática de herramientas ML.",
+        files: "backend/services/llm.py • backend/main.py (/api/chat)",
+        teoria: "Los LLMs son excelentes en lenguaje natural pero alucinan cálculos estadísticos. Con Function Calling + contexto estructurado (patrón RAG sobre BD relacional), el LLM razona sobre cifras verificadas.",
+        aplicacion: [
+          "Declara 2 herramientas OpenAPI: predecir_probabilidad_aprobacion y analizar_serie_temporal_aprobacion.",
+          "Inyecta el perfil académico real del alumno desde SQLite (PPG, aprobadas, materias en curso y parciales).",
+          "Persiste sesiones multiturno en ChatSession y ChatMessage para continuidad conversacional."
+        ],
+        defensa: "Aclara que Gemini nunca inventa porcentajes de aprobación: cuando el estudiante pregunta por sus notas, Gemini invoca la herramienta Python local, recibe el consenso de los 5 modelos y redacta la recomendación pedagógica.",
+        qa: [
+          {
+            q: "¿Qué pasa si el alumno tiene solo el 1er parcial y le pregunta al chat?",
+            a: "El agente elige automáticamente analizar_serie_temporal_aprobacion (Hito 1) en lugar del predictor estático de 3 variables, calculando además qué nota necesita en las evaluaciones restantes."
+          }
+        ]
+      },
+      {
+        id: "ia-api",
+        group: "IA",
+        code: "IA • 2.7",
+        title: "Despliegue de Modelos e Inferencia vía API REST",
+        summary: "Exposición de artefactos (.joblib y .pt) en FastAPI, CORS *.vercel.app, Docker portable y Cloudflare Tunnel HTTPS.",
+        files: "backend/main.py • Dockerfile • requirements-docker.txt • saved_models/",
+        teoria: "Llevar modelos de IA a producción exige serialización reproducible, validación estricta de contratos de entrada/salida, aislamiento de credenciales, políticas CORS precisas y empaquetado portable.",
+        aplicacion: [
+          "Endpoints Pydantic v2 tipados: /api/ml/predict, /api/ml/predict-sequential, /api/ml/models y /api/ml/retrain.",
+          "Caché en memoria por materia (_CACHE_MODELOS, _CACHE_SERIES, _CACHE_LSTM) y Dockerfile portable (python:3.14-slim, torch==2.15.0+cpu, Chromium).",
+          "CORS regex (^https://.*vercel.app$) y exposición segura por HTTPS vía Cloudflare Tunnel (puerto 8000)."
+        ],
+        defensa: "Muestra que el proyecto cubre todo el ciclo MLOps básico: desde EDA y entrenamiento hasta serialización, versionado por materia y consumo en tiempo real vía API.",
+        qa: [
+          {
+            q: "¿Cómo evitan que dos clics simultáneos en Reentrenar corrompan los archivos del modelo?",
+            a: "El orquestador reentrenar_modelos_materia() está protegido por un threading.Lock() que serializa las operaciones de escritura e invalidación de caché."
+          }
+        ]
+      },
+
+      // ===================== PARTE II: LPV =====================
+      {
+        id: "lpv-reactividad",
+        group: "LPV",
+        code: "LPV • 3.1",
+        title: "Programación Orientada a Eventos y Svelte 5 Runes",
+        summary: "Reactividad declarativa mediante $state, $derived, $effect y $props sin manipulación imperativa del DOM.",
+        files: "mi-app-svelte/src/lib/academic-state.svelte.ts • auth-state.svelte.ts • SimulatorView.svelte",
+        teoria: "La programación visual moderna reemplaza la actualización manual de controles por estado reactivo: cuando un evento cambia un valor ($state), todos los cálculos derivados ($derived) y efectos ($effect) se actualizan automáticamente.",
+        aplicacion: [
+          "Estado global en clases Svelte 5 (.svelte.ts) para sesión de usuario y telemetría de scraping.",
+          "Al mover el slider del 2do Parcial o cambiar de materia, $effect ejecuta con debounce de 250 ms la consulta ML y actualiza Gauge, escenarios y badges sin recargar la página.",
+          "Control de secuencia (mlRequestSeq) para descartar respuestas lentas fuera de orden."
+        ],
+        defensa: "Demuestra en vivo moviendo el slider del Simulador: un solo evento de input propaga cambios sincronizados a la matriz, al medidor SVG, a los 5 modelos y a la tabla de notas finales.",
+        qa: [
+          {
+            q: "¿Para qué sirve el debounce de 250 ms al mover el deslizador?",
+            a: "Para no saturar el backend con decenas de peticiones HTTP por segundo mientras el usuario arrastra el control; espera 250 ms tras el último movimiento antes de invocar /api/ml/predict."
+          }
+        ]
+      },
+      {
+        id: "lpv-componentes",
+        group: "LPV",
+        code: "LPV • 3.2",
+        title: "Arquitectura por Componentes y TypeScript Estricto",
+        summary: "Modularización en 4 vistas y >18 componentes reutilizables con contratos tipados (cero any) validados con svelte-check.",
+        files: "mi-app-svelte/src/routes/ • mi-app-svelte/src/lib/components/",
+        teoria: "Descomponer la interfaz gráfica en componentes pequeños con interfaces Props estrictas mejora la legibilidad, facilita pruebas visuales independientes y previene errores en tiempo de compilación.",
+        aplicacion: [
+          "Rutas SvelteKit claras: / (Acceso), /dashboard, /agente-ia-pronosticos y /historial-malla-curricular.",
+          "Componentes encapsulados por dominio: dashboard/, simulator/, history/, más Header.svelte y Sidebar.svelte.",
+          "Verificación estática continua con svelte-check (0 errors, 0 warnings) y TypeScript sin any."
+        ],
+        defensa: "Explica cómo el layout raíz (+layout.svelte) mantiene persistentes la barra superior y el menú lateral mientras solo cambia el contenido central, dando fluidez de aplicación nativa.",
+        qa: [
+          {
+            q: "¿Por qué separan los componentes en src/lib/components/ y los servicios en src/lib/services/?",
+            a: "Para que los componentes .svelte se concentren exclusivamente en la presentación e interacción visual, mientras que los archivos .ts encapsulan llamadas HTTP, cálculos estadísticos y transformación de datos."
+          }
+        ]
+      },
+      {
+        id: "lpv-viz",
+        group: "LPV",
+        code: "LPV • 3.3",
+        title: "Visualización de Datos y Controles Interactivos",
+        summary: "Gauge SVG semicircular, Matriz Paramétrica 0–100, panel desplegable de métricas ML, malla curricular y tabla filtrable.",
+        files: "GaugeChart.svelte • EvaluationMatrix.svelte • PredictiveHeader.svelte • AcademicTable.svelte",
+        teoria: "El diseño visual efectivo traduce probabilidades, pesos académicos y correlatividades en elementos gráficos de lectura inmediata (semáforos de riesgo, barras, tarjetas Bento y filtros combinados).",
+        aplicacion: [
+          "GaugeChart.svelte: arco SVG animado según consenso 0–100% con desglose de los 5 modelos.",
+          "EvaluationMatrix.svelte: escala natural 0–100, detección automática de materias sin laboratorio y presets rápidos.",
+          "PredictiveHeader.svelte: botón de reentrenamiento + botón Ver/Ocultar métricas con tablas completas de AUC, Accuracy, Precision, Recall y F1.",
+          "AcademicTable.svelte & ExamCalendar.svelte: filtros dinámicos por periodo real y calendario oficial FIUNA con cuenta regresiva."
+        ],
+        defensa: "Muestra cómo la interfaz adapta sus controles a la realidad de cada materia (ej. oculta el bloque de laboratorio cuando una asignatura no tiene lab, y genera los periodos del filtro dinámicamente según las actas del alumno).",
+        qa: [
+          {
+            q: "¿Qué diferencia visual hay entre ver datos reales de InsWeb y el Modo Invitado?",
+            a: "Un banner explícito en Dashboard y Simulador indica si se están usando datos reales sincronizados desde copilot.db (badge verde con C.I.) o simulación de demostración (badge ámbar con acceso directo a iniciar sesión)."
+          }
+        ]
+      },
+      {
+        id: "lpv-sse",
+        group: "LPV",
+        code: "LPV • 3.4",
+        title: "Telemetría en Vivo vía Streaming SSE",
+        summary: "Monitor de Scraping en Vivo conectado a POST /api/auth/link-insweb/stream con 4 fases reactivas, progreso y consola.",
+        files: "mi-app-svelte/src/routes/+page.svelte • services/auth.ts • backend/main.py",
+        teoria: "En operaciones largas asíncronas, el feedback progresivo en tiempo real (Server-Sent Events) evita que la interfaz parezca congelada y permite diagnosticar exactamente en qué fase ocurrió un fallo.",
+        aplicacion: [
+          "Diagnóstico real vía GET /api/scraper/status: mide latencia FastAPI (ms), disponibilidad de Playwright, conectividad a insweb.ing.una.py:443 y registros en SQLite.",
+          "Streaming SSE sobre POST (sin exponer el PIN en la URL) usando fetch() + ReadableStream.",
+          "Actualiza en vivo 4 tarjetas de fase (En espera → Ejecutando → Completado/Error), barra 0–100% y consola de logs con auto-scroll."
+        ],
+        defensa: "Señala que el PIN nunca viaja en query strings (como obligaría EventSource GET): se implementó lectura SSE sobre POST para combinar seguridad con telemetría en vivo.",
+        qa: [
+          {
+            q: "¿Por qué el backend ejecuta Playwright en un hilo separado durante el stream SSE?",
+            a: "Porque Playwright Sync API no puede correr dentro del event loop de asyncio; el hilo trabajador empuja eventos a una asyncio.Queue con call_soon_threadsafe mientras FastAPI transmite cada evento al instante."
+          }
+        ]
+      },
+      {
+        id: "lpv-ux",
+        group: "LPV",
+        code: "LPV • 3.5",
+        title: "Diseño Responsivo, Tema Claro/Oscuro, Resiliencia y UX Móvil",
+        summary: "Grillas Tailwind, cambio de tema, fallbacks visuales locales (onerror) y burbuja flotante de chat IA.",
+        files: "Header.svelte • Sidebar.svelte • +page.svelte • AiCopilotChat.svelte",
+        teoria: "Una interfaz visual profesional debe adaptarse a escritorio y móvil, resistir caídas de assets externos y delimitar claramente qué controles corresponden al MVP funcional frente a ampliaciones futuras.",
+        aplicacion: [
+          "Grillas responsivas (12 columnas en desktop, 1 en móvil), menú deslizable y alternador Claro/Oscuro en localStorage.",
+          "Manejadores onerror en Sidebar.svelte y +page.svelte muestran insignias FI / íconos SVG locales si falla una imagen remota.",
+          "Burbuja flotante Copiloto IA (AiCopilotChat.svelte) adaptable a móvil; botones secundarios (constancia, exportar PDF, feedback, ayuda, campana) delimitados como trabajo futuro."
+        ],
+        defensa: "Puedes redimensionar la ventana del navegador durante la defensa para mostrar cómo la barra lateral se vuelve menú móvil y el chat flotante ocupa toda la pantalla en celular.",
+        qa: [
+          {
+            q: "¿Por qué cambiaron el chat de una columna fija a una burbuja flotante?",
+            a: "Para dar el 100% del ancho de pantalla al medidor predictivo, matriz paramétrica y escenarios de examen final, manteniendo el Copiloto IA accesible en un clic sin competir por espacio visual."
+          }
+        ]
+      },
+      {
+        id: "lpv-integracion",
+        group: "LPV",
+        code: "LPV • 3.6",
+        title: "Capa de Servicios, URL Dinámica (?api=) y Persistencia",
+        summary: "Resolución centralizada getApiBase(), cálculo de periodo (2026-2), semestre oficial FIUNA y horarios desde archivo oficial.",
+        files: "mi-app-svelte/src/lib/services/api-base.ts • schedule.py • iniciar_servidor_nube.ps1",
+        teoria: "Aislar la comunicación HTTP y permitir configurar dinámicamente la URL del backend evita re-compilar el frontend cuando cambia el entorno (localhost, túnel temporal o contenedor en la nube).",
+        aplicacion: [
+          "api-base.ts (getApiBase()) soporta ?api=<URL_HTTPS> persistido en localStorage (?api=reset para limpiar) antes de VITE_API_URL.",
+          "period.ts calcula el ciclo vigente (2026-2) y dashboard-stats.ts obtiene el semestre oficial FIUNA (asignatura inscrita más baja).",
+          "GET /api/horarios/examenes lee data/horarios_oficiales/calendario_examenes.json (667 exámenes Res. CD Nº 1637/2026/006) filtrado por carrera."
+        ],
+        defensa: "Destaca cómo el calendario oficial queda desacoplado en data/horarios_oficiales/: hoy se cargó la Resolución CD Nº 1637/2026/006 y a futuro un scraper automático solo debe actualizar ese JSON sin tocar la interfaz.",
+        qa: [
+          {
+            q: "¿Cómo resuelven que Electrónica 1 tenga fechas distintas en Mecatrónica y en Electrónica?",
+            a: "Cada registro del JSON oficial incluye el campo carrera, y schedule.py cruza las materias inscritas del estudiante con su carrera en SQLite más Cursos Básicos y Complementarias."
+          }
+        ]
+      },
+
+      // ===================== DESPLIEGUE Y MAPA CRUZADO =====================
+      {
+        id: "cloud-deploy",
+        group: "INTEGRACION",
+        code: "DESPLIEGUE NUBE",
+        title: "Despliegue en Producción: Vercel + Cloudflare Tunnel + Docker",
+        summary: "Frontend público en https://fiunai-helper.vercel.app/ enlazado por HTTPS sin límite de 512 MB RAM mediante iniciar_servidor_nube.ps1.",
+        files: "https://fiunai-helper.vercel.app/ • iniciar_servidor_nube.ps1 • api-base.ts • Dockerfile",
+        teoria: "Desplegar aplicaciones de IA con PyTorch + navegador headless Playwright requiere evaluar costo, memoria RAM y TLS: los tiers gratuitos estándar (512 MB) se saturan con ambos motores, mientras un frontend Edge + túnel HTTPS combina latencia baja y cómputo sin restricciones.",
+        aplicacion: [
+          "Frontend SvelteKit publicado en Vercel (https://fiunai-helper.vercel.app/, Root Directory mi-app-svelte).",
+          "Backend FastAPI + ML + Playwright ejecutado con costo $0 sin tope de 512 MB RAM y expuesto por HTTPS QUIC mediante Cloudflare Tunnel (iniciar_servidor_nube.ps1).",
+          "Reconexión en caliente sin redeploy usando ?api=<URL_TUNEL> en api-base.ts (persistido en localStorage) y Dockerfile portable listo para Cloud Run / VPS.",
+          "Operación bajo demanda y privacidad por diseño: al apagar el túnel fuera de pruebas/defensa, la exposición de copilot.db y GEMINI_API_KEY en internet es cero (solo queda online el Modo Invitado en Vercel); el PIN de INSWEB nunca se persiste, las contraseñas locales usan PBKDF2-HMAC-SHA256, la C.I. tiene restricción UNIQUE y existe borrado definitivo (POST /api/auth/delete-data)."
+        ],
+        defensa: "Defiende el modelo híbrido bajo demanda con cuatro pilares ante el tribunal: (1) Privacidad por diseño: datos académicos reales (copilot.db) y GEMINI_API_KEY jamás se suben a GitHub ni a servidores de terceros; con el túnel apagado la exposición es cero y el PIN solo vive en memoria; (2) Viabilidad técnica a costo $0: Hugging Face pasó Docker a PRO y los tiers gratis de 512 MB RAM colapsan con PyTorch + Playwright Chromium; (3) Control de cuotas: evita consumo abusivo de Gemini o sesiones masivas contra INSWEB; y (4) Portabilidad: el Dockerfile y la API REST desacoplada permiten migrar directo a servidor institucional FIUNA (≥ 1 GB RAM) activando JWT por sesión y rate limiting.",
+        qa: [
+          {
+            q: "¿Por qué eligieron arquitectura híbrida (Vercel + Cloudflare Tunnel) en lugar de un servidor gratuito todo-en-uno?",
+            a: "Hugging Face Spaces pasó los contenedores Docker a plan pago PRO y los servidores gratuitos como Render (512 MB RAM) quedan al límite cargando PyTorch + Chromium en simultáneo. Esta arquitectura entrega URL HTTPS pública en Vercel con inferencia real sin tope de RAM y un Dockerfile ya listo para escalar."
+          },
+          {
+            q: "¿Qué pasa si reinician la computadora y cambia la URL temporal de trycloudflare.com?",
+            a: "El script iniciar_servidor_nube.ps1 genera e imprime automáticamente el enlace https://fiunai-helper.vercel.app/?api=<NUEVA_URL>; al abrirlo una vez, api-base.ts lo guarda en localStorage y el frontend queda apuntando al túnel activo sin tener que redesplegar Vercel."
+          },
+          {
+            q: "¿Qué tan seguros están los datos académicos y qué pasa cuando el backend está apagado?",
+            a: "Cuando el túnel está apagado, la exposición de datos reales es cero: Vercel solo sirve la interfaz estática y el Modo Invitado con datos ficticios, mientras copilot.db y GEMINI_API_KEY quedan offline en el nodo local. En ejecución, las contraseñas usan PBKDF2-HMAC-SHA256 (100.000 iteraciones), el PIN de INSWEB no se guarda nunca y cada tester puede borrar todos sus datos tras validar clave. Para apertura masiva a toda la facultad, la arquitectura desacoplada permite sumar JWT por usuario, aislamiento de sesiones de chat por C.I. y rate limiting."
+          }
+        ]
+      },
+      {
+        id: "mapa-cruzado",
+        group: "INTEGRACION",
+        code: "SECCIÓN 4",
+        title: "Sinergia IA + LPV: Mapa Cruzado de Módulos",
+        summary: "Cómo se complementan ambos mundos: la IA genera conocimiento cuantitativo y LPV lo vuelve accionable e interpretable.",
+        files: "DOCUMENTACION_IA_Y_LPV.md (Sección 4) • guia_interactiva_defensa.html",
+        teoria: "Un modelo predictivo excelente sin una interfaz visual comprensible rara vez es adoptado por usuarios finales; y una interfaz atractiva sin modelos rigurosos carece de valor analítico.",
+        aplicacion: [
+          "IA aporta: deduplicación, 5 modelos ML/LSTM, reentrenamiento por materia, métricas reales y agente Gemini con Function Calling.",
+          "LPV aporta: controles interactivos en Svelte 5, Gauge SVG, tablas dinámicas, streaming SSE visual, chat flotante y diseño responsivo.",
+          "Punto de máxima convergencia: SimulatorView.svelte + PredictiveHeader.svelte, donde el alumno simula notas, reentrena la IA y audita sus métricas en tiempo real."
+        ],
+        defensa: "Cierra tu exposición destacando esta sinergia: cada decisión visual (mostrar AUC, badge de Cohorte Complementada, desglose de 5 modelos y logs SSE) responde a un principio de IA explicable y transparente.",
+        qa: [
+          {
+            q: "¿Qué parte corresponde a IA y qué parte a Lenguajes de Programación Visual si evalúan por separado?",
+            a: "IA abarca backend/services/ml/ (trainer, sequential_tracker, lstm_tracker, predictor) y backend/services/llm.py; LPV abarca mi-app-svelte/ (componentes Svelte 5, Runes, visualización SVG, diseño responsivo, UX flotante y consumo SSE/REST)."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "fiuna_defensa_ia_lpv_studied_v1";
+    let studied = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeFilter = "ALL";
+    let searchTerm = "";
+    let selectedId = TOPICS[0].id;
+
+    const container = document.getElementById("topicsContainer");
+    const detailPanel = document.getElementById("detailPanel");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const searchInput = document.getElementById("searchInput");
+
+    function saveStudied() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...studied]));
+    }
+
+    function updateProgress() {
+      const total = TOPICS.length;
+      const done = studied.size;
+      const pct = Math.round((done / total) * 100);
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `${done} / ${total} estudiados (${pct}%)`;
+    }
+
+    function getFilteredTopics() {
+      const q = searchTerm.trim().toLowerCase();
+      return TOPICS.filter((t) => {
+        const matchGroup = activeFilter === "ALL" || t.group === activeFilter;
+        if (!matchGroup) return false;
+        if (!q) return true;
+        const hay = [t.title, t.summary, t.files, t.teoria, t.defensa, ...t.aplicacion].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderTopics() {
+      const filtered = getFilteredTopics();
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No se encontraron temas que coincidan con "${searchTerm}".</div>`;
+        return;
+      }
+
+      if (!filtered.some((t) => t.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      const sections = [
+        { key: "INTEGRACION", title: "Arquitectura Integrada & Sinergia", pill: "pill-arch", label: "Proyecto Integrador" },
+        { key: "IA", title: "Parte I — Inteligencia Artificial (Cód. 5738)", pill: "pill-ia", label: "ML • Series Temporales • LSTM • LLM" },
+        { key: "LPV", title: "Parte II — Lenguajes de Programación Visual (Cód. 5728)", pill: "pill-lpv", label: "Svelte 5 • UX • Visualización • SSE" }
+      ];
+
+      let html = "";
+      for (const sec of sections) {
+        const items = filtered.filter((t) => t.group === sec.key);
+        if (items.length === 0) continue;
+
+        html += `
+          <section class="section-block">
+            <div class="section-title">
+              <h2>${sec.title}</h2>
+              <span class="pill ${sec.pill}">${sec.label}</span>
+            </div>
+            <div class="cards-grid">
+              ${items.map((t) => {
+                const isSel = t.id === selectedId ? "selected" : "";
+                const isStd = studied.has(t.id) ? "studied" : "";
+                const isIa = t.group === "IA" ? "ia-card" : "";
+                return `
+                  <button type="button" class="topic-card ${isIa} ${isSel} ${isStd}" data-id="${t.id}">
+                    <span class="card-code">${t.code}</span>
+                    <div class="card-title">${t.title}</div>
+                    <p class="card-summary">${t.summary}</p>
+                    <div class="card-files">${t.files}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+      container.querySelectorAll(".topic-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedId = btn.dataset.id;
+          renderTopics();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const topic = TOPICS.find((t) => t.id === selectedId) || TOPICS[0];
+      const isStd = studied.has(topic.id);
+      const pillClass = topic.group === "IA" ? "pill-ia" : topic.group === "LPV" ? "pill-lpv" : "pill-arch";
+      const groupName = topic.group === "IA"
+        ? "Inteligencia Artificial (Cód. 5738)"
+        : topic.group === "LPV"
+          ? "Lenguajes de Programación Visual (Cód. 5728)"
+          : "Integración IA + LPV";
+
+      const idx = TOPICS.findIndex((t) => t.id === topic.id);
+
+      detailPanel.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-meta">
+            <span class="pill ${pillClass}">${groupName}</span>
+            <span class="card-code">${topic.code}</span>
+          </div>
+          <h2 class="detail-title">${topic.title}</h2>
+          <div class="card-files" style="margin-top:4px;">${topic.files}</div>
+        </div>
+
+        <div class="detail-box">
+          <h3 class="h-teoria">1. Implicación Teórica</h3>
+          <p>${topic.teoria}</p>
+        </div>
+
+        <div class="detail-box">
+          <h3 class="h-app">2. Aplicación Concreta en el Proyecto</h3>
+          <ul>
+            ${topic.aplicacion.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="detail-box">
+          <h3 class="h-defensa">3. Cómo Defenderlo Ante el Tribunal</h3>
+          <p>${topic.defensa}</p>
+        </div>
+
+        <div class="detail-box">
+          <h3 class="h-qa">4. Posible Pregunta Difícil y Respuesta Clave</h3>
+          ${topic.qa.map((item) => `
+            <div class="qa-item">
+              <div class="qa-q">P: ${item.q}</div>
+              <div class="qa-a">R: ${item.a}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="detail-actions">
+          <button type="button" id="toggleStudiedBtn" class="btn-primary ${isStd ? "is-studied" : ""}">
+            ${isStd ? "✓ Marcado como estudiado" : "Marcar como estudiado"}
+          </button>
+          <div class="nav-pair">
+            <button type="button" id="prevTopicBtn" class="btn-ghost">← Anterior</button>
+            <button type="button" id="nextTopicBtn" class="btn-ghost">Siguiente →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("toggleStudiedBtn").addEventListener("click", () => {
+        if (studied.has(topic.id)) studied.delete(topic.id);
+        else studied.add(topic.id);
+        saveStudied();
+        updateProgress();
+        renderTopics();
+        renderDetail();
+      });
+
+      document.getElementById("prevTopicBtn").addEventListener("click", () => {
+        const prevIdx = (idx - 1 + TOPICS.length) % TOPICS.length;
+        selectedId = TOPICS[prevIdx].id;
+        activeFilter = "ALL";
+        syncTabUI();
+        renderTopics();
+        renderDetail();
+      });
+
+      document.getElementById("nextTopicBtn").addEventListener("click", () => {
+        const nextIdx = (idx + 1) % TOPICS.length;
+        selectedId = TOPICS[nextIdx].id;
+        activeFilter = "ALL";
+        syncTabUI();
+        renderTopics();
+        renderDetail();
+      });
+    }
+
+    function syncTabUI() {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === activeFilter);
+      });
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      syncTabUI();
+      renderTopics();
+      renderDetail();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderTopics();
+      renderDetail();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      studied.clear();
+      saveStudied();
+      updateProgress();
+      renderTopics();
+      renderDetail();
+    });
+
+    updateProgress();
+    renderTopics();
+    renderDetail();
+  </script>
+</body>
+</html>
