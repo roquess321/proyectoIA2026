@@ -35,10 +35,6 @@
 	let isLoadingStudent = $state(false);
 	let filterCycle = $state<'todos' | 'CB' | 'CP' | 'habilitadas'>('todos');
 
-	// Control de desplazamiento horizontal (1° al 10° semestre lado a lado)
-	let mallaScrollEl = $state<HTMLDivElement | null>(null);
-	let mallaScrollPct = $state(0);
-
 	const user = $derived(authState.user);
 
 	function applyInswebApproved(summary: EstudianteSummary): void {
@@ -106,24 +102,6 @@
 
 	function clearSimulation(): void {
 		simulatedApprovedCodes = [];
-	}
-
-	function handleMallaScroll(): void {
-		if (!mallaScrollEl) return;
-		const maxScroll = mallaScrollEl.scrollWidth - mallaScrollEl.clientWidth;
-		mallaScrollPct = maxScroll > 0 ? Math.round((mallaScrollEl.scrollLeft / maxScroll) * 100) : 0;
-	}
-
-	function handleMallaSlider(pct: number): void {
-		mallaScrollPct = pct;
-		if (!mallaScrollEl) return;
-		const maxScroll = mallaScrollEl.scrollWidth - mallaScrollEl.clientWidth;
-		mallaScrollEl.scrollLeft = (pct / 100) * maxScroll;
-	}
-
-	function scrollMallaBy(deltaPx: number): void {
-		if (!mallaScrollEl) return;
-		mallaScrollEl.scrollBy({ left: deltaPx, behavior: 'smooth' });
 	}
 
 	type DynamicStatus = 'aprobada' | 'habilitada' | 'especial' | 'bloqueada';
@@ -521,12 +499,8 @@
 			{/each}
 		</div>
 
-		<!-- Carril Horizontal de los 10 Semestres lado a lado -->
-		<div
-			bind:this={mallaScrollEl}
-			onscroll={handleMallaScroll}
-			class="flex gap-space-sm overflow-x-auto pb-3 scroll-smooth"
-		>
+		<!-- Carril Horizontal de los 10 Semestres lado a lado con scrollbar nativo -->
+		<div class="malla-scroll-x flex gap-space-sm overflow-x-auto pb-3">
 			{#each semesters as sem}
 				{@const semSubjects = curriculum.subjects.filter((s) => {
 					if (s.semester !== sem) return false;
@@ -622,36 +596,6 @@
 					</div>
 				{/if}
 			{/each}
-		</div>
-
-		<!-- Barra Deslizante Horizontal Amplia debajo de la Malla -->
-		<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-3 rounded-xl border border-outline-variant/30 shadow-sm">
-			<button
-				type="button"
-				onclick={() => scrollMallaBy(-420)}
-				class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
-				title="Desplazar a la izquierda"
-			>
-				<span class="material-symbols-outlined text-xl">chevron_left</span>
-			</button>
-			<input
-				type="range"
-				min="0"
-				max="100"
-				step="1"
-				value={mallaScrollPct}
-				oninput={(e) => handleMallaSlider(parseFloat(e.currentTarget.value))}
-				aria-label="Desplazar malla horizontalmente"
-				class="flex-1 w-full h-3 bg-surface-container-high rounded-lg accent-secondary cursor-pointer"
-			/>
-			<button
-				type="button"
-				onclick={() => scrollMallaBy(420)}
-				class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
-				title="Desplazar a la derecha"
-			>
-				<span class="material-symbols-outlined text-xl">chevron_right</span>
-			</button>
 		</div>
 
 	<!-- ==================== TAB 2: PLANIFICADOR DE HORARIO ==================== -->
@@ -960,3 +904,29 @@
 		</div>
 	{/if}
 </div>
+
+<style>
+	/* Scrollbar horizontal nativo visible (sobrescribe el display:none global del layout) */
+	.malla-scroll-x {
+		scrollbar-width: auto;
+		scrollbar-color: rgba(100, 116, 139, 0.55) rgba(148, 163, 184, 0.16);
+	}
+	.malla-scroll-x::-webkit-scrollbar {
+		display: block !important;
+		height: 12px;
+	}
+	.malla-scroll-x::-webkit-scrollbar-track {
+		background: rgba(148, 163, 184, 0.18);
+		border-radius: 9999px;
+	}
+	.malla-scroll-x::-webkit-scrollbar-thumb {
+		background: rgba(100, 116, 139, 0.6);
+		border-radius: 9999px;
+		border: 2px solid transparent;
+		background-clip: content-box;
+	}
+	.malla-scroll-x::-webkit-scrollbar-thumb:hover {
+		background: rgba(56, 189, 248, 0.85);
+		background-clip: content-box;
+	}
+</style>
