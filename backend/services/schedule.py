@@ -88,15 +88,24 @@ def _carrera_compatible(examen_carrera: str, carreras_alumno_norm: List[str]) ->
     return False
 
 
+def _singularizar_tokens(texto_norm: str) -> str:
+    """Normaliza plurales simples en palabras >= 5 letras (ej. CIENCIAS -> CIENCIA, LENGUAJES -> LENGUAJE)."""
+    return " ".join(
+        tok[:-1] if len(tok) >= 5 and tok.endswith("S") else tok
+        for tok in texto_norm.split()
+    )
+
+
 def _coincide_materia(examen_asig: str, inscripciones_norm: List[str]) -> bool:
     ex_norm = _normalizar(examen_asig)
     if ex_norm in {"GENERAL", "TODOS", "FIUNA"}:
         return True
+    ex_sing = _singularizar_tokens(ex_norm)
     for ins in inscripciones_norm:
         if ex_norm == ins or ex_norm in ins or ins in ex_norm:
             return True
-        # Manejo singular/plural común (ej. LENGUAJE vs LENGUAJES)
-        if ex_norm.replace("LENGUAJES", "LENGUAJE") == ins.replace("LENGUAJES", "LENGUAJE"):
+        ins_sing = _singularizar_tokens(ins)
+        if ex_sing == ins_sing or ex_sing in ins_sing or ins_sing in ex_sing:
             return True
     return False
 

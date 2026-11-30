@@ -151,6 +151,16 @@ class TestScheduleCareerFiltering(unittest.TestCase):
             self.assertIn("Electromecanica", ex["subtitle"])
             self.assertNotIn("Ingenieria Mecanica", ex["subtitle"])
 
+    def test_singular_plural_subject_matching(self) -> None:
+        from backend.services.schedule import cargar_calendario_oficial
+
+        cal = cargar_calendario_oficial(
+            inscripciones=["CIENCIA Y TECNOLOGIA DE LOS MATERIALES"],
+            carreras_alumno=["INGENIERIA ELECTROMECANICA SEMESTRAL 2023"],
+        )
+        titulos = [e["title"] for e in cal["examenes"]]
+        self.assertTrue(any("CIENCIAS Y TECNOLOGIA DE LOS MATERIALES" in t for t in titulos))
+
 
 if __name__ == "__main__":
     unittest.main()
