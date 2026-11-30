@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timezone
 from typing import Callable, Dict, Any, Optional
 from sqlalchemy.orm import Session
@@ -43,6 +44,7 @@ def persistir_datos_estudiante(cedula: str, datos_limpios: Dict[str, Any], db: S
             asignatura=item["asignatura"],
             semestre=item.get("semestre"),
             estado=item.get("estado"),
+            horarios_json=json.dumps(item.get("horarios") or [], ensure_ascii=False),
         )
         for item in datos_limpios.get("inscripciones", [])
         if item.get("asignatura")

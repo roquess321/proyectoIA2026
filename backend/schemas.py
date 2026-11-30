@@ -77,6 +77,7 @@ class InscripcionItem(BaseModel):
     asignatura: str
     semestre: Optional[str] = None
     estado: Optional[str] = None
+    horarios: List[str] = Field(default_factory=list)
 
     class Config:
         from_attributes = True

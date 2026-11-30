@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timezone
 from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, Float, Boolean
 from sqlalchemy.orm import relationship
@@ -54,8 +55,21 @@ class Inscripcion(Base):
     asignatura = Column(String(200), nullable=False)
     semestre = Column(String(50), nullable=True)
     estado = Column(String(50), nullable=True)
+    horarios_json = Column(Text, nullable=True)
 
     estudiante = relationship("Estudiante", back_populates="inscripciones")
+
+    @property
+    def horarios(self) -> list[str]:
+        if not self.horarios_json:
+            return []
+        try:
+            data = json.loads(self.horarios_json)
+            if isinstance(data, list):
+                return [str(x).strip() for x in data if str(x).strip()]
+        except Exception:
+            pass
+        return []
 
 
 class Parcial(Base):

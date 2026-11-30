@@ -21,9 +21,14 @@ def _limpiar_puntaje(valor: Any) -> Optional[float]:
         return None
 
 
-def sanitizar_inscripciones(inscripciones_raw: Any) -> List[Dict[str, str]]:
-    """Normaliza las materias inscritas por el estudiante."""
-    inscripciones_limpias: List[Dict[str, str]] = []
+def sanitizar_inscripciones(inscripciones_raw: Any) -> List[Dict[str, Any]]:
+    """Normaliza las materias inscritas por el estudiante, preservando sus horarios de clase."""
+    inscripciones_limpias: List[Dict[str, Any]] = []
+
+    def _limpiar_horarios(raw_val: Any) -> List[str]:
+        if isinstance(raw_val, list):
+            return [_limpiar_texto(h) for h in raw_val if _limpiar_texto(h)]
+        return []
 
     if isinstance(inscripciones_raw, dict):
         for carrera_nombre, lista_materias in inscripciones_raw.items():
@@ -36,6 +41,7 @@ def sanitizar_inscripciones(inscripciones_raw: Any) -> List[Dict[str, str]]:
                                 "asignatura": _limpiar_texto(item.get("nombre") or item.get("asignatura")),
                                 "semestre": _limpiar_texto(item.get("semestre")),
                                 "estado": _limpiar_texto(item.get("estado")),
+                                "horarios": _limpiar_horarios(item.get("horarios")),
                             }
                         )
     elif isinstance(inscripciones_raw, list):
@@ -47,6 +53,7 @@ def sanitizar_inscripciones(inscripciones_raw: Any) -> List[Dict[str, str]]:
                         "asignatura": _limpiar_texto(item.get("asignatura") or item.get("nombre")),
                         "semestre": _limpiar_texto(item.get("semestre")),
                         "estado": _limpiar_texto(item.get("estado")),
+                        "horarios": _limpiar_horarios(item.get("horarios")),
                     }
                 )
 

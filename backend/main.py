@@ -78,6 +78,17 @@ from backend.services.ml import (
 async def lifespan(app: FastAPI):
     # Crear tablas en SQLite si no existen aún al arrancar la app
     Base.metadata.create_all(bind=engine)
+    # Migración ligera no destructiva para columna horarios_json en inscripciones
+    try:
+        from sqlalchemy import inspect as sa_inspect, text as sa_text
+        insp = sa_inspect(engine)
+        if insp.has_table("inscripciones"):
+            cols = {c["name"] for c in insp.get_columns("inscripciones")}
+            if "horarios_json" not in cols:
+                with engine.begin() as conn:
+                    conn.execute(sa_text("ALTER TABLE inscripciones ADD COLUMN horarios_json TEXT"))
+    except Exception as exc:
+        print(f"⚠️ Aviso migración horarios_json: {exc}", flush=True)
     yield
 
 

@@ -19,6 +19,7 @@ export interface InscripcionData {
   asignatura: string;
   semestre?: string;
   estado?: string;
+  horarios?: string[];
 }
 
 export interface ParcialData {

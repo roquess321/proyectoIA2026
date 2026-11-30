@@ -5,7 +5,8 @@
 	import {
 		getCachedEstudiante,
 		getEstudiante,
-		type EstudianteSummary
+		type EstudianteSummary,
+		type InscripcionData
 	} from '../../services/scraper';
 	import {
 		OFFICIAL_CURRICULA,
@@ -112,6 +113,7 @@
 				selectedCareerKey = detected.careerKey;
 			}
 			applyInswebApproved(data, targetCurr);
+			loadScheduleFromInsweb(false);
 		} catch {
 			// Mantiene estado interactivo local si el backend está offline
 		} finally {
@@ -205,30 +207,133 @@
 		})
 	);
 
-	// === TAB 2: PLANIFICADOR DE HORARIO SEMANAL (Lunes a Sábado, 07:30–21:50) ===
+	// === TAB 2: PLANIFICADOR DE HORARIO SEMANAL (Lunes a Sábado, 07:00–22:00) ===
 	const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
 	const TIME_SLOTS = [
-		'07:30 - 09:20',
-		'09:30 - 11:20',
-		'11:30 - 13:20',
-		'14:00 - 15:50',
-		'16:00 - 17:50',
-		'18:00 - 19:50',
-		'20:00 - 21:50'
+		'07:00 - 08:00',
+		'08:00 - 09:00',
+		'09:00 - 10:00',
+		'10:00 - 11:00',
+		'11:00 - 12:00',
+		'12:00 - 13:00',
+		'13:00 - 14:00',
+		'14:00 - 15:00',
+		'15:00 - 16:00',
+		'16:00 - 17:00',
+		'17:00 - 18:00',
+		'18:00 - 19:00',
+		'19:00 - 20:00',
+		'20:00 - 21:00',
+		'21:00 - 22:00'
 	] as const;
 
 	interface ScheduleEntry {
 		subject: string;
 		type: 'Teoría' | 'Práctica' | 'Laboratorio';
 		room: string;
+		exactTime?: string;
+		source?: 'insweb' | 'manual';
 	}
 
-	const SCHEDULE_STORAGE_KEY = 'fiuna_dynamic_schedule_v1';
+	const SCHEDULE_STORAGE_KEY = 'fiuna_dynamic_schedule_v2';
 	let scheduleGrid = $state<Record<string, ScheduleEntry>>({});
 	let selectedSlotKey = $state<string | null>(null);
 	let slotSubjectInput = $state('');
 	let slotTypeInput = $state<'Teoría' | 'Práctica' | 'Laboratorio'>('Teoría');
 	let slotRoomInput = $state('');
+	let inswebClassesLoadedCount = $state(0);
+
+	function normalizeDayName(raw: string): (typeof DAYS)[number] | null {
+		const n = raw
+			.trim()
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '');
+		if (n.startsWith('lun')) return 'Lunes';
+		if (n.startsWith('mar')) return 'Martes';
+		if (n.startsWith('mie')) return 'Miércoles';
+		if (n.startsWith('jue')) return 'Jueves';
+		if (n.startsWith('vie')) return 'Viernes';
+		if (n.startsWith('sab')) return 'Sábado';
+		return null;
+	}
+
+	function parseInswebSchedule(inscripciones: InscripcionData[]): {
+		grid: Record<string, ScheduleEntry>;
+		classesCount: number;
+	} {
+		const grid: Record<string, ScheduleEntry> = {};
+		let classesCount = 0;
+
+		for (const ins of inscripciones) {
+			const subjName = (ins.asignatura || '').trim();
+			const rawList = ins.horarios || [];
+			if (!subjName || rawList.length === 0) continue;
+
+			for (const rawLine of rawList) {
+				const line = rawLine.trim();
+				if (!line) continue;
+
+				// Ejemplo real de InsWeb: "Teoría - A - NNN NN Martes 14:00/15:50"
+				const dayMatch = line.match(
+					/\b(Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado)\b/i
+				);
+				const timeMatch = line.match(/(\d{1,2}):(\d{2})\s*[/\-]\s*(\d{1,2}):(\d{2})/);
+				if (!dayMatch || !timeMatch) continue;
+
+				const day = normalizeDayName(dayMatch[1]);
+				if (!day) continue;
+
+				const startH = parseInt(timeMatch[1], 10);
+				const startM = parseInt(timeMatch[2], 10);
+				const endH = parseInt(timeMatch[3], 10);
+				const endM = parseInt(timeMatch[4], 10);
+				const exactTime = `${String(startH).padStart(2, '0')}:${String(startM).padStart(2, '0')}–${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
+
+				const lower = line.toLowerCase();
+				let type: ScheduleEntry['type'] = 'Teoría';
+				if (lower.includes('laboratorio') || lower.includes('lab')) {
+					type = 'Laboratorio';
+				} else if (lower.includes('práctica') || lower.includes('practica') || lower.includes('taller')) {
+					type = 'Práctica';
+				}
+
+				// Extraer sección si viene en formato "Tipo - A - ..."
+				const secMatch = line.match(/^[^-]+-\s*([A-Z0-9]+)\s*-/i);
+				const room = secMatch ? `Sec. ${secMatch[1].toUpperCase()}` : '';
+
+				const lastSlotHour = endM > 0 ? endH : Math.max(startH, endH - 1);
+				let placedAny = false;
+				for (let h = startH; h <= lastSlotHour; h++) {
+					if (h < 7 || h > 21) continue;
+					const slotLabel = `${String(h).padStart(2, '0')}:00 - ${String(h + 1).padStart(2, '0')}:00`;
+					const key = `${day}|${slotLabel}`;
+					grid[key] = {
+						subject: subjName,
+						type,
+						room,
+						exactTime,
+						source: 'insweb'
+					};
+					placedAny = true;
+				}
+				if (placedAny) classesCount += 1;
+			}
+		}
+
+		return { grid, classesCount };
+	}
+
+	function loadScheduleFromInsweb(forceOverwrite = true): void {
+		if (!studentData?.inscripciones?.length) return;
+		const { grid, classesCount } = parseInswebSchedule(studentData.inscripciones);
+		if (classesCount === 0) return;
+		if (forceOverwrite || Object.keys(scheduleGrid).length === 0) {
+			scheduleGrid = grid;
+			inswebClassesLoadedCount = classesCount;
+			saveSchedule();
+		}
+	}
 
 	function saveSchedule(): void {
 		try {
@@ -266,7 +371,8 @@
 				[selectedSlotKey]: {
 					subject: clean,
 					type: slotTypeInput,
-					room: slotRoomInput.trim()
+					room: slotRoomInput.trim(),
+					source: 'manual'
 				}
 			};
 		}
@@ -284,6 +390,7 @@
 
 	function clearSchedule(): void {
 		scheduleGrid = {};
+		inswebClassesLoadedCount = 0;
 		saveSchedule();
 		selectedSlotKey = null;
 	}
@@ -343,6 +450,7 @@
 				const targetCurr = detected ?? curriculum;
 				if (detected) selectedCareerKey = detected.careerKey;
 				applyInswebApproved(cached, targetCurr);
+				loadScheduleFromInsweb(false);
 			}
 			void loadFromInsweb();
 		}
@@ -661,19 +769,35 @@
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 				<div>
 					<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
-						Planificador de Horario de Clases (Lunes a Sábado)
+						Horario de Clases (Lunes a Sábado)
 					</h2>
 					<p class="font-body-sm text-body-sm text-on-surface-variant">
-						Hacé clic en cualquier bloque horario para asignar una materia habilitada. Tu horario se guarda automáticamente en el navegador.
+						{#if inswebClassesLoadedCount > 0}
+							Mostrando tus <strong>{inswebClassesLoadedCount} clases oficiales</strong> importadas de tu inscripción en InsWeb. También podés hacer clic en cualquier bloque para editar o agregar horarios.
+						{:else}
+							Hacé clic en cualquier bloque horario para asignar una materia habilitada, o cargá tu horario oficial desde tu inscripción en InsWeb.
+						{/if}
 					</p>
 				</div>
-				<button
-					type="button"
-					onclick={clearSchedule}
-					class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs font-semibold border border-outline-variant/30 self-start sm:self-auto cursor-pointer"
-				>
-					Limpiar horario
-				</button>
+				<div class="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+					{#if studentData?.inscripciones?.some((i) => (i.horarios?.length ?? 0) > 0)}
+						<button
+							type="button"
+							onclick={() => loadScheduleFromInsweb(true)}
+							class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold flex items-center gap-1 cursor-pointer shadow-xs"
+						>
+							<span class="material-symbols-outlined text-sm">sync</span>
+							<span>Cargar horario de InsWeb</span>
+						</button>
+					{/if}
+					<button
+						type="button"
+						onclick={clearSchedule}
+						class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs font-semibold border border-outline-variant/30 cursor-pointer"
+					>
+						Limpiar horario
+					</button>
+				</div>
 			</div>
 
 			{#if selectedSlotKey}
@@ -788,6 +912,11 @@
 													<span class="font-code-num text-[10px] text-on-surface-variant">
 														{entry.type}{entry.room ? ` • ${entry.room}` : ''}
 													</span>
+													{#if entry.exactTime}
+														<span class="font-code-num text-[10px] text-secondary font-semibold">
+															{entry.exactTime}
+														</span>
+													{/if}
 												</div>
 											{:else}
 												<span class="text-[11px] text-outline/60 flex items-center justify-center h-full">+</span>
