@@ -24,54 +24,54 @@
         theme: {
           extend: {
             colors: {
-              /* === LIGHT THEME === */
-              "secondary-fixed": "#d9e2ff",
-              "on-secondary-container": "#164089",
+              /* === LIGHT THEME (Espejo calibrado del Tema Oscuro) === */
+              "secondary-fixed": "#dbeafe",
+              "on-secondary-container": "#0f2544",
               "on-error-container": "#93000a",
-              "inverse-surface": "#213145",
+              "inverse-surface": "#0f172a",
               tertiary: "#1e0b00",
-              "on-secondary-fixed": "#001944",
+              "on-secondary-fixed": "#0f2544",
               "on-error": "#ffffff",
-              "surface-container-highest": "#d3e4fe",
-              error: "#ba1a1a",
-              background: "#f8f9ff",
-              "surface-container-high": "#dce9ff",
-              primary: "#001026",
-              secondary: "#385ca6",
-              "error-container": "#ffdad6",
+              "surface-container-highest": "#cbd5e1",
+              error: "#dc2626",
+              background: "#f1f5f9",
+              "surface-container-high": "#e2e8f0",
+              primary: "#1d4ed8",
+              secondary: "#0284c7",
+              "error-container": "#fee2e2",
               "on-tertiary-fixed-variant": "#6e3900",
-              "on-surface": "#0b1c30",
-              "surface-variant": "#d3e4fe",
-              "on-primary-fixed": "#001c3b",
-              "surface-bright": "#f8f9ff",
-              "primary-fixed-dim": "#b1c7f0",
-              outline: "#74777f",
+              "on-surface": "#0f172a",
+              "surface-variant": "#e2e8f0",
+              "on-primary-fixed": "#0f2544",
+              "surface-bright": "#f8fafc",
+              "primary-fixed-dim": "#93c5fd",
+              outline: "#64748b",
               "tertiary-fixed": "#ffdcc3",
               "on-tertiary-fixed": "#2f1500",
-              "on-primary-fixed-variant": "#314769",
-              "secondary-container": "#8eafff",
-              "primary-container": "#0b2545",
-              "on-surface-variant": "#44474e",
+              "on-primary-fixed-variant": "#1e3a8a",
+              "secondary-container": "#bae6fd",
+              "primary-container": "#0f2544",
+              "on-surface-variant": "#475569",
               "on-primary": "#ffffff",
-              "surface-container-low": "#eff4ff",
+              "surface-container-low": "#f8fafc",
               "on-tertiary-container": "#d47300",
               "tertiary-fixed-dim": "#ffb77d",
-              "inverse-primary": "#b1c7f0",
-              "secondary-fixed-dim": "#b0c6ff",
+              "inverse-primary": "#93c5fd",
+              "secondary-fixed-dim": "#7dd3fc",
               "tertiary-container": "#3c1d00",
               "surface-container-lowest": "#ffffff",
-              "surface-container": "#e5eeff",
-              "on-secondary-fixed-variant": "#1b448d",
-              "surface-tint": "#495f82",
+              "surface-container": "#eef2f7",
+              "on-secondary-fixed-variant": "#0369a1",
+              "surface-tint": "#1d4ed8",
               "on-secondary": "#ffffff",
-              "on-primary-container": "#778db2",
+              "on-primary-container": "#cbd5e1",
               "on-tertiary": "#ffffff",
-              "outline-variant": "#c4c6cf",
-              "on-background": "#0b1c30",
-              "primary-fixed": "#d5e3ff",
-              "surface-dim": "#cbdbf5",
-              "inverse-on-surface": "#eaf1ff",
-              surface: "#f8f9ff",
+              "outline-variant": "#cbd5e1",
+              "on-background": "#0f172a",
+              "primary-fixed": "#dbeafe",
+              "surface-dim": "#e2e8f0",
+              "inverse-on-surface": "#f1f5f9",
+              surface: "#f1f5f9",
             },
             borderRadius: {
               DEFAULT: "0.125rem",
@@ -207,6 +207,14 @@
       };
     </script>
     <style>
+      /* === LIGHT THEME ELEVATION (misma estética limpia que Dark Theme) === */
+      html:not(.dark) .bg-surface-container-lowest {
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.05);
+      }
+      html:not(.dark) .bg-surface\/90 {
+        background-color: rgba(241, 245, 249, 0.92);
+      }
+
       /* === DARK THEME OVERRIDES (Calibrado WCAG AA/AAA, elevación suave) === */
       .dark {
         --tw-bg-opacity: 1;

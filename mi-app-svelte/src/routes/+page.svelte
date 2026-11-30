@@ -297,20 +297,6 @@
                 >).
             </p>
         </div>
-
-        <div
-            class="flex items-center gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm self-start md:self-auto border border-outline-variant/30"
-        >
-            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
-            <div class="flex flex-col">
-                <span class="font-label-sm text-label-sm text-on-surface-variant"
-                    >Base de Datos SQLite</span
-                >
-                <span class="font-code-num text-code-num font-semibold text-on-surface">
-                    copilot.db / PBKDF2-HMAC
-                </span>
-            </div>
-        </div>
     </div>
 
     <!-- Grilla Principal -->
