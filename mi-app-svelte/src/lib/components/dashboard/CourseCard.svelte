@@ -12,14 +12,21 @@
 </script>
 
 <div
-	class="group flex flex-col rounded-xl bg-surface-container-lowest p-space-md shadow-sm transition-all hover:shadow-md relative overflow-hidden"
+	class="group flex flex-col rounded-xl bg-surface-container-lowest p-space-md shadow-sm transition-all hover:shadow-md relative overflow-hidden {course.hasAlertBorder
+		? 'ring-1 ring-red-500/40 dark:ring-red-400/45'
+		: course.status === 'en_curso'
+			? 'ring-1 ring-amber-500/35 dark:ring-amber-400/35'
+			: ''}"
 >
 	{#if course.hasAlertBorder}
-		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-red-600 dark:bg-red-500"></div>
+	{:else if course.status === 'en_curso'}
+		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500 dark:bg-amber-400"></div>
 	{/if}
 
 	<div
-		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 {course.hasAlertBorder
+		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 {course.hasAlertBorder ||
+		course.status === 'en_curso'
 			? 'pl-2'
 			: ''}"
 	>
@@ -45,10 +52,19 @@
 		<!-- Status badge -->
 		{#if course.statusBadge.type === 'error'}
 			<span
-				class="inline-flex items-center gap-1.5 rounded bg-error-container px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-error-container self-start sm:self-center"
+				class="inline-flex items-center gap-1.5 rounded bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-300/70 dark:border-red-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center"
 			>
 				{#if course.statusBadge.icon}
 					<span class="material-symbols-outlined text-xs">{course.statusBadge.icon}</span>
+				{/if}
+				{course.statusBadge.text}
+			</span>
+		{:else if course.status === 'en_curso'}
+			<span
+				class="inline-flex items-center gap-1.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center"
+			>
+				{#if course.statusBadge.dot}
+					<span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
 				{/if}
 				{course.statusBadge.text}
 			</span>
