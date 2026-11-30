@@ -59,52 +59,9 @@
 				{currentPeriod.label}
 			</span>
 		</div>
-
-		{#if authState.isLoggedIn && authState.user}
-			<div
-				class="flex items-center gap-1.5 bg-surface-container-lowest px-2 sm:px-space-sm py-1 rounded shadow-xs"
-			>
-				<span class="h-2 w-2 rounded-full {authState.user.isSynced ? 'bg-emerald-500' : 'bg-amber-500'} shrink-0"></span>
-				<span class="font-label-sm text-label-sm font-medium text-on-surface-variant truncate max-w-[120px] sm:max-w-none">
-					{authState.user.isSynced ? 'InsWeb' : 'Local'}
-				</span>
-				<span class="hidden sm:inline font-label-sm text-label-sm text-outline">(C.I. {authState.user.cedula})</span>
-			</div>
-		{:else}
-			<div
-				class="hidden sm:flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1 rounded shadow-xs opacity-80"
-			>
-				<span class="h-2 w-2 rounded-full bg-slate-400"></span>
-				<span class="font-label-sm text-label-sm font-medium text-outline">
-					Modo Invitado
-				</span>
-			</div>
-		{/if}
 	</div>
 
 	<div class="flex items-center gap-1 sm:gap-space-md">
-		<button
-			class="hidden xs:flex p-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface relative transition-colors cursor-pointer"
-			title="Notificaciones"
-			type="button"
-		>
-			<span class="material-symbols-outlined text-xl">notifications</span>
-			<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-error"></span>
-		</button>
-
-		<button
-			class="p-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer"
-			title="Sincronización Rápida"
-			type="button"
-			onclick={() => academicState.forceRescrape(authState.user?.cedula)}
-		>
-			<span
-				class="material-symbols-outlined text-xl {academicState.isRescraping ? 'animate-spin' : ''}"
-			>
-				sync
-			</span>
-		</button>
-
 		<!-- Botón de tema oscuro/claro -->
 		<button
 			class="p-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer"

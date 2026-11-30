@@ -31,22 +31,10 @@
 		>
 			<div class="flex items-center gap-space-sm">
 				<img
-					alt="Logo FIUNA"
-					class="h-8 w-auto object-contain"
-					src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgGX46pke8o-mdRRDA6fE3WkBE8pLWh4817om4sZtv8HbVqQGjJrI4_iPczi1zobQJVmouon7naEvBB8O8iEWrA3GqWT4AYaSM7HWmKdpbYI6bz4HD_e9W7XpStl9IlGIW09HlyIMY8-FsvcCvVajov_363rqAt4Ke9V_XCreCuoL6GOnijz6K-QDetbvWwLyn79PoVVTdyraKj6daA-EEW9DqhaN-DWjrkdPl3yZrLYmc3Otpghbx"
-					onerror={(e) => {
-						const img = e.currentTarget as HTMLImageElement;
-						img.classList.add('hidden');
-						img.nextElementSibling?.classList.remove('hidden');
-						img.nextElementSibling?.classList.add('flex');
-					}}
+					alt="Logo FIUNA Academic AI"
+					class="h-9 w-9 object-contain"
+					src="/favicon.png"
 				/>
-				<div
-					class="hidden h-8 w-8 items-center justify-center rounded-lg bg-brand-primary text-xs font-bold tracking-tight text-white shadow-sm"
-					aria-hidden="true"
-				>
-					FI
-				</div>
 				<div class="flex flex-col">
 					<span
 						class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-primary leading-none"
@@ -72,36 +60,9 @@
 			</button>
 		</div>
 
-		<!-- Institutional Context -->
-		<div class="px-space-md py-space-sm">
-			<div class="p-space-sm bg-surface-container-low rounded-lg">
-				<span
-					class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1"
-				>
-					Entorno Institucional
-				</span>
-				<div class="flex items-center gap-space-xs">
-					<span
-						class="material-symbols-outlined text-secondary text-sm"
-						>account_balance</span
-					>
-					<span
-						class="font-body-sm text-body-sm font-semibold text-on-surface"
-					>
-						Facultad de Ingeniería
-					</span>
-				</div>
-				<span
-					class="font-label-sm text-label-sm text-on-surface-variant block"
-				>
-					Univ. Nacional de Asunción
-				</span>
-			</div>
-		</div>
-
 		<!-- Nav Links -->
 		<nav
-			class="flex flex-col gap-1 px-space-md mt-space-xs overflow-y-auto flex-1"
+			class="flex flex-col gap-1 px-space-md mt-space-md overflow-y-auto flex-1"
 		>
 			{#each navItems as item (item.path)}
 				<a
@@ -140,14 +101,7 @@
 
 	<!-- Footer sutil del Sidebar -->
 	<div class="px-space-md py-space-sm border-t border-outline-variant/15 flex items-center justify-between text-on-surface-variant">
-		<button
-			type="button"
-			class="font-label-sm text-label-sm text-secondary hover:text-on-surface transition-colors flex items-center gap-1 cursor-pointer"
-			onclick={() => handleNavClick("feedback-ajustes-ia")}
-		>
-			<span class="material-symbols-outlined text-sm">help_outline</span>
-			Mesa de Ayuda
-		</button>
+		<span class="font-label-sm text-label-sm text-on-surface-variant/80">FIUNA • UNA</span>
 		<span class="font-code-num text-code-num text-xs opacity-70">v2.5.0</span>
 	</div>
 </aside>

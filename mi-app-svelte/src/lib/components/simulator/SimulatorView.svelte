@@ -307,39 +307,7 @@
 				copilot.db
 			</span>
 		</div>
-	{:else if simData.isRealData}
-		<div
-			class="p-space-md rounded-xl bg-surface-container-lowest border border-emerald-500/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md"
-		>
-			<div class="flex items-center gap-space-sm">
-				<div
-					class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0"
-				>
-					<span class="material-symbols-outlined text-xl">database</span>
-				</div>
-				<div class="flex flex-col">
-					<div class="flex items-center gap-2">
-						<span class="font-label-md text-label-md font-bold text-on-surface">
-							Simulador Conectado a Datos Reales
-						</span>
-						<span
-							class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-code-num text-xs font-semibold"
-						>
-							C.I. {user?.cedula}
-						</span>
-					</div>
-					<span class="font-body-sm text-body-sm text-on-surface-variant">
-						Analizando {simData.subjects.length} cátedras en curso oficiales. El Agente IA Copilot responderá con base en tu historial académico.
-					</span>
-				</div>
-			</div>
-
-			<span class="px-3 py-1 rounded-full bg-surface-container text-xs font-semibold text-secondary flex items-center gap-1 self-start sm:self-auto">
-				<span class="w-2 h-2 rounded-full {mlOnline ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}"></span>
-				Gemini + 5 Modelos ML/LSTM
-			</span>
-		</div>
-	{:else}
+	{:else if !simData.isRealData}
 		<div
 			class="p-space-md rounded-xl bg-surface-container-lowest border border-amber-500/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md"
 		>

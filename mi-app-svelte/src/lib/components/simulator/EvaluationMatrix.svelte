@@ -346,49 +346,5 @@
 				</span>
 			</div>
 		</div>
-
-		<!-- Asistencia Registrada Status Bar -->
-		<div
-			class="md:col-span-2 bg-surface-container-low p-space-md rounded-lg flex flex-col md:flex-row items-center justify-between gap-space-md"
-		>
-			<div class="flex items-center gap-space-md w-full md:w-auto">
-				<div
-					class="w-10 h-10 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center shrink-0"
-				>
-					<span class="material-symbols-outlined text-xl"
-						>event_available</span
-					>
-				</div>
-				<div class="flex flex-col">
-					<span
-						class="font-label-md text-label-md font-semibold text-on-surface"
-					>
-						Asistencia a Cátedra &amp; Talleres
-					</span>
-					<span
-						class="font-body-sm text-body-sm text-on-surface-variant"
-					>
-						{subject.attendedSessions} asistencias de referencia de {subject.totalSessions}
-						sesiones (no exportado por InsWeb)
-					</span>
-				</div>
-			</div>
-			<div
-				class="flex items-center gap-space-md w-full md:w-auto justify-end"
-			>
-				<div class="flex flex-col text-right">
-					<span
-						class="font-headline-sm text-headline-sm font-bold text-primary font-code-num"
-					>
-						{subject.attendanceRate.toFixed(1)}%
-					</span>
-					<span
-						class="font-label-sm text-label-sm text-emerald-700 dark:text-emerald-400 font-semibold"
-					>
-						{subject.attendanceArticle}
-					</span>
-				</div>
-			</div>
-		</div>
 	</div>
 </div>
