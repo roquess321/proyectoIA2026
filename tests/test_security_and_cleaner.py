@@ -131,8 +131,25 @@ class TestInswebScraperHelpers(unittest.TestCase):
         self.assertEqual(INSWEBScraper._parse_kv_metric(blob, "SUMATOTAL"), "67.00")
         self.assertEqual(INSWEBScraper._parse_kv_metric(blob, "DERECHO"), "S")
         self.assertEqual(INSWEBScraper._parse_kv_metric(blob, "SUMARECU"), "73.0")
-        self.assertIsNone(INSWEBScraper._parse_kv_metric(blob, "INEXISTENTE"))
+        self.assertIsNone(INSWEBScraper._parse_kv_metric("INEXISTENTE", "DERECHO"))
         self.assertIsNone(INSWEBScraper._parse_kv_metric(None, "DERECHO"))
+
+
+class TestScheduleCareerFiltering(unittest.TestCase):
+    def test_electromecanica_does_not_match_mecanica(self) -> None:
+        from backend.services.schedule import _carrera_compatible, cargar_calendario_oficial
+
+        self.assertFalse(_carrera_compatible("INGENIERIA MECANICA", ["INGENIERIA ELECTROMECANICA SEMESTRAL 2023"]))
+        self.assertTrue(_carrera_compatible("INGENIERIA ELECTROMECANICA", ["INGENIERIA ELECTROMECANICA SEMESTRAL 2023"]))
+        self.assertTrue(_carrera_compatible("CURSOS BASICOS", ["INGENIERIA ELECTROMECANICA SEMESTRAL 2023"]))
+
+        cal = cargar_calendario_oficial(
+            inscripciones=["MECANICA DE FLUIDOS", "MAQUINAS DE FLUJO"],
+            carreras_alumno=["INGENIERIA ELECTROMECANICA SEMESTRAL 2023"],
+        )
+        for ex in cal["examenes"]:
+            self.assertIn("Electromecanica", ex["subtitle"])
+            self.assertNotIn("Ingenieria Mecanica", ex["subtitle"])
 
 
 if __name__ == "__main__":

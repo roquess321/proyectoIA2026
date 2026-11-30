@@ -60,18 +60,30 @@ def _parsear_fecha(fecha_str: str) -> Optional[date]:
     return None
 
 
+_CARRERA_STOPWORDS = {"INGENIERIA", "SEMESTRAL", "OPTATIVAS", "INTENSIFICACION"}
+
+
+def _carrera_tokens(carrera_norm: str) -> set[str]:
+    return {
+        w
+        for w in carrera_norm.split()
+        if len(w) >= 5 and w not in _CARRERA_STOPWORDS and not w.isdigit()
+    }
+
+
 def _carrera_compatible(examen_carrera: str, carreras_alumno_norm: List[str]) -> bool:
     if not carreras_alumno_norm or not examen_carrera:
         return True
     ex_car = _normalizar(examen_carrera)
     if ex_car in {"CURSOS BASICOS", "ASIGNATURAS COMPLEMENTARIAS", "GENERAL", "TODAS"}:
         return True
+    ex_tokens = _carrera_tokens(ex_car)
     for car in carreras_alumno_norm:
-        # Comparar por palabra clave de la carrera (CIVIL, MECATRONICA, ELECTRONICA, etc.)
-        if ex_car in car or car in ex_car:
+        if ex_car == car:
             return True
-        ex_words = [w for w in ex_car.split() if len(w) >= 5 and w != "INGENIERIA"]
-        if any(w in car for w in ex_words):
+        car_tokens = _carrera_tokens(car)
+        # Comparar por tokens exactos de palabra (evita que "MECANICA" coincida con "ELECTROMECANICA")
+        if ex_tokens and car_tokens and (ex_tokens & car_tokens):
             return True
     return False
 
