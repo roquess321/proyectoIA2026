@@ -558,26 +558,20 @@
 									title={isOfficialApproved
 										? `Aprobada oficialmente en InsWeb${officialGrade ? ` (Nota ${officialGrade})` : ''} — bloqueada para evitar desmarcado accidental`
 										: 'Clic para simular aprobación / desmarcar'}
-									class="w-full text-left p-2 rounded-lg border transition-all flex items-start gap-2 {isOfficialApproved
-										? 'bg-emerald-500/18 border-emerald-500/50 text-on-surface cursor-default'
+									class="w-full text-left p-2.5 rounded-lg border transition-all flex items-start gap-2 shadow-2xs {isOfficialApproved
+										? 'bg-emerald-600 border-emerald-700 text-white cursor-default'
 										: dyn.status === 'aprobada'
-											? 'bg-emerald-500/12 border-emerald-500/40 border-dashed text-on-surface cursor-pointer hover:bg-emerald-500/20'
+											? 'bg-emerald-500 border-emerald-600 text-white cursor-pointer hover:bg-emerald-600'
 											: dyn.status === 'habilitada'
-												? 'bg-sky-500/12 border-sky-500/40 text-on-surface cursor-pointer hover:bg-sky-500/20'
+												? 'bg-sky-500 border-sky-600 text-white cursor-pointer hover:bg-sky-600'
 												: dyn.status === 'especial'
-													? 'bg-amber-500/12 border-amber-500/40 text-on-surface cursor-pointer hover:bg-amber-500/20'
-													: 'bg-surface-container-low border-outline-variant/25 text-on-surface-variant opacity-80 cursor-pointer hover:opacity-100'}"
+													? 'bg-amber-500 border-amber-600 text-white cursor-pointer hover:bg-amber-600'
+													: 'bg-slate-200 border-slate-300 text-slate-700 dark:bg-slate-700/80 dark:border-slate-600 dark:text-slate-200 cursor-pointer hover:bg-slate-300/80 dark:hover:bg-slate-700'}"
 								>
 									<span
-										class="material-symbols-outlined text-base mt-0.5 shrink-0 {isOfficialApproved
-											? 'text-emerald-600 dark:text-emerald-400'
-											: dyn.status === 'aprobada'
-												? 'text-emerald-500'
-												: dyn.status === 'habilitada'
-													? 'text-sky-600 dark:text-sky-400'
-													: dyn.status === 'especial'
-														? 'text-amber-600 dark:text-amber-400'
-														: 'text-outline'}"
+										class="material-symbols-outlined text-base mt-0.5 shrink-0 {dyn.status === 'bloqueada'
+											? 'text-slate-500 dark:text-slate-400'
+											: 'text-white'}"
 									>
 										{isOfficialApproved
 											? 'verified'
@@ -595,16 +589,20 @@
 												{subj.name}
 											</span>
 											{#if isOfficialApproved}
-												<span class="material-symbols-outlined text-[13px] text-emerald-600/80 dark:text-emerald-400/80 shrink-0" title="Bloqueada (Acta oficial)">
+												<span class="material-symbols-outlined text-[13px] text-white/85 shrink-0" title="Bloqueada (Acta oficial)">
 													lock
 												</span>
 											{:else if inProgressSet.has(subj.code) && dyn.status !== 'aprobada'}
-												<span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-primary text-on-primary shrink-0">
+												<span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-black/25 text-white shrink-0">
 													Cursando
 												</span>
 											{/if}
 										</div>
-										<span class="font-code-num text-[10px] text-outline mt-0.5 truncate">
+										<span
+											class="font-code-num text-[10px] mt-0.5 truncate {dyn.status === 'bloqueada'
+												? 'text-slate-500 dark:text-slate-300/80'
+												: 'text-white/85'}"
+										>
 											{#if isOfficialApproved}
 												Oficial{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
 											{:else if dyn.status === 'aprobada'}
