@@ -6,6 +6,8 @@
 	import {
 		OFFICIAL_CURRICULA,
 		findCurriculumSubject,
+		resolveOfficialCurriculum,
+		type OfficialCurriculum,
 		type OfficialCurriculumSubject
 	} from '../../data/mallas-oficiales';
 	import {
@@ -17,10 +19,13 @@
 	type ActiveTab = 'malla' | 'horario' | 'abaco';
 	let activeTab = $state<ActiveTab>('malla');
 
-	// Malla oficial activa (MCT 2023 por defecto; extensible a más carreras)
-	const curriculum = OFFICIAL_CURRICULA[0];
-	const byCode = new Map<string, OfficialCurriculumSubject>(
-		curriculum.subjects.map((s) => [s.code, s])
+	// Selector reactivo de carrera oficial (MCT 2023, CIV 2023, EMCA 2023)
+	let selectedCareerKey = $state<string>(OFFICIAL_CURRICULA[0].careerKey);
+	let curriculum = $derived<OfficialCurriculum>(
+		OFFICIAL_CURRICULA.find((c) => c.careerKey === selectedCareerKey) ?? OFFICIAL_CURRICULA[0]
+	);
+	let byCode = $derived(
+		new Map<string, OfficialCurriculumSubject>(curriculum.subjects.map((s) => [s.code, s]))
 	);
 	const semesters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
@@ -37,13 +42,16 @@
 
 	const user = $derived(authState.user);
 
-	function applyInswebApproved(summary: EstudianteSummary): void {
+	function applyInswebApproved(
+		summary: EstudianteSummary,
+		targetCurriculum: OfficialCurriculum = curriculum
+	): void {
 		const app = new Set<string>();
 		const gradesMap: Record<string, number> = {};
 		const cur = new Set<string>();
 		for (const nota of summary.notas || []) {
 			if (nota.aprobado && typeof nota.nota === 'number' && nota.nota >= 2) {
-				const match = findCurriculumSubject(curriculum, nota.asignatura);
+				const match = findCurriculumSubject(targetCurriculum, nota.asignatura);
 				if (match) {
 					app.add(match.code);
 					gradesMap[match.code] = Math.max(gradesMap[match.code] ?? 0, nota.nota);
@@ -51,7 +59,7 @@
 			}
 		}
 		for (const ins of summary.inscripciones || []) {
-			const match = findCurriculumSubject(curriculum, ins.asignatura);
+			const match = findCurriculumSubject(targetCurriculum, ins.asignatura);
 			if (match && !app.has(match.code)) cur.add(match.code);
 		}
 		officialApprovedCodes = Array.from(app);
@@ -72,13 +80,34 @@
 		}
 	}
 
+	function handleCareerChange(newKey: string): void {
+		selectedCareerKey = newKey;
+		simulatedApprovedCodes = [];
+		const nextCurr =
+			OFFICIAL_CURRICULA.find((c) => c.careerKey === newKey) ?? OFFICIAL_CURRICULA[0];
+		if (studentData) {
+			applyInswebApproved(studentData, nextCurr);
+		} else {
+			officialApprovedCodes = [];
+			officialGradeByCode = {};
+			inProgressCodes = [];
+		}
+	}
+
 	async function loadFromInsweb(): Promise<void> {
 		if (!user?.cedula) return;
 		isLoadingStudent = true;
 		try {
 			const data = await getEstudiante(user.cedula);
 			studentData = data;
-			applyInswebApproved(data);
+			const detected = resolveOfficialCurriculum(
+				`${user?.carrera || ''} ${(data.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
+			);
+			const targetCurr = detected ?? curriculum;
+			if (detected) {
+				selectedCareerKey = detected.careerKey;
+			}
+			applyInswebApproved(data, targetCurr);
 		} catch {
 			// Mantiene estado interactivo local si el backend está offline
 		} finally {
@@ -314,9 +343,23 @@
 	<!-- Cabecera -->
 	<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
 		<div class="flex flex-col gap-1">
-			<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-				Malla Dinámica &amp; Planificador FIUNA
-			</h1>
+			<div class="flex flex-wrap items-center gap-space-sm">
+				<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+					Malla Dinámica &amp; Planificador FIUNA
+				</h1>
+				<select
+					value={selectedCareerKey}
+					onchange={(e) => handleCareerChange(e.currentTarget.value)}
+					aria-label="Seleccionar carrera oficial"
+					class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 font-label-sm text-xs sm:text-sm font-bold text-primary shadow-xs cursor-pointer focus:outline-none focus:border-primary"
+				>
+					{#each OFFICIAL_CURRICULA as cur (cur.careerKey)}
+						<option value={cur.careerKey}>
+							{cur.careerName} ({cur.plan} • {cur.totalSubjects} mat.)
+						</option>
+					{/each}
+				</select>
+			</div>
 			<p class="font-body-md text-body-md text-on-surface-variant">
 				Simulá el desbloqueo de correlativas ({curriculum.careerName} — {curriculum.plan}), controlá tu plazo de permanencia, armá tu horario semanal y calculá notas en el Ábaco Oficial.
 			</p>
