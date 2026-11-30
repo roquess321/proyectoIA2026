@@ -438,6 +438,46 @@ export function resolveOfficialCurriculum(
 }
 
 /**
+ * Selecciona la malla oficial que mayor cantidad de asignaturas del estudiante contiene
+ * (cruzando notas e inscripciones reales). En caso de empate (ej. materias de Ciclo Básico),
+ * desempata priorizando la carrera declarada del alumno.
+ */
+export function resolveBestCurriculumForStudent(
+  notas: NotaFinalData[] = [],
+  inscripciones: InscripcionData[] = [],
+  careerText?: string | null,
+): OfficialCurriculum {
+  const declared = resolveOfficialCurriculum(careerText);
+  const subjectNames = [
+    ...notas.map((n) => n.asignatura),
+    ...inscripciones.map((i) => i.asignatura),
+  ].filter((name): name is string => Boolean(name && name.trim()));
+
+  if (subjectNames.length === 0) {
+    return declared ?? OFFICIAL_CURRICULA[0];
+  }
+
+  let bestCur: OfficialCurriculum = declared ?? OFFICIAL_CURRICULA[0];
+  let bestScore = -1;
+
+  for (const cur of OFFICIAL_CURRICULA) {
+    const matchedCodes = new Set<string>();
+    for (const rawName of subjectNames) {
+      const match = findCurriculumSubject(cur, rawName);
+      if (match) matchedCodes.add(match.code);
+    }
+    const tieBreaker = declared && cur.careerKey === declared.careerKey ? 0.5 : 0;
+    const score = matchedCodes.size + tieBreaker;
+    if (score > bestScore) {
+      bestScore = score;
+      bestCur = cur;
+    }
+  }
+
+  return bestCur;
+}
+
+/**
  * Busca una asignatura dentro de la malla oficial comparando nombre normalizado y alias de InsWeb.
  */
 export function findCurriculumSubject(

@@ -11,6 +11,7 @@
 	import {
 		OFFICIAL_CURRICULA,
 		findCurriculumSubject,
+		resolveBestCurriculumForStudent,
 		resolveOfficialCurriculum,
 		type OfficialCurriculum,
 		type OfficialCurriculumSubject
@@ -24,8 +25,42 @@
 	type ActiveTab = 'malla' | 'horario' | 'abaco';
 	let activeTab = $state<ActiveTab>('malla');
 
-	// Selector reactivo de carrera oficial (MCT 2023, CIV 2023, EMCA 2023)
-	let selectedCareerKey = $state<string>(OFFICIAL_CURRICULA[0].careerKey);
+	const CAREER_STORAGE_PREFIX = 'fiuna_primary_career_v1_';
+
+	function getInitialCareerKey(): string {
+		const cedula = authState.user?.cedula;
+		if (cedula) {
+			const cached = getCachedEstudiante(cedula);
+			if (cached) {
+				const careerTxt = `${authState.user?.carrera || ''} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`;
+				return resolveBestCurriculumForStudent(cached.notas, cached.inscripciones, careerTxt).careerKey;
+			}
+			if (typeof window !== 'undefined') {
+				try {
+					const savedKey = localStorage.getItem(`${CAREER_STORAGE_PREFIX}${cedula.trim()}`);
+					if (savedKey && OFFICIAL_CURRICULA.some((c) => c.careerKey === savedKey)) {
+						return savedKey;
+					}
+				} catch {
+					// Ignorar storage inaccesible
+				}
+			}
+			const declared = resolveOfficialCurriculum(authState.user?.carrera);
+			if (declared) return declared.careerKey;
+		}
+		return OFFICIAL_CURRICULA[0].careerKey;
+	}
+
+	function savePrimaryCareerForUser(cedula: string, careerKey: string): void {
+		try {
+			localStorage.setItem(`${CAREER_STORAGE_PREFIX}${cedula.trim()}`, careerKey);
+		} catch {
+			// Ignorar storage inaccesible
+		}
+	}
+
+	// Selector reactivo de carrera oficial (MCT 2023, CIV 2023, EMCA 2023, MEC 2023)
+	let selectedCareerKey = $state<string>(getInitialCareerKey());
 	let curriculum = $derived<OfficialCurriculum>(
 		OFFICIAL_CURRICULA.find((c) => c.careerKey === selectedCareerKey) ?? OFFICIAL_CURRICULA[0]
 	);
@@ -105,14 +140,11 @@
 		try {
 			const data = await getEstudiante(user.cedula);
 			studentData = data;
-			const detected = resolveOfficialCurriculum(
-				`${user?.carrera || ''} ${(data.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
-			);
-			const targetCurr = detected ?? curriculum;
-			if (detected) {
-				selectedCareerKey = detected.careerKey;
-			}
-			applyInswebApproved(data, targetCurr);
+			const careerTxt = `${user?.carrera || ''} ${(data.inscripciones || []).map((i) => i.carrera || '').join(' ')}`;
+			const bestCurr = resolveBestCurriculumForStudent(data.notas, data.inscripciones, careerTxt);
+			selectedCareerKey = bestCurr.careerKey;
+			savePrimaryCareerForUser(user.cedula, bestCurr.careerKey);
+			applyInswebApproved(data, bestCurr);
 			loadScheduleFromInsweb(false);
 		} catch {
 			// Mantiene estado interactivo local si el backend está offline
@@ -467,19 +499,21 @@
 				const cached = getCachedEstudiante(currentCedula);
 				if (cached) {
 					studentData = cached;
-					const detected = resolveOfficialCurriculum(
-						`${currentCarrera} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
-					);
-					const targetCurr = detected ?? curriculum;
-					if (detected) selectedCareerKey = detected.careerKey;
-					applyInswebApproved(cached, targetCurr);
+					const careerTxt = `${currentCarrera} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`;
+					const bestCurr = resolveBestCurriculumForStudent(cached.notas, cached.inscripciones, careerTxt);
+					selectedCareerKey = bestCurr.careerKey;
+					savePrimaryCareerForUser(currentCedula, bestCurr.careerKey);
+					applyInswebApproved(cached, bestCurr);
 					loadScheduleFromInsweb(false);
 				} else {
 					studentData = null;
+					const declared = resolveOfficialCurriculum(currentCarrera);
+					if (declared) selectedCareerKey = declared.careerKey;
 				}
 				void loadFromInsweb();
 			} else {
 				studentData = null;
+				selectedCareerKey = OFFICIAL_CURRICULA[0].careerKey;
 			}
 		});
 	});
