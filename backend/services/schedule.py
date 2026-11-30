@@ -156,10 +156,12 @@ def cargar_calendario_oficial(
             sort_key = 9999999
 
         es_final = "final" in instancia.lower()
-        if es_final:
-            urgency = "final"
-        elif 0 <= days_remaining <= 7:
+        if 0 <= days_remaining <= 7:
             urgency = "critical"
+        elif 8 <= days_remaining <= 14:
+            urgency = "warning"
+        elif es_final:
+            urgency = "final"
         else:
             urgency = "normal"
 

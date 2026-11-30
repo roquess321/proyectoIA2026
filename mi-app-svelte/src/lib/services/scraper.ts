@@ -187,7 +187,7 @@ export interface OfficialExamItem {
   subtitle: string;
   days_remaining: number;
   time: string;
-  urgency: "normal" | "critical" | "final";
+  urgency: "normal" | "warning" | "critical" | "final";
 }
 
 export interface OfficialScheduleResponse {

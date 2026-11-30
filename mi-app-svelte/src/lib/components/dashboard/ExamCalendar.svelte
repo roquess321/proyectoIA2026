@@ -55,14 +55,29 @@
 	<div class="mt-space-md flex flex-col gap-space-sm">
 		{#each exams as exam (exam.id)}
 			<div
-				class="flex items-center justify-between p-space-sm rounded-lg {exam.urgency === 'final'
-					? 'bg-surface-container-high'
-					: 'bg-surface-container-low hover:bg-surface-container'} transition-colors"
+				class="flex items-center justify-between p-space-sm rounded-lg {exam.urgency === 'critical'
+					? 'bg-red-50/70 dark:bg-red-950/25 border border-red-300/60 dark:border-red-500/35'
+					: exam.urgency === 'warning'
+						? 'bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300/60 dark:border-amber-500/35'
+						: exam.urgency === 'final'
+							? 'bg-surface-container-high'
+							: 'bg-surface-container-low hover:bg-surface-container'} transition-colors"
 			>
 				<div class="flex items-center gap-space-sm">
 					{#if exam.urgency === 'critical'}
 						<div
-							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-error-container text-on-error-container shadow-sm"
+							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border border-red-300/80 dark:border-red-500/45 shadow-sm shrink-0"
+						>
+							<span class="font-label-sm text-label-sm font-bold uppercase leading-none">
+								{exam.month}
+							</span>
+							<span class="font-headline-sm text-headline-sm font-bold font-code-num leading-tight">
+								{exam.day}
+							</span>
+						</div>
+					{:else if exam.urgency === 'warning'}
+						<div
+							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/45 shadow-sm shrink-0"
 						>
 							<span class="font-label-sm text-label-sm font-bold uppercase leading-none">
 								{exam.month}
@@ -73,7 +88,7 @@
 						</div>
 					{:else if exam.urgency === 'final'}
 						<div
-							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-primary text-on-primary shadow-sm"
+							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-primary text-on-primary shadow-sm shrink-0"
 						>
 							<span class="font-label-sm text-label-sm font-bold uppercase leading-none">
 								{exam.month}
@@ -84,7 +99,7 @@
 						</div>
 					{:else}
 						<div
-							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-surface-container-lowest text-on-surface shadow-sm"
+							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-surface-container-lowest text-on-surface shadow-sm shrink-0"
 						>
 							<span
 								class="font-label-sm text-label-sm font-bold text-secondary uppercase leading-none"
@@ -103,20 +118,22 @@
 						</span>
 						<span
 							class="font-body-sm text-body-sm {exam.urgency === 'critical'
-								? 'text-error font-medium'
-								: 'text-on-surface-variant'}"
+								? 'text-red-700 dark:text-red-300 font-medium'
+								: exam.urgency === 'warning'
+									? 'text-amber-800 dark:text-amber-300 font-medium'
+									: 'text-on-surface-variant'}"
 						>
 							{exam.subtitle}
 						</span>
 					</div>
 				</div>
 
-				<div class="flex flex-col items-end">
+				<div class="flex flex-col items-end shrink-0">
 					<span
 						class="font-label-sm text-label-sm font-bold font-code-num {exam.urgency === 'critical'
-							? 'text-error'
-							: exam.urgency === 'final'
-								? 'text-secondary'
+							? 'text-red-700 dark:text-red-400'
+							: exam.urgency === 'warning'
+								? 'text-amber-700 dark:text-amber-300'
 								: 'text-secondary'}"
 					>
 						{exam.daysRemaining} DÍAS

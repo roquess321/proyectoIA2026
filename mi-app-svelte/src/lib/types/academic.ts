@@ -70,5 +70,5 @@ export interface ExamEvent {
 	subtitle: string;
 	daysRemaining: number;
 	time: string;
-	urgency: 'normal' | 'critical' | 'final';
+	urgency: 'normal' | 'warning' | 'critical' | 'final';
 }
