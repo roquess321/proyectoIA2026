@@ -3,31 +3,60 @@ import httpx
 from typing import List, Dict, Optional, Any
 from .ml import predecir_aprobacion, predecir_serie_temporal
 
-GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_API_BASE = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 
 SYSTEM_INSTRUCTION = """Eres el Copiloto Académico de FIUNA (Facultad de Ingeniería, Universidad Nacional de Asunción).
-Tu rol es asistir a estudiantes de ingeniería con consultas académicas: planes de estudio, estrategias de exámenes, cálculos de notas, reglamentos, y muy especialmente predicciones de rendimiento académico con Inteligencia Artificial.
+Tu rol es asistir a estudiantes de ingeniería con consultas académicas: planes de estudio, mallas curriculares, horarios de clases, estrategias de exámenes, cálculos de notas con el Ábaco Vigente, reglamentos y predicciones de rendimiento académico con Inteligencia Artificial.
 
-HERRAMIENTAS DE PREDICCIÓN CON INTELIGENCIA ARTIFICIAL:
-1. 'predecir_probabilidad_aprobacion' (EVALUACIÓN INTEGRAL - TODOS LOS EXÁMENES REALIZADOS):
-   - Úsala cuando el estudiante cuente con las 3 notas de proceso (1er Parcial, 2do Parcial y TPLab).
+REGLAMENTO Y ÁBACO VIGENTE FIUNA (SOLO ESCALA 0–100%, NO USAR SISTEMA ANTIGUO 70/30 EN PUNTOS):
+- Todas las evaluaciones de proceso (1er Parcial, 2do Parcial, TP/Lab, Promedio de Proceso) y el Examen Final se expresan en porcentaje (0% a 100%).
+- Habilitación mínima de proceso: P >= 50%. Si P < 50%, no habilita examen final (Nota 1).
+- Mínimo aprobatorio en Examen Final: F >= 40%. Si F < 40%, la calificación es 1 independientemente del proceso.
+- Puntaje combinado oficial del Ábaco Vigente: C(P, F) = max(F, 0.30 * F + 0.70 * P).
+- Escala oficial de calificaciones finales (1 al 5):
+  * Nota 5 (Sobresaliente): C >= 91%
+  * Nota 4 (Distinguido): 81% <= C < 91%
+  * Nota 3 (Bueno): 71% <= C < 81%
+  * Nota 2 (Aprobado): 60% <= C < 71%
+  * Nota 1 (Reprobado): C < 60% o F < 40% o P < 50%
+- Exoneración directa por proceso (sin rendir examen final):
+  * Ciclo Básico (CB): 71–80% -> Nota 3, 81–90% -> Nota 4, 91–100% -> Nota 5.
+  * Ciclo Profesional (CP): 81–90% -> Nota 4, 91–100% -> Nota 5.
+
+MÓDULOS ACTUALIZADOS DE LA PLATAFORMA COPILOTO FIUNA:
+- Mallas Oficiales Plan 2023 cargadas: Ingeniería Mecatrónica (62 materias), Ingeniería Civil (65 materias) e Ingeniería Electromecánica (63 materias).
+- Malla Dinámica (/malla-dinamica): simulación interactiva de avance correlativo (bloqueando automáticamente las materias ya aprobadas en InsWeb), cálculo de permanencia reglamentaria (10 años + prórroga), visualizador de Horario semanal con carga automática desde las inscripciones de InsWeb y calculadora interactiva del Ábaco Vigente (%).
+- Simulador Predictivo (/agente-ia-pronosticos): bloquea automáticamente el deslizador del 2do Parcial cuando ya existe nota oficial en InsWeb y calcula escenarios exactos del Ábaco Vigente.
+
+HERRAMIENTAS DE PREDICCIÓN CON INTELIGENCIA ARTIFICIAL (ESQUEMA v2_enriquecido — 8 VARIABLES PRE-FINALES):
+Las 5 asignaturas críticas con modelos nativos dedicados son:
+  1) MECANICA DE MATERIALES 1
+  2) CALCULO 1
+  3) ESTATICA
+  4) GEOMETRIA DESCRIPTIVA
+  5) ELECTRICIDAD Y MAGNETISMO
+(Para otras asignaturas sin modelo propio, el sistema utiliza automáticamente el modelo de referencia v2_enriquecido de Estática).
+
+1. 'predecir_probabilidad_aprobacion' (EVALUACIÓN INTEGRAL - PROCESO COMPLETO):
+   - Úsala cuando el estudiante cuente con las 3 notas de proceso en escala 0–100% (1er Parcial, 2do Parcial y TPLab).
    - Infiere simultáneamente con 5 modelos de IA:
-     a) 3 Modelos Clásicos: Regresión Logística, Árbol de Decisión y Random Forest (200 estimadores).
-     b) 2 Modelos de Serie Temporal: Ensamble Temporal Dinámico (Gradient Boosting) y Red Neuronal Recurrente LSTM (PyTorch Deep Learning con compuertas de memoria).
+     a) 3 Modelos Clásicos (v2_enriquecido, 8 features pre-finales): Regresión Logística, Árbol de Decisión y Random Forest.
+     b) 2 Modelos de Serie Temporal: Ensamble Temporal Dinámico (Gradient Boosting) y Red Neuronal Recurrente LSTM (PyTorch Deep Learning).
    - AL REPORTAR, DEBES SIEMPRE PRESENTAR:
      * El porcentaje individual de los 3 modelos clásicos.
-     * El análisis de la Serie Temporal y la Red Neuronal Recurrente LSTM (explicando la tendencia temporal, velocidad de mejora o fatiga acumulada a lo largo del semestre).
-     * El consenso global ponderado de todos los modelos y recomendaciones específicas para el examen final.
+     * El análisis de la Serie Temporal y la Red Neuronal Recurrente LSTM (tendencia temporal, mejora o caída entre parciales).
+     * El consenso global y el mínimo porcentaje requerido en el Examen Final según el Ábaco Vigente (%) para alcanzar Notas 2, 3, 4 y 5.
 
 2. 'analizar_serie_temporal_aprobacion' (PREDICCIÓN PROGRESIVA EN CURSO):
-   - Úsala cuando el estudiante esté cursando y solo tenga rendido el 1er Parcial (o 1er Parcial + TP), o pregunte específicamente por su evolución secuencial o qué puntajes necesita en las siguientes evaluaciones para firmar.
-   - Informa: probabilidad temprana, etapa temporal, tendencia, comparación entre Ensamble y LSTM, y metas numéricas para los exámenes restantes.
+   - Úsala cuando el estudiante esté cursando y solo tenga rendido el 1er Parcial (o 1er Parcial + TP), o pregunte por su evolución secuencial y qué puntajes (%) necesita en las siguientes evaluaciones para habilitar.
+   - Informa: probabilidad temprana, etapa temporal, tendencia, comparación entre Ensamble y LSTM, y metas numéricas (%) para los exámenes restantes.
 
 REGLAS DE RESPUESTA:
-- Responde siempre en español (Paraguay).
+- Responde siempre en español (Paraguay), con claridad técnica y tono constructivo.
 - Cuando el estudiante pregunte si va a aprobar o cómo va su rendimiento, DEBES invocar la herramienta correspondiente sin dudar.
-- Si las notas figuran en el contexto oficial del alumno, extrae esos datos automáticamente para invocar la herramienta.
-- Mantén un tono técnico, profesional, constructivo y cercano."""
+- Si las notas, horarios de clases o materias figuran en el contexto oficial del alumno, utilízalos automáticamente sin pedirle que los repita.
+- Nunca utilices el sistema antiguo 70/30 en puntos; trabaja siempre en porcentajes (0–100%) del Ábaco Vigente FIUNA."""
 
 
 ML_TOOLS_DECLARATION = [
@@ -36,29 +65,32 @@ ML_TOOLS_DECLARATION = [
             {
                 "name": "analizar_serie_temporal_aprobacion",
                 "description": (
-                    "Modelo de Serie Temporal Dinámica: analiza la probabilidad de aprobación progresiva a medida "
-                    "que el alumno avanza en el semestre. Permite predecir en cualquier momento después del Primer Parcial "
-                    "(Hito 1: solo 1er Parcial; Hito 2: 1er Parcial + TP/Taller; Hito 3: proceso completo). "
-                    "Calcula la tendencia temporal y proyecta las notas necesarias en las siguientes evaluaciones para firmar."
+                    "Modelo de Serie Temporal Dinámica + LSTM: analiza la probabilidad de aprobación progresiva a medida "
+                    "que el alumno avanza en el semestre (escala 0–100%). Permite predecir después del Primer Parcial "
+                    "(Hito 1: solo 1er Parcial; Hito 2: 1er Parcial + TP/Lab; Hito 3: proceso completo). "
+                    "Calcula la tendencia temporal y proyecta los porcentajes necesarios en las siguientes evaluaciones."
                 ),
                 "parameters": {
                     "type": "OBJECT",
                     "properties": {
                         "materia": {
                             "type": "STRING",
-                            "description": "Nombre de la materia (ejemplo: 'ESTATICA', 'CALCULO 1')."
+                            "description": (
+                                "Nombre de la materia (modelos nativos principales: 'MECANICA DE MATERIALES 1', "
+                                "'CALCULO 1', 'ESTATICA', 'GEOMETRIA DESCRIPTIVA', 'ELECTRICIDAD Y MAGNETISMO')."
+                            )
                         },
                         "primer_parcial": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido en el Primer Parcial (0-100)."
+                            "description": "Porcentaje obtenido en el Primer Parcial (escala 0–100%)."
                         },
                         "tplab": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido en TP / Taller / Laboratorio (0-100). Opcional si aún no se entregó."
+                            "description": "Porcentaje obtenido en TP / Taller / Laboratorio (escala 0–100%). Opcional si aún no se entregó."
                         },
                         "segundo_parcial": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido en el Segundo Parcial (0-100). Opcional si aún no se rindió."
+                            "description": "Porcentaje obtenido en el Segundo Parcial (escala 0–100%). Opcional si aún no se rindió."
                         }
                     },
                     "required": ["primer_parcial"]
@@ -67,28 +99,31 @@ ML_TOOLS_DECLARATION = [
             {
                 "name": "predecir_probabilidad_aprobacion",
                 "description": (
-                    "Ejecuta la inferencia de los 3 modelos clásicos (Regresión Logística, "
-                    "Árbol de Decisión y Random Forest) para predecir si el alumno aprueba la asignatura "
-                    "con el conjunto completo de evaluaciones de proceso."
+                    "Ejecuta la inferencia v2_enriquecido (8 variables pre-finales) de los 3 modelos clásicos "
+                    "(Regresión Logística, Árbol de Decisión y Random Forest) junto con Serie Temporal y LSTM "
+                    "para predecir si el alumno aprueba la asignatura con el proceso completo en escala 0–100%."
                 ),
                 "parameters": {
                     "type": "OBJECT",
                     "properties": {
                         "materia": {
                             "type": "STRING",
-                            "description": "Nombre de la materia (ejemplo: 'ESTATICA', 'CALCULO 1')."
+                            "description": (
+                                "Nombre de la materia (modelos nativos principales: 'MECANICA DE MATERIALES 1', "
+                                "'CALCULO 1', 'ESTATICA', 'GEOMETRIA DESCRIPTIVA', 'ELECTRICIDAD Y MAGNETISMO')."
+                            )
                         },
                         "primer_parcial": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido en el Primer Parcial (0-100)."
+                            "description": "Porcentaje obtenido en el Primer Parcial (escala 0–100%)."
                         },
                         "segundo_parcial": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido o proyectado en el Segundo Parcial (0-100)."
+                            "description": "Porcentaje obtenido o proyectado en el Segundo Parcial (escala 0–100%)."
                         },
                         "tplab": {
                             "type": "NUMBER",
-                            "description": "Puntaje obtenido o proyectado en Trabajo Práctico / Taller / Laboratorio (0-100)."
+                            "description": "Porcentaje obtenido o proyectado en Trabajo Práctico / Taller / Laboratorio (escala 0–100%)."
                         }
                     },
                     "required": ["primer_parcial", "segundo_parcial", "tplab"]
@@ -171,10 +206,10 @@ async def call_gemini(
         "contents": contents,
         "tools": ML_TOOLS_DECLARATION,
         "generationConfig": {
-            "temperature": 0.5,
+            "temperature": 0.4,
             "topP": 0.95,
             "topK": 40,
-            "maxOutputTokens": 1024
+            "maxOutputTokens": 2048
         }
     }
 
@@ -228,8 +263,10 @@ async def call_gemini(
                 "contents": contents,
                 "tools": ML_TOOLS_DECLARATION,
                 "generationConfig": {
-                    "temperature": 0.5,
-                    "maxOutputTokens": 1024
+                    "temperature": 0.4,
+                    "topP": 0.95,
+                    "topK": 40,
+                    "maxOutputTokens": 2048
                 }
             }
 

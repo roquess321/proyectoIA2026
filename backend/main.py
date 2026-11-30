@@ -236,8 +236,10 @@ async def chat_endpoint(request: ChatRequest, db: Session = Depends(get_db)):
             )
             evals_str = ", ".join([f"{p.tipo_examen}: {p.puntaje if p.puntaje is not None else 'Pendiente'}" for p in parciales_asig])
             periodo_tag = f", Periodo {latest_periodo}" if latest_periodo else ""
+            horarios_str = "; ".join(ins.horarios) if ins.horarios else ""
+            horarios_tag = f" | Horario: {horarios_str}" if horarios_str else ""
             materias_en_curso.append(
-                f"- {ins.asignatura} (Semestre {ins.semestre or 'N/A'}{periodo_tag}) -> {evals_str if evals_str else 'Sin evaluaciones cargadas aún'}"
+                f"- {ins.asignatura} (Semestre {ins.semestre or 'N/A'}{periodo_tag}) -> {evals_str if evals_str else 'Sin evaluaciones cargadas aún'}{horarios_tag}"
             )
 
         student_context = (
