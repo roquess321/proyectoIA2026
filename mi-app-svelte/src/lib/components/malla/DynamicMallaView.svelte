@@ -519,7 +519,19 @@
 	}
 
 	function compactNorm(text: string): string {
-		return normalizeSubjectName(text).replace(/\s+/g, '');
+		return normalizeSubjectName(text)
+			.replace(/\([^)]*\)/g, '')
+			.replace(/\s+/g, '');
+	}
+
+	function simulatePassInProgress(): void {
+		const next = new Set(simulatedApprovedCodes);
+		for (const code of inProgressCodes) {
+			if (!officialApprovedSet.has(code)) {
+				next.add(code);
+			}
+		}
+		simulatedApprovedCodes = Array.from(next);
 	}
 
 	interface NextSubjectOffer {
@@ -554,6 +566,12 @@
 				const cBlk = compactNorm(blk.asignatura);
 				if (!cBlk) return false;
 				if (subjNames.has(cBlk)) return true;
+				// Coincidencia tolerante (ej. singular/plural o prefijo >= 8 caracteres)
+				for (const sn of subjNames) {
+					if (sn.length >= 8 && (cBlk.includes(sn) || sn.includes(cBlk))) {
+						return true;
+					}
+				}
 				const viaFinder = findCurriculumSubject(curriculum, blk.asignatura);
 				return viaFinder?.code === subj.code;
 			});
@@ -1275,7 +1293,17 @@
 							Se actualiza automáticamente según las materias <strong>habilitadas</strong> en tu Malla Dinámica (incluyendo aprobaciones simuladas) y la resolución oficial vigente en <code>data/Horarios de clases/</code>.
 						</p>
 					</div>
-					<div class="flex items-center gap-2 self-start sm:self-auto">
+					<div class="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+						{#if inProgressCodes.length > 0}
+							<button
+								type="button"
+								onclick={simulatePassInProgress}
+								class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer shadow-xs"
+							>
+								<span class="material-symbols-outlined text-sm">auto_awesome</span>
+								<span>Simular aprobación en curso ({inProgressCodes.length})</span>
+							</button>
+						{/if}
 						<button
 							type="button"
 							onclick={() => loadNextSemesterResolution(curriculum.careerName, selectedNextPeriod)}
