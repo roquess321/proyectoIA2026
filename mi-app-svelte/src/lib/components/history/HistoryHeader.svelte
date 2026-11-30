@@ -27,11 +27,10 @@
 			</span>
 		</div>
 		<h1 class="font-headline-lg text-2xl sm:text-headline-lg text-primary tracking-tight font-bold">
-			Historial Académico &amp; Malla Curricular
+			Historial Académico
 		</h1>
 		<p class="font-body-sm text-body-sm text-on-surface-variant">
-			Registro certificado de calificaciones convalidadas y visualizador dinámico de rutas
-			correlativas.
+			Registro oficial de calificaciones convalidadas y actas académicas de InsWeb.
 		</p>
 	</div>
 

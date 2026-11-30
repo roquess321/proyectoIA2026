@@ -12,13 +12,10 @@
 	import HistoryHeader from "./HistoryHeader.svelte";
 	import HistoryStats from "./HistoryStats.svelte";
 	import AcademicTable from "./AcademicTable.svelte";
-	import CorrelativesPanel from "./CorrelativesPanel.svelte";
-	import CurriculumGrid from "./CurriculumGrid.svelte";
 
 	const initialCached = getCachedEstudiante(authState.user?.cedula);
 	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
 	let studentData = $state<EstudianteSummary | null>(initialCached);
-	let activeTab = $state<"history" | "curriculum">("history");
 	let isSyncing = $state(false);
 	let toastMessage = $state<string | null>(null);
 
@@ -108,16 +105,10 @@
 		selectedCode = record.code;
 		selectedActa = record.actaNumber;
 	}
-
-	function handleSelectCourseByCode(code: string) {
-		selectedCode = code;
-		selectedActa = "";
-		activeTab = "history";
-	}
 </script>
 
 <svelte:head>
-	<title>Historial Académico &amp; Malla Curricular - FIUNA Academic AI Suite</title>
+	<title>Historial Académico - FIUNA Academic AI Suite</title>
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg relative">
@@ -230,84 +221,12 @@
 	<!-- 5 Key Metric Stat Cards -->
 	<HistoryStats stats={historyData.stats} />
 
-	<!-- Tab Switcher Bar -->
-	<div
-		class="flex items-center justify-between bg-surface-container-lowest rounded-xl p-1 shadow-sm border border-outline-variant/30 overflow-x-auto"
-	>
-		<div class="flex gap-1 shrink-0" id="tab-controls">
-			<button
-				type="button"
-				class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-space-md py-2 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap {activeTab ===
-				'history'
-					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] shadow-sm'
-					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high dark:hover:text-on-surface'}"
-				onclick={() => (activeTab = "history")}
-			>
-				<span
-					class="material-symbols-outlined text-base {activeTab ===
-					'history'
-						? 'text-secondary-fixed dark:text-[#b1c7f0]'
-						: ''}"
-				>
-					format_list_bulleted
-				</span>
-				<span class="font-label-md text-xs sm:text-label-md">
-					Historial de Calificaciones ({historyData.records.length})
-				</span>
-			</button>
-
-			<button
-				type="button"
-				class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-space-md py-2 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap {activeTab ===
-				'curriculum'
-					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] shadow-sm'
-					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high dark:hover:text-on-surface'}"
-				onclick={() => (activeTab = "curriculum")}
-			>
-				<span
-					class="material-symbols-outlined text-base {activeTab ===
-					'curriculum'
-						? 'text-secondary-fixed dark:text-[#b1c7f0]'
-						: ''}"
-				>
-					schema
-				</span>
-				<span class="font-label-md text-xs sm:text-label-md">Malla &amp; Correlativas</span>
-			</button>
-		</div>
-
-		<div
-			class="hidden md:flex items-center gap-2 px-space-md text-on-surface-variant font-code-num text-code-num"
-		>
-			<span class="w-2 h-2 rounded-full bg-secondary"></span>
-			Cálculo de Promedio Oficial FIUNA: Escala 1 al 5
-		</div>
-	</div>
-
-	<!-- TAB 1: History Table + Correlatives Panel -->
-	{#if activeTab === "history"}
-		<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
-			<!-- Left: Academic Table with Filters (8 cols) -->
-			<div class="xl:col-span-8">
-				<AcademicTable
-					records={historyData.records}
-					{selectedRecord}
-					onSelectRecord={handleSelectRecord}
-				/>
-			</div>
-
-			<!-- Right: Correlatives Inspector Panel (4 cols) -->
-			<div class="xl:col-span-4">
-				{#if selectedRecord}
-					<CorrelativesPanel {selectedRecord} />
-				{/if}
-			</div>
-		</div>
-	{:else}
-		<!-- TAB 2: Curriculum Sequential Flow -->
-		<CurriculumGrid
-			blocks={historyData.curriculumBlocks}
-			onSelectCourseByCode={handleSelectCourseByCode}
+	<!-- Historial de Calificaciones (Ancho completo) -->
+	<div class="w-full">
+		<AcademicTable
+			records={historyData.records}
+			{selectedRecord}
+			onSelectRecord={handleSelectRecord}
 		/>
-	{/if}
+	</div>
 </div>

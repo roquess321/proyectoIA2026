@@ -121,9 +121,9 @@ export const navItems: NavItem[] = [
   {
     path: "historial-malla-curricular",
     href: "/historial-malla-curricular",
-    icon: "account_tree",
-    title: "Historial & Malla",
-    subtitle: "Calificaciones & Correlativas",
+    icon: "history_edu",
+    title: "Historial Académico",
+    subtitle: "Calificaciones & Actas",
   },
   {
     path: "feedback-ajustes-ia",
