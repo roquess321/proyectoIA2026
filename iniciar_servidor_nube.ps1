@@ -37,7 +37,7 @@ try {
         Write-Host '✅ Backend FastAPI ya se encuentra activo en http://127.0.0.1:8000' -ForegroundColor Green
     } else {
         Write-Host '🚀 Iniciando servidor backend FastAPI en http://127.0.0.1:8000...' -ForegroundColor Cyan
-        $StartedBackendProc = Start-Process -FilePath 'uv' -ArgumentList @('run', 'uvicorn', 'backend.main:app', '--host', '127.0.0.1', '--port', '8000') -WorkingDirectory $ProjectRoot -PassThru -WindowStyle Minimized
+        $StartedBackendProc = Start-Process -FilePath 'uv' -ArgumentList @('run', 'uvicorn', 'backend.main:app', '--host', '127.0.0.1', '--port', '8000', '--reload', '--reload-dir', 'backend') -WorkingDirectory $ProjectRoot -PassThru -WindowStyle Minimized
 
         $ready = $false
         for ($i = 0; $i -lt 45; $i++) {
