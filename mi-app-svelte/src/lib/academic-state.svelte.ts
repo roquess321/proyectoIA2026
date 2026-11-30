@@ -180,6 +180,15 @@ export class AcademicState {
     this.logs = [];
   }
 
+  resetStudentTelemetry(): void {
+    this.studentCounts = null;
+    this.logs = [];
+    this.progress = 0;
+    this.isScrapingLive = false;
+    this.pipelineStatus = "Listo (ejecución bajo demanda)";
+    this.steps = createInitialSteps();
+  }
+
   resetPipelineForRun(cedula: string): void {
     this.isScrapingLive = true;
     this.progress = 5;

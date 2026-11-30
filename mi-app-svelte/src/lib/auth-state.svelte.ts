@@ -1,4 +1,5 @@
 import { clearCachedEstudiante } from "./services/scraper";
+import { academicState } from "./academic-state.svelte";
 
 export interface UserSession {
   id?: number;
@@ -30,6 +31,10 @@ export class AuthState {
   }
 
   login(session: UserSession): void {
+    const prevCedula = this.user?.cedula;
+    if (prevCedula && prevCedula !== session.cedula) {
+      academicState.resetStudentTelemetry();
+    }
     this.user = session;
     if (typeof window !== "undefined") {
       try {
@@ -53,6 +58,7 @@ export class AuthState {
 
   logout(): void {
     this.user = null;
+    academicState.resetStudentTelemetry();
     if (typeof window !== "undefined") {
       localStorage.removeItem(STORAGE_KEY);
       clearCachedEstudiante();

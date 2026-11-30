@@ -458,6 +458,10 @@
 		const currentCarrera = user?.carrera ?? '';
 		untrack(() => {
 			loadSavedScheduleForUser(currentCedula);
+			officialApprovedCodes = [];
+			officialGradeByCode = {};
+			simulatedApprovedCodes = [];
+			inProgressCodes = [];
 
 			if (currentCedula) {
 				const cached = getCachedEstudiante(currentCedula);
@@ -470,6 +474,8 @@
 					if (detected) selectedCareerKey = detected.careerKey;
 					applyInswebApproved(cached, targetCurr);
 					loadScheduleFromInsweb(false);
+				} else {
+					studentData = null;
 				}
 				void loadFromInsweb();
 			} else {

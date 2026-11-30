@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { fly, scale } from 'svelte/transition';
 	import type { ChatMessage, SubjectSimulation } from '../../types/simulator';
 	import type { GeminiChatMessage } from '../../services/types';
@@ -67,6 +67,17 @@
 		errorMessage = '';
 		scrollToBottom();
 	}
+
+	let lastChatCedula = $state<string | null>(authState.user?.cedula ?? null);
+	$effect(() => {
+		const activeCedula = authState.user?.cedula ?? null;
+		untrack(() => {
+			if (activeCedula !== lastChatCedula) {
+				lastChatCedula = activeCedula;
+				resetChat();
+			}
+		});
+	});
 
 	function handleQuickPrompt(promptText: string) {
 		inputText = promptText;
