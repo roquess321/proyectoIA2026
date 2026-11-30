@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { academicState } from '../../academic-state.svelte';
 	import { authState } from '../../auth-state.svelte';
 	import {
@@ -235,7 +235,14 @@
 		source?: 'insweb' | 'manual';
 	}
 
-	const SCHEDULE_STORAGE_KEY = 'fiuna_dynamic_schedule_v2';
+	const SCHEDULE_STORAGE_PREFIX = 'fiuna_dynamic_schedule_v3_';
+	const LEGACY_SCHEDULE_KEYS = ['fiuna_dynamic_schedule_v1', 'fiuna_dynamic_schedule_v2'];
+
+	function getScheduleStorageKey(cedula?: string | null): string {
+		const id = cedula?.trim() || 'guest';
+		return `${SCHEDULE_STORAGE_PREFIX}${id}`;
+	}
+
 	let scheduleGrid = $state<Record<string, ScheduleEntry>>({});
 	let selectedSlotKey = $state<string | null>(null);
 	let slotSubjectInput = $state('');
@@ -335,9 +342,28 @@
 		}
 	}
 
+	function loadSavedScheduleForUser(cedula?: string | null): void {
+		scheduleGrid = {};
+		inswebClassesLoadedCount = 0;
+		selectedSlotKey = null;
+		try {
+			for (const legacyKey of LEGACY_SCHEDULE_KEYS) {
+				localStorage.removeItem(legacyKey);
+			}
+			const saved = localStorage.getItem(getScheduleStorageKey(cedula));
+			if (saved) {
+				const parsed = JSON.parse(saved) as Record<string, ScheduleEntry>;
+				scheduleGrid = parsed;
+				inswebClassesLoadedCount = Object.values(parsed).filter((e) => e.source === 'insweb').length;
+			}
+		} catch {
+			scheduleGrid = {};
+		}
+	}
+
 	function saveSchedule(): void {
 		try {
-			localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleGrid));
+			localStorage.setItem(getScheduleStorageKey(user?.cedula), JSON.stringify(scheduleGrid));
 		} catch {
 			// Ignorar si storage no está disponible
 		}
@@ -425,28 +451,31 @@
 
 	onMount(() => {
 		academicState.activeNav = 'malla-dinamica';
-		try {
-			const saved = localStorage.getItem(SCHEDULE_STORAGE_KEY);
-			if (saved) {
-				scheduleGrid = JSON.parse(saved) as Record<string, ScheduleEntry>;
+	});
+
+	$effect(() => {
+		const currentCedula = user?.cedula ?? null;
+		const currentCarrera = user?.carrera ?? '';
+		untrack(() => {
+			loadSavedScheduleForUser(currentCedula);
+
+			if (currentCedula) {
+				const cached = getCachedEstudiante(currentCedula);
+				if (cached) {
+					studentData = cached;
+					const detected = resolveOfficialCurriculum(
+						`${currentCarrera} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
+					);
+					const targetCurr = detected ?? curriculum;
+					if (detected) selectedCareerKey = detected.careerKey;
+					applyInswebApproved(cached, targetCurr);
+					loadScheduleFromInsweb(false);
+				}
+				void loadFromInsweb();
+			} else {
+				studentData = null;
 			}
-		} catch {
-			// Ignorar JSON inválido
-		}
-		if (user?.cedula) {
-			const cached = getCachedEstudiante(user.cedula);
-			if (cached) {
-				studentData = cached;
-				const detected = resolveOfficialCurriculum(
-					`${user?.carrera || ''} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
-				);
-				const targetCurr = detected ?? curriculum;
-				if (detected) selectedCareerKey = detected.careerKey;
-				applyInswebApproved(cached, targetCurr);
-				loadScheduleFromInsweb(false);
-			}
-			void loadFromInsweb();
-		}
+		});
 	});
 </script>
 
