@@ -942,12 +942,21 @@ def obtener_horarios_examenes(
     """
     inscripciones_asigs: Optional[List[str]] = None
     carreras_alumno: List[str] = []
+    secciones_por_materia: Dict[str, set[str]] = {}
     if cedula and cedula.strip():
         clean_ci = cedula.strip().replace(".", "")
         rows = db.query(Inscripcion).filter(Inscripcion.cedula == clean_ci).all()
         if rows:
             inscripciones_asigs = [r.asignatura for r in rows if r.asignatura]
             carreras_alumno.extend([r.carrera for r in rows if r.carrera])
+            for r in rows:
+                if not r.asignatura or not r.horarios:
+                    continue
+                secs = secciones_por_materia.setdefault(r.asignatura, set())
+                for linea in r.horarios:
+                    m = re.match(r"^[^-]+-\s*([A-Z0-9]+)\s*-", str(linea).strip(), flags=re.IGNORECASE)
+                    if m:
+                        secs.add(m.group(1).upper())
         usuario = db.query(UsuarioLocal).filter(UsuarioLocal.cedula == clean_ci).first()
         if usuario and usuario.carrera:
             carreras_alumno.append(usuario.carrera)
@@ -955,6 +964,7 @@ def obtener_horarios_examenes(
     return cargar_calendario_oficial(
         inscripciones=inscripciones_asigs,
         carreras_alumno=carreras_alumno or None,
+        secciones_por_materia=secciones_por_materia or None,
     )
 
 

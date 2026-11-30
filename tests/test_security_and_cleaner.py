@@ -161,6 +161,19 @@ class TestScheduleCareerFiltering(unittest.TestCase):
         titulos = [e["title"] for e in cal["examenes"]]
         self.assertTrue(any("CIENCIAS Y TECNOLOGIA DE LOS MATERIALES" in t for t in titulos))
 
+    def test_section_filtering_for_shared_sections(self) -> None:
+        from backend.services.schedule import cargar_calendario_oficial
+
+        cal = cargar_calendario_oficial(
+            inscripciones=["FORMULACION Y GESTION DE PROYECTOS"],
+            carreras_alumno=["INGENIERIA MECANICA SEMESTRAL 2013"],
+            secciones_por_materia={"FORMULACION Y GESTION DE PROYECTOS": {"A"}},
+        )
+        parciales = [e for e in cal["examenes"] if "2do Parcial" in e["instancia"]]
+        self.assertEqual(len(parciales), 1)
+        self.assertEqual(parciales[0]["fecha"], "2026-12-01")
+        self.assertIn("Sec. A", parciales[0]["subtitle"])
+
 
 if __name__ == "__main__":
     unittest.main()

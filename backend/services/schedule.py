@@ -1,7 +1,8 @@
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
 _PROJECT_ROOT = _BACKEND_DIR.parent
@@ -110,9 +111,46 @@ def _coincide_materia(examen_asig: str, inscripciones_norm: List[str]) -> bool:
     return False
 
 
+def _extraer_seccion_codigo(codigo: str) -> Optional[str]:
+    """Extrae la letra de sección del código oficial de examen (ej. '13807-A' -> 'A')."""
+    if not codigo:
+        return None
+    m = re.search(r"-([A-Z])$", codigo.strip().upper())
+    return m.group(1) if m else None
+
+
+def _seccion_compatible(
+    examen_asig: str,
+    examen_codigo: str,
+    secciones_por_materia: Optional[Dict[str, Set[str]]],
+) -> bool:
+    if not secciones_por_materia:
+        return True
+    sec_examen = _extraer_seccion_codigo(examen_codigo)
+    if not sec_examen:
+        return True
+    ex_norm = _normalizar(examen_asig)
+    ex_sing = _singularizar_tokens(ex_norm)
+    for ins_norm, secs in secciones_por_materia.items():
+        if not secs:
+            continue
+        ins_sing = _singularizar_tokens(ins_norm)
+        if (
+            ex_norm == ins_norm
+            or ex_norm in ins_norm
+            or ins_norm in ex_norm
+            or ex_sing == ins_sing
+            or ex_sing in ins_sing
+            or ins_sing in ex_sing
+        ):
+            return sec_examen in secs
+    return True
+
+
 def cargar_calendario_oficial(
     inscripciones: Optional[List[str]] = None,
     carreras_alumno: Optional[List[str]] = None,
+    secciones_por_materia: Optional[Dict[str, Set[str]]] = None,
 ) -> Dict[str, Any]:
     """
     Lee el calendario oficial desde data/horarios_oficiales/ y lo formatea para el Dashboard.
@@ -148,6 +186,15 @@ def cargar_calendario_oficial(
 
     inscripciones_norm = [_normalizar(a) for a in (inscripciones or []) if a and a.strip()]
     carreras_norm = [_normalizar(c) for c in (carreras_alumno or []) if c and c.strip()]
+    secciones_norm: Optional[Dict[str, Set[str]]] = (
+        {
+            _normalizar(asig): {s.strip().upper() for s in secs if s and s.strip()}
+            for asig, secs in secciones_por_materia.items()
+            if asig and secs
+        }
+        if secciones_por_materia
+        else None
+    )
     hoy = date.today()
 
     eventos_carrera_y_materia: List[Dict[str, Any]] = []
@@ -163,6 +210,8 @@ def cargar_calendario_oficial(
         hora = str(item.get("hora", "A confirmar")).strip()
         aula = str(item.get("aula", "FIUNA San Lorenzo")).strip()
         carrera_item = str(item.get("carrera", "")).strip()
+        codigo_item = str(item.get("codigo", "")).strip()
+        sec_item = _extraer_seccion_codigo(codigo_item)
 
         fecha_dt = _parsear_fecha(fecha_raw)
         if fecha_dt:
@@ -200,7 +249,7 @@ def cargar_calendario_oficial(
             "month": month,
             "day": day,
             "title": titulo,
-            "subtitle": aula,
+            "subtitle": f"Sec. {sec_item} • {aula}" if sec_item else aula,
             "days_remaining": max(0, days_remaining),
             "time": hora,
             "urgency": urgency,
@@ -211,6 +260,8 @@ def cargar_calendario_oficial(
         eventos_todos.append(evento)
 
         if inscripciones_norm and _coincide_materia(asignatura, inscripciones_norm):
+            if not _seccion_compatible(asignatura, codigo_item, secciones_norm):
+                continue
             eventos_solo_materia.append(evento)
             if _carrera_compatible(carrera_item, carreras_norm):
                 eventos_carrera_y_materia.append(evento)
