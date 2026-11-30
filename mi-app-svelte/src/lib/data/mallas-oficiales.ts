@@ -1,6 +1,7 @@
 /**
  * Registro oficial de Mallas Curriculares FIUNA (extraídas de data/Mallas oficiales/).
- * Arquitectura extensible por carrera: actualmente incluye Ingeniería Mecatrónica (Malla 2023, 62 asignaturas).
+ * Incluye Mallas Plan 2023: Ingeniería Mecatrónica (62), Ingeniería Civil (65),
+ * Ingeniería Electromecánica (63) e Ingeniería Mecánica (66).
  */
 
 import type { CurriculumCourse, SemesterCurriculumBlock } from "../types/academic-history";
@@ -297,6 +298,94 @@ const EMCA_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "FGP", name: "Formulación y Gestión de Proyectos", semester: 10, cycle: "CP", prerequisites: ["OrgEmp"], aliases: ["FORMULACION Y GESTION DE PROYECTOS"] },
 ];
 
+const MEC_2023_SUBJECTS: OfficialCurriculumSubject[] = [
+  // 1° Semestre — Cursos Básicos (6)
+  { code: "MyC", name: "Mecánica y Calor", semester: 1, cycle: "CB", prerequisites: [], aliases: ["FISICA 1", "MECANICA Y CALOR"] },
+  { code: "C1", name: "Cálculo 1", semester: 1, cycle: "CB", prerequisites: [], aliases: ["CALCULO 1"] },
+  { code: "GeoVect", name: "Geometría Vectorial", semester: 1, cycle: "CB", prerequisites: [], aliases: ["GEOMETRIA ANALITICA", "GEOMETRIA VECTORIAL", "GEOMETRIA ANALITICA Y VECTORIAL"] },
+  { code: "AM", name: "Álgebra Moderna", semester: 1, cycle: "CB", prerequisites: [], aliases: ["ALGEBRA LINEAL 1", "ALGEBRA MODERNA", "ALGEBRA 1"] },
+  { code: "GD", name: "Geometría Descriptiva", semester: 1, cycle: "CB", prerequisites: [], aliases: ["GEOMETRIA DESCRIPTIVA"] },
+  { code: "DT", name: "Dibujo Técnico", semester: 1, cycle: "CB", prerequisites: [], aliases: ["DIBUJO TECNICO"] },
+
+  // 2° Semestre — Cursos Básicos (5)
+  { code: "OyO", name: "Óptica y Ondas", semester: 2, cycle: "CB", prerequisites: ["MyC", "C1"], aliases: ["FISICA 2", "OPTICA Y ONDAS"] },
+  { code: "C2", name: "Cálculo 2", semester: 2, cycle: "CB", prerequisites: ["GeoVect", "C1"], aliases: ["CALCULO 2"] },
+  { code: "AL", name: "Álgebra Lineal", semester: 2, cycle: "CB", prerequisites: ["GeoVect", "AM"], aliases: ["ALGEBRA LINEAL 2", "ALGEBRA LINEAL"] },
+  { code: "FP", name: "Fundamentos de la Programación", semester: 2, cycle: "CB", prerequisites: ["AM"], aliases: ["COMPUTACION", "FUNDAMENTOS DE LA PROGRAMACION", "FUNDAMENTOS DE PROGRAMACION"] },
+  { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
+
+  // 3° Semestre — Cursos Básicos (6)
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["FISICA 3", "ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES", "CALCULO 4"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL", "CALCULO 3"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD", "PROBABILIDAD Y ESTADISTICA"] },
+  { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["AL", "MyC"], aliases: ["ESTATICA"] },
+  { code: "CTM", name: "Ciencia y Tecnología de los Materiales", semester: 3, cycle: "CB", prerequisites: ["Quimica"], aliases: ["CIENCIA Y TECNOLOGIA DE LOS MATERIALES", "CIENCIAS Y TECNOLOGIA DE LOS MATERIALES"] },
+
+  // 4° Semestre — Cursos Básicos (5)
+  { code: "Dinamica", name: "Dinámica", semester: 4, cycle: "CB", prerequisites: ["ED", "Estatica"], aliases: ["DINAMICA"] },
+  { code: "MN", name: "Métodos Numéricos", semester: 4, cycle: "CB", prerequisites: ["FP", "ED"], aliases: ["METODOS NUMERICOS", "CALCULO NUMERICO"] },
+  { code: "CA", name: "Cálculo Avanzado", semester: 4, cycle: "CB", prerequisites: ["ED"], aliases: ["CALCULO AVANZADO"] },
+  { code: "MM", name: "Mecánica de Materiales", semester: 4, cycle: "CB", prerequisites: ["ED", "Estatica"], aliases: ["MECANICA DE MATERIALES", "MECANICA DE MATERIALES 1"] },
+  { code: "Estadistica", name: "Estadística", semester: 4, cycle: "CB", prerequisites: ["FP", "Proba"], aliases: ["ESTADISTICA"] },
+
+  // 5° Semestre — Cursos Profesionales (6)
+  { code: "Electro", name: "Electrotecnia", semester: 5, cycle: "CP", prerequisites: ["EyM"], aliases: ["ELECTROTECNIA"] },
+  { code: "Termo", name: "Termodinámica", semester: 5, cycle: "CP", prerequisites: ["MN", "MyC"], aliases: ["TERMODINAMICA"] },
+  { code: "Mecanismo", name: "Mecanismo", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["MECANISMO", "MECANISMOS"] },
+  { code: "RM", name: "Resistencia de Materiales", semester: 5, cycle: "CP", prerequisites: ["MM", "Dinamica"], aliases: ["RESISTENCIA DE MATERIALES"] },
+  { code: "MecFlu", name: "Mecánica de Fluidos", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["MECANICA DE FLUIDOS"] },
+  { code: "MI1", name: "Materiales de Ingeniería 1", semester: 5, cycle: "CP", prerequisites: ["CTM"], aliases: ["MATERIALES DE INGENIERIA 1"] },
+
+  // 6° Semestre — Cursos Profesionales (7)
+  { code: "EBI", name: "Electrónica Básica Industrial", semester: 6, cycle: "CP", prerequisites: ["Electro"], aliases: ["ELECTRONICA BASICA INDUSTRIAL"] },
+  { code: "LM1", name: "Laboratorio Mecánico 1", semester: 6, cycle: "CP", prerequisites: ["Electro", "Termo"], aliases: ["LABORATORIO MECANICO 1"] },
+  { code: "TC", name: "Transferencia de Calor", semester: 6, cycle: "CP", prerequisites: ["Termo"], aliases: ["TRANSFERENCIA DE CALOR"] },
+  { code: "EMaq", name: "Elementos de Máquinas", semester: 6, cycle: "CP", prerequisites: ["RM"], aliases: ["ELEMENTOS DE MAQUINAS"] },
+  { code: "PF1", name: "Procesos de Fabricación 1", semester: 6, cycle: "CP", prerequisites: ["MI1"], aliases: ["PROCESOS DE FABRICACION 1"] },
+  { code: "MI2", name: "Materiales de Ingeniería 2", semester: 6, cycle: "CP", prerequisites: ["MI1"], aliases: ["MATERIALES DE INGENIERIA 2"] },
+  { code: "Metrol", name: "Metrología", semester: 6, cycle: "CP", prerequisites: ["MI1"], aliases: ["METROLOGIA"] },
+
+  // 7° Semestre — Cursos Profesionales (7)
+  { code: "SCA", name: "Sist. de Control Automático", semester: 7, cycle: "CP", prerequisites: ["EBI", "CA"], aliases: ["SISTEMAS DE CONTROL AUTOMATICO", "SIST DE CONTROL AUTOMATICO", "CONTROL AUTOMATICO"] },
+  { code: "LM2", name: "Laboratorio Mecánico 2", semester: 7, cycle: "CP", prerequisites: ["LM1"], aliases: ["LABORATORIO MECANICO 2"] },
+  { code: "MT1", name: "Máquinas Térmicas 1", semester: 7, cycle: "CP", prerequisites: ["TC"], aliases: ["MAQUINAS TERMICAS 1"] },
+  { code: "VM", name: "Vibraciones Mecánicas", semester: 7, cycle: "CP", prerequisites: ["EMaq", "CA"], aliases: ["VIBRACIONES MECANICAS"] },
+  { code: "PF2", name: "Procesos de Fabricación 2", semester: 7, cycle: "CP", prerequisites: ["PF1", "MI2"], aliases: ["PROCESOS DE FABRICACION 2"] },
+  { code: "MaqFlu", name: "Máquinas de Flujo", semester: 7, cycle: "CP", prerequisites: ["MecFlu"], aliases: ["MAQUINAS DE FLUJO"] },
+  { code: "CyF", name: "Contabilidad y Finanzas", semester: 7, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo", aliases: ["CONTABILIDAD Y FINANZAS"] },
+
+  // 8° Semestre — Cursos Profesionales (8)
+  { code: "IEI", name: "Instalaciones Eléctricas Industriales", semester: 8, cycle: "CP", prerequisites: ["EBI"], aliases: ["INSTALACIONES ELECTRICAS INDUSTRIALES", "INTALACIONES ELECTRICAS INDUSTR"] },
+  { code: "IO", name: "Investigación Operativa", semester: 8, cycle: "CP", prerequisites: ["MN", "Estadistica"], aliases: ["INVESTIGACION OPERATIVA"] },
+  { code: "MT2", name: "Máquinas Térmicas 2", semester: 8, cycle: "CP", prerequisites: ["MT1"], aliases: ["MAQUINAS TERMICAS 2"] },
+  { code: "IMI", name: "Instalaciones Mecánicas Industriales", semester: 8, cycle: "CP", prerequisites: ["VM"], aliases: ["INSTALACIONES MECANICAS INDUSTRIALES", "INTRALACIONES MECANICAS INDUST"] },
+  { code: "PS", name: "Plásticos Sustentables", semester: 8, cycle: "CP", prerequisites: ["PF2"], aliases: ["PLASTICOS SUSTENTABLES"] },
+  { code: "SHyN", name: "Sist. Hidráulicos y Neumáticos", semester: 8, cycle: "CP", prerequisites: ["MaqFlu"], aliases: ["SISTEMAS HIDRAULICOS Y NEUMATICOS", "SIST HIDRAULICOS Y NEUMATICOS"] },
+  { code: "Leg", name: "Legislación", semester: 8, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo", aliases: ["LEGISLACION"] },
+  { code: "DM", name: "Dibujo Mecánico", semester: 8, cycle: "CP", prerequisites: ["Mecanismo", "DT", "Metrol"], aliases: ["DIBUJO MECANICO"] },
+
+  // 9° Semestre — Cursos Profesionales (8)
+  { code: "LM3", name: "Laboratorio Mecánico 3", semester: 9, cycle: "CP", prerequisites: ["LM2"], aliases: ["LABORATORIO MECANICO 3"] },
+  { code: "TEA", name: "Tecn. de Energías Alternativas", semester: 9, cycle: "CP", prerequisites: ["MT1", "IEI"], aliases: ["TECNOLOGIA DE ENERGIAS ALTERNATIVAS", "TECN DE ENERGIAS ALTERNATIVAS", "ENERGIAS ALTERNATIVAS"] },
+  { code: "RyC", name: "Refrigeración y Climatización", semester: 9, cycle: "CP", prerequisites: ["MT1", "IEI"], aliases: ["REFRIGERACION Y CLIMATIZACION"] },
+  { code: "Auto", name: "Automotores", semester: 9, cycle: "CP", prerequisites: ["MT2"], aliases: ["AUTOMOTORES"] },
+  { code: "MantMec", name: "Mantenimiento Mecánico", semester: 9, cycle: "CP", prerequisites: ["IMI", "VM"], aliases: ["MANTENIMIENTO MECANICO"] },
+  { code: "PTFG", name: "Proyecto TFG", semester: 9, cycle: "CP", prerequisites: [], ruleNote: "Regular 9no", aliases: ["PROYECTO TFG", "PROYECTO DE TFG"] },
+  { code: "Pas", name: "Pasantía", semester: 9, cycle: "CP", prerequisites: [], ruleNote: "Según reglamento", aliases: ["PASANTIA"] },
+  { code: "OrgEmp", name: "Organización de Empresas", semester: 9, cycle: "CP", prerequisites: ["CyF"], aliases: ["ORGANIZACION DE EMPRESAS"] },
+
+  // 10° Semestre — Cursos Profesionales (8)
+  { code: "OPT1", name: "Optativa 1", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo, según Asig.", aliases: ["OPTATIVA 1"] },
+  { code: "OPT2", name: "Optativa 2", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo, según Asig.", aliases: ["OPTATIVA 2"] },
+  { code: "OPT3", name: "Optativa 3", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo, según Asig.", aliases: ["OPTATIVA 3"] },
+  { code: "OPT4", name: "Optativa 4", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Regular 7mo, según Asig.", aliases: ["OPTATIVA 4"] },
+  { code: "TFG", name: "TFG", semester: 10, cycle: "CP", prerequisites: ["PTFG"], aliases: ["TFG", "TRABAJO FINAL DE GRADO"] },
+  { code: "SegTrab", name: "Seguridad en el Trabajo", semester: 10, cycle: "CP", prerequisites: ["Leg"], aliases: ["SEGURIDAD EN EL TRABAJO"] },
+  { code: "GCMA", name: "Gestión de Calidad y Medio Ambiente", semester: 10, cycle: "CP", prerequisites: ["Leg"], aliases: ["GEST DE CALIDAD Y MEDIO AMBIENTE", "GESTION DE CALIDAD Y MEDIO AMBIENTE"] },
+  { code: "FEP", name: "Formulación y Evaluación de Proyectos", semester: 10, cycle: "CP", prerequisites: ["OrgEmp"], aliases: ["FORMULACION Y EVALUACION DE PROYECTOS", "FORMULACION Y GESTION DE PROYECTOS"] },
+];
+
 export const OFFICIAL_CURRICULA: ReadonlyArray<OfficialCurriculum> = [
   {
     careerKey: "MCT_2023",
@@ -321,6 +410,14 @@ export const OFFICIAL_CURRICULA: ReadonlyArray<OfficialCurriculum> = [
     keywords: ["ELECTROMEC", "EMCA", "ELM"],
     totalSubjects: EMCA_2023_SUBJECTS.length,
     subjects: EMCA_2023_SUBJECTS,
+  },
+  {
+    careerKey: "MEC_2023",
+    careerName: "Ingeniería Mecánica",
+    plan: "Malla 2023",
+    keywords: ["INGENIERIA MECANICA", "MECANICA", "MEC"],
+    totalSubjects: MEC_2023_SUBJECTS.length,
+    subjects: MEC_2023_SUBJECTS,
   },
 ];
 
