@@ -501,58 +501,24 @@
 			</div>
 		</div>
 
-		<!-- Filtro rápido + Barra Deslizante Horizontal de Semestres -->
-		<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm">
-			<div class="flex items-center gap-2 flex-wrap">
-				{#each [
-					{ id: 'todos', label: 'Todos los semestres (1°–10°)' },
-					{ id: 'CB', label: 'Cursos Básicos (1°–4°)' },
-					{ id: 'CP', label: 'Cursos Profesionales (5°–10°)' },
-					{ id: 'habilitadas', label: 'Solo Habilitadas ahora' }
-				] as const as f}
-					<button
-						type="button"
-						onclick={() => (filterCycle = f.id)}
-						class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer {filterCycle === f.id
-							? 'bg-primary-container text-white'
-							: 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface border border-outline-variant/30'}"
-					>
-						{f.label}
-					</button>
-				{/each}
-			</div>
-
-			<!-- Deslizador horizontal + flechas para recorrer 1° a 10° Semestre -->
-			<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-xl border border-outline-variant/30 shadow-xs">
+		<!-- Filtro rápido -->
+		<div class="flex items-center gap-2 flex-wrap">
+			{#each [
+				{ id: 'todos', label: 'Todos los semestres (1°–10°)' },
+				{ id: 'CB', label: 'Cursos Básicos (1°–4°)' },
+				{ id: 'CP', label: 'Cursos Profesionales (5°–10°)' },
+				{ id: 'habilitadas', label: 'Solo Habilitadas ahora' }
+			] as const as f}
 				<button
 					type="button"
-					onclick={() => scrollMallaBy(-320)}
-					class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer"
-					title="Desplazar a la izquierda"
+					onclick={() => (filterCycle = f.id)}
+					class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer {filterCycle === f.id
+						? 'bg-primary-container text-white'
+						: 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface border border-outline-variant/30'}"
 				>
-					<span class="material-symbols-outlined text-base">chevron_left</span>
+					{f.label}
 				</button>
-				<span class="font-code-num text-[11px] text-outline whitespace-nowrap">1°</span>
-				<input
-					type="range"
-					min="0"
-					max="100"
-					step="1"
-					value={mallaScrollPct}
-					oninput={(e) => handleMallaSlider(parseFloat(e.currentTarget.value))}
-					aria-label="Desplazar semestres horizontalmente"
-					class="w-32 sm:w-44 h-1.5 accent-secondary cursor-pointer"
-				/>
-				<span class="font-code-num text-[11px] text-outline whitespace-nowrap">10°</span>
-				<button
-					type="button"
-					onclick={() => scrollMallaBy(320)}
-					class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer"
-					title="Desplazar a la derecha"
-				>
-					<span class="material-symbols-outlined text-base">chevron_right</span>
-				</button>
-			</div>
+			{/each}
 		</div>
 
 		<!-- Carril Horizontal de los 10 Semestres lado a lado -->
@@ -658,6 +624,36 @@
 					</div>
 				{/if}
 			{/each}
+		</div>
+
+		<!-- Barra Deslizante Horizontal Amplia debajo de la Malla -->
+		<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-3 rounded-xl border border-outline-variant/30 shadow-sm">
+			<button
+				type="button"
+				onclick={() => scrollMallaBy(-420)}
+				class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
+				title="Desplazar a la izquierda"
+			>
+				<span class="material-symbols-outlined text-xl">chevron_left</span>
+			</button>
+			<input
+				type="range"
+				min="0"
+				max="100"
+				step="1"
+				value={mallaScrollPct}
+				oninput={(e) => handleMallaSlider(parseFloat(e.currentTarget.value))}
+				aria-label="Desplazar malla horizontalmente"
+				class="flex-1 w-full h-3 bg-surface-container-high rounded-lg accent-secondary cursor-pointer"
+			/>
+			<button
+				type="button"
+				onclick={() => scrollMallaBy(420)}
+				class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
+				title="Desplazar a la derecha"
+			>
+				<span class="material-symbols-outlined text-xl">chevron_right</span>
+			</button>
 		</div>
 
 	<!-- ==================== TAB 2: PLANIFICADOR DE HORARIO ==================== -->
