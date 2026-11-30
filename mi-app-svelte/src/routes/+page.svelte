@@ -748,7 +748,7 @@
                                     </div>
                                 </div>
 
-                                <div class="bg-surface-container/70 rounded-lg p-space-sm flex items-start gap-space-sm">
+                                <div class="bg-surface-container dark:bg-[#1b2c4a] border border-outline-variant/25 rounded-lg p-space-sm flex items-start gap-space-sm">
                                     <span class="material-symbols-outlined text-secondary text-base mt-0.5">verified_user</span>
                                     <p class="font-body-sm text-body-sm text-on-surface-variant">
                                         Tu PIN de InsWeb nunca se almacena en la base de datos local ni en servidores externos; solo se utiliza durante el proceso de extracción en memoria.
