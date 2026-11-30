@@ -7,8 +7,7 @@
 	import {
 		getAvailableMLModels,
 		getMLPrediction,
-		getMLSequentialPrediction,
-		retrainMLModels
+		getMLSequentialPrediction
 	} from '../../services/gemini';
 	import type {
 		MLModelsCatalogResponse,
@@ -32,13 +31,6 @@
 	let mlLoading = $state(false);
 	let mlOnline = $state(false);
 	let mlRequestSeq = 0;
-
-	// Estado de reentrenamiento por materia
-	let isRetraining = $state(false);
-	let retrainMessage = $state<string | null>(null);
-	let retrainError = $state<string | null>(null);
-	let lastRetrainDuration = $state<number | null>(null);
-	let retrainVersion = $state(0);
 
 	function slugifySubject(name: string): string {
 		let s = name.trim().toLowerCase();
@@ -185,8 +177,6 @@
 		const subj = currentSubject;
 		const p2Proj = includeP2Projection;
 		const p2Val = p2Value;
-		const _retrainTrigger = retrainVersion;
-		void _retrainTrigger;
 
 		if (subj.p1 === null) {
 			++mlRequestSeq;
@@ -260,32 +250,10 @@
 
 	function handleSubjectChange(newId: string) {
 		selectedSubjectId = newId;
-		retrainMessage = null;
-		retrainError = null;
-		lastRetrainDuration = null;
 		const found = simData.subjects.find((s) => s.id === newId);
 		if (found) {
 			p2Value = found.defaultP2;
 			includeP2Projection = found.hasOfficialWeights || found.p2 !== null;
-		}
-	}
-
-	async function handleRetrainCurrentSubject(): Promise<void> {
-		if (isRetraining) return;
-		isRetraining = true;
-		retrainMessage = null;
-		retrainError = null;
-		try {
-			const res = await retrainMLModels(currentSubject.name);
-			retrainMessage = res.mensaje;
-			lastRetrainDuration = res.duracion_seg;
-			await loadModelCatalog();
-			retrainVersion += 1;
-		} catch (err: unknown) {
-			retrainError =
-				err instanceof Error ? err.message : 'No se pudo reentrenar el modelo para esta materia.';
-		} finally {
-			isRetraining = false;
 		}
 	}
 
@@ -411,14 +379,9 @@
 		isBackendLive={mlOnline}
 		{activeModelLabel}
 		{isSpecificModel}
-		{isRetraining}
-		{retrainMessage}
-		{retrainError}
-		{lastRetrainDuration}
 		classicMetadata={matchedClassicModel}
 		seriesMetadata={matchedSeriesModel}
 		lstmMetadata={matchedLstmModel}
-		onRetrain={handleRetrainCurrentSubject}
 	/>
 
 	<!-- Primary Workspace: Paneles Predictivos en Ancho Completo -->

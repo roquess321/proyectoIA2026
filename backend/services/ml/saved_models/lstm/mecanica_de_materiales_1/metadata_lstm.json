@@ -1,0 +1,34 @@
+{
+  "materia": "MECANICA DE MATERIALES 1",
+  "slug": "mecanica_de_materiales_1",
+  "materia_dataset": "MECANICA DE MATERIALES 1",
+  "fallback_global": false,
+  "tipo_arquitectura": "Red Neuronal Recurrente LSTM (PyTorch)",
+  "hiperparametros": {
+    "input_size": 4,
+    "hidden_size": 32,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "epochs": 40,
+    "learning_rate": 0.003,
+    "optimizer": "Adam"
+  },
+  "metricas_por_hito": {
+    "hito_1_primer_parcial": {
+      "auc_roc": 0.8806,
+      "longitud_secuencia": 1
+    },
+    "hito_2_tp_taller": {
+      "auc_roc": 0.8828,
+      "longitud_secuencia": 2
+    },
+    "hito_3_proceso_completo": {
+      "auc_roc": 0.8752,
+      "accuracy": 0.8083,
+      "f1_score": 0.5843,
+      "longitud_secuencia": 3
+    }
+  },
+  "total_estudiantes_entrenamiento": 579,
+  "total_estudiantes_test": 193
+}

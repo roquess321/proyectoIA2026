@@ -1,0 +1,43 @@
+{
+  "materia": "GEOMETRIA DESCRIPTIVA",
+  "materia_slug": "geometria_descriptiva",
+  "materia_dataset": "GEOMETRIA DESCRIPTIVA",
+  "fallback_global": false,
+  "parcial_origen": "primer_parcial",
+  "feature_version": "v2_enriquecido",
+  "total_muestras": 861,
+  "tasa_aprobacion_real": 0.3438,
+  "variables": [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria"
+  ],
+  "metricas": {
+    "regresion_logistica": {
+      "accuracy": 0.8439,
+      "auc_roc": 0.9132,
+      "precision": 0.7222,
+      "recall": 0.8814,
+      "f1": 0.7939
+    },
+    "arbol_decision": {
+      "accuracy": 0.8439,
+      "auc_roc": 0.9073,
+      "precision": 0.7353,
+      "recall": 0.8475,
+      "f1": 0.7874
+    },
+    "random_forest": {
+      "accuracy": 0.8728,
+      "auc_roc": 0.9161,
+      "precision": 0.7937,
+      "recall": 0.8475,
+      "f1": 0.8197
+    }
+  }
+}

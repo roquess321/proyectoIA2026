@@ -239,12 +239,24 @@ def _cargar_modelos_materia(materia: str) -> Dict[str, Any]:
         dt_path = os.path.join(folder, "decision_tree.joblib")
         rf_path = os.path.join(folder, "random_forest.joblib")
 
+    meta_path = os.path.join(folder, "metadata.json")
+    variables_modelo = ["Primer.Par", "Segundo.Par", "TPLab."]
+    if os.path.exists(meta_path):
+        try:
+            with open(meta_path, "r", encoding="utf-8") as mf:
+                meta_info = json.load(mf)
+                if isinstance(meta_info.get("variables"), list) and meta_info["variables"]:
+                    variables_modelo = list(meta_info["variables"])
+        except Exception:
+            pass
+
     loaded = {
         "lr": joblib.load(lr_path),
         "scaler": joblib.load(scaler_path),
         "dt": joblib.load(dt_path),
         "rf": joblib.load(rf_path),
         "slug": slug_efectivo,
+        "variables": variables_modelo,
     }
     _CACHE_MODELOS[slug] = loaded
     return loaded
@@ -266,14 +278,23 @@ def predecir_aprobacion(
     así como la media de consenso y el veredicto estimado.
     """
     modelos = _cargar_modelos_materia(materia)
+    cols = modelos.get("variables") or ["Primer.Par", "Segundo.Par", "TPLab."]
 
-    # DataFrame con nombres de columnas esperadas
-    cols = ["Primer.Par", "Segundo.Par", "TPLab."]
-    input_df = pd.DataFrame([{
-        "Primer.Par": float(primer_parcial),
-        "Segundo.Par": float(segundo_parcial),
-        "TPLab.": float(tplab)
-    }], columns=cols)
+    p1 = float(primer_parcial)
+    p2 = float(segundo_parcial)
+    tp = float(tplab)
+    prom = (p1 + p2) / 2.0
+    row_all = {
+        "Primer.Par": p1,
+        "Segundo.Par": p2,
+        "TPLab.": tp,
+        "delta_sp_pp": p2 - p1,
+        "promedio_parciales": prom,
+        "min_parcial": min(p1, p2),
+        "max_parcial": max(p1, p2),
+        "ratio_practico_teoria": tp / (prom + 1.0),
+    }
+    input_df = pd.DataFrame([{c: row_all.get(c, 0.0) for c in cols}], columns=cols)
 
     # 1. Regresión Logística (requiere escalar con StandardScaler)
     scaler = modelos["scaler"]

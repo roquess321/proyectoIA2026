@@ -1,35 +1,43 @@
 {
   "materia": "ESTATICA",
   "materia_slug": "estatica",
+  "materia_dataset": "ESTATICA",
+  "fallback_global": false,
   "parcial_origen": "primer_parcial",
-  "total_muestras": 1798,
-  "tasa_aprobacion_real": 0.2903,
+  "feature_version": "v2_enriquecido",
+  "total_muestras": 853,
+  "tasa_aprobacion_real": 0.3048,
   "variables": [
     "Primer.Par",
     "Segundo.Par",
-    "TPLab."
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria"
   ],
   "metricas": {
     "regresion_logistica": {
-      "accuracy": 0.8222,
-      "auc_roc": 0.9319,
-      "precision": 0.6298,
-      "recall": 0.9427,
-      "f1": 0.7551
+      "accuracy": 0.8012,
+      "auc_roc": 0.8675,
+      "precision": 0.6286,
+      "recall": 0.8462,
+      "f1": 0.7213
     },
     "arbol_decision": {
-      "accuracy": 0.8574,
-      "auc_roc": 0.9399,
-      "precision": 0.7041,
-      "recall": 0.879,
-      "f1": 0.7819
+      "accuracy": 0.7895,
+      "auc_roc": 0.8528,
+      "precision": 0.6143,
+      "recall": 0.8269,
+      "f1": 0.7049
     },
     "random_forest": {
-      "accuracy": 0.8685,
-      "auc_roc": 0.9523,
-      "precision": 0.7087,
-      "recall": 0.9299,
-      "f1": 0.8044
+      "accuracy": 0.8246,
+      "auc_roc": 0.8948,
+      "precision": 0.6667,
+      "recall": 0.8462,
+      "f1": 0.7458
     }
   }
 }

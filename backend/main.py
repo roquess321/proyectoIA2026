@@ -61,8 +61,6 @@ from backend.schemas import (
     MLPredictResponse,
     MLSequentialPredictRequest,
     MLSequentialPredictResponse,
-    MLRetrainRequest,
-    MLRetrainResponse,
     OfficialScheduleResponse,
 )
 from backend.services.llm import call_gemini
@@ -73,7 +71,6 @@ from backend.services.ml import (
     predecir_aprobacion,
     predecir_serie_temporal,
     obtener_modelos_disponibles,
-    reentrenar_modelos_materia,
 )
 
 
@@ -951,30 +948,9 @@ def obtener_horarios_examenes(
 @app.get("/api/ml/models", tags=["Machine Learning"])
 def listar_modelos_ml():
     """
-    Retorna la lista de modelos entrenados disponibles (del 1er parcial y preparados para el 2do parcial).
+    Retorna la lista de modelos pre-entrenados disponibles en el servidor.
     """
     return obtener_modelos_disponibles()
-
-
-@app.post("/api/ml/retrain", response_model=MLRetrainResponse, tags=["Machine Learning"])
-def reentrenar_modelos_ml_endpoint(req: MLRetrainRequest):
-    """
-    Reentrena los 5 modelos (Regresión Logística, Árbol de Decisión, Random Forest,
-    Serie Temporal Gradient Boosting y Red Neuronal LSTM) específicamente para la asignatura indicada.
-    """
-    try:
-        return reentrenar_modelos_materia(req.materia)
-    except FileNotFoundError as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=str(e),
-        )
-    except Exception as e:
-        traceback.print_exc()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Error al reentrenar los modelos para '{req.materia}': {str(e)}",
-        )
 
 
 if __name__ == "__main__":

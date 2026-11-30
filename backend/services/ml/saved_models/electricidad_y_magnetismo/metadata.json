@@ -1,0 +1,43 @@
+{
+  "materia": "ELECTRICIDAD Y MAGNETISMO",
+  "materia_slug": "electricidad_y_magnetismo",
+  "materia_dataset": "ELECTRICIDAD Y MAGNETISMO",
+  "fallback_global": false,
+  "parcial_origen": "primer_parcial",
+  "feature_version": "v2_enriquecido",
+  "total_muestras": 709,
+  "tasa_aprobacion_real": 0.2257,
+  "variables": [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria"
+  ],
+  "metricas": {
+    "regresion_logistica": {
+      "accuracy": 0.8732,
+      "auc_roc": 0.9349,
+      "precision": 0.6842,
+      "recall": 0.8125,
+      "f1": 0.7429
+    },
+    "arbol_decision": {
+      "accuracy": 0.8451,
+      "auc_roc": 0.8696,
+      "precision": 0.625,
+      "recall": 0.7812,
+      "f1": 0.6944
+    },
+    "random_forest": {
+      "accuracy": 0.8803,
+      "auc_roc": 0.9297,
+      "precision": 0.6923,
+      "recall": 0.8438,
+      "f1": 0.7606
+    }
+  }
+}

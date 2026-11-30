@@ -1,0 +1,43 @@
+{
+  "materia": "MECANICA DE MATERIALES 1",
+  "materia_slug": "mecanica_de_materiales_1",
+  "materia_dataset": "MECANICA DE MATERIALES 1",
+  "fallback_global": false,
+  "parcial_origen": "primer_parcial",
+  "feature_version": "v2_enriquecido",
+  "total_muestras": 772,
+  "tasa_aprobacion_real": 0.1813,
+  "variables": [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria"
+  ],
+  "metricas": {
+    "regresion_logistica": {
+      "accuracy": 0.8452,
+      "auc_roc": 0.8781,
+      "precision": 0.5526,
+      "recall": 0.75,
+      "f1": 0.6364
+    },
+    "arbol_decision": {
+      "accuracy": 0.8258,
+      "auc_roc": 0.8428,
+      "precision": 0.5122,
+      "recall": 0.75,
+      "f1": 0.6087
+    },
+    "random_forest": {
+      "accuracy": 0.8387,
+      "auc_roc": 0.9135,
+      "precision": 0.5405,
+      "recall": 0.7143,
+      "f1": 0.6154
+    }
+  }
+}

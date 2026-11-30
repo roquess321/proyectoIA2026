@@ -22,6 +22,34 @@ MODELS_DIR_PARCIAL_1 = os.path.join(PROJECT_ROOT, "ejemplos_modelos_ingorar_gith
 MODELS_DIR_PARCIAL_2 = os.path.join(PROJECT_ROOT, "ejemplos_modelos_ingorar_github", "modelos_segundo_parcial")
 
 VARIABLES_ENTRADA = ["Primer.Par", "Segundo.Par", "TPLab."]
+VARIABLES_ENTRADA_V2 = [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria",
+]
+
+
+def agregar_features_enriquecidas(df: pd.DataFrame) -> pd.DataFrame:
+    """Genera features de ingeniería pre-final (cero data leakage) a partir de P1, P2 y TPLab."""
+    out = df.copy()
+    p1 = pd.to_numeric(out["Primer.Par"], errors="coerce").fillna(0.0)
+    p2 = pd.to_numeric(out["Segundo.Par"], errors="coerce").fillna(0.0)
+    tp = pd.to_numeric(out["TPLab."], errors="coerce").fillna(0.0)
+    prom = (p1 + p2) / 2.0
+    out["Primer.Par"] = p1
+    out["Segundo.Par"] = p2
+    out["TPLab."] = tp
+    out["delta_sp_pp"] = p2 - p1
+    out["promedio_parciales"] = prom
+    out["min_parcial"] = p1.combine(p2, min)
+    out["max_parcial"] = p1.combine(p2, max)
+    out["ratio_practico_teoria"] = tp / (prom + 1.0)
+    return out
 
 
 def _quitar_acentos(texto: str) -> str:
@@ -217,12 +245,13 @@ def entrenar_modelos_primer_parcial(
     for col in VARIABLES_ENTRADA:
         df_modelo[col] = pd.to_numeric(df_modelo[col], errors="coerce")
     df_limpio = df_modelo.dropna().copy()
-    
-    X = df_limpio[VARIABLES_ENTRADA]
+    df_limpio = agregar_features_enriquecidas(df_limpio)
+
+    X = df_limpio[VARIABLES_ENTRADA_V2]
     y = df_limpio["Aprobado"]
 
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.3, random_state=42, stratify=y
+        X, y, test_size=0.2, random_state=42, stratify=y
     )
 
     # 1. Scaler y Regresión Logística
@@ -236,14 +265,14 @@ def entrenar_modelos_primer_parcial(
 
     # 2. Árbol de Decisión
     dt_model = DecisionTreeClassifier(
-        max_depth=6, min_samples_leaf=10, class_weight="balanced", random_state=42
+        max_depth=5, min_samples_leaf=8, class_weight="balanced", random_state=42
     )
     dt_model.fit(X_train, y_train)
     dt_metrics = evaluar_modelo("Árbol de Decisión", dt_model, X_test, y_test)
 
     # 3. Random Forest
     rf_model = RandomForestClassifier(
-        n_estimators=200, max_depth=6, min_samples_leaf=10, class_weight="balanced", random_state=42, n_jobs=-1
+        n_estimators=200, max_depth=8, min_samples_leaf=4, class_weight="balanced", random_state=42, n_jobs=-1
     )
     rf_model.fit(X_train, y_train)
     rf_metrics = evaluar_modelo("Random Forest", rf_model, X_test, y_test)
@@ -266,9 +295,10 @@ def entrenar_modelos_primer_parcial(
         "materia_dataset": materia_dataset,
         "fallback_global": fallback_global,
         "parcial_origen": "primer_parcial",
+        "feature_version": "v2_enriquecido",
         "total_muestras": len(df_limpio),
         "tasa_aprobacion_real": round(float(y.mean()), 4),
-        "variables": VARIABLES_ENTRADA,
+        "variables": VARIABLES_ENTRADA_V2,
         "metricas": {
             "regresion_logistica": lr_metrics,
             "arbol_decision": dt_metrics,

@@ -1,0 +1,43 @@
+{
+  "materia": "CALCULO 1",
+  "materia_slug": "calculo_1",
+  "materia_dataset": "CALCULO 1",
+  "fallback_global": false,
+  "parcial_origen": "primer_parcial",
+  "feature_version": "v2_enriquecido",
+  "total_muestras": 973,
+  "tasa_aprobacion_real": 0.3566,
+  "variables": [
+    "Primer.Par",
+    "Segundo.Par",
+    "TPLab.",
+    "delta_sp_pp",
+    "promedio_parciales",
+    "min_parcial",
+    "max_parcial",
+    "ratio_practico_teoria"
+  ],
+  "metricas": {
+    "regresion_logistica": {
+      "accuracy": 0.8,
+      "auc_roc": 0.8751,
+      "precision": 0.7013,
+      "recall": 0.7714,
+      "f1": 0.7347
+    },
+    "arbol_decision": {
+      "accuracy": 0.7641,
+      "auc_roc": 0.8165,
+      "precision": 0.6818,
+      "recall": 0.6429,
+      "f1": 0.6618
+    },
+    "random_forest": {
+      "accuracy": 0.8308,
+      "auc_roc": 0.8892,
+      "precision": 0.7761,
+      "recall": 0.7429,
+      "f1": 0.7591
+    }
+  }
+}

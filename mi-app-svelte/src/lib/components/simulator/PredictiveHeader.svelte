@@ -17,14 +17,9 @@
 		isBackendLive?: boolean;
 		activeModelLabel?: string;
 		isSpecificModel?: boolean;
-		isRetraining?: boolean;
-		retrainMessage?: string | null;
-		retrainError?: string | null;
-		lastRetrainDuration?: number | null;
 		classicMetadata?: MLClassicMetadataItem | null;
 		seriesMetadata?: MLSeriesMetadataItem | null;
 		lstmMetadata?: MLLstmMetadataItem | null;
-		onRetrain?: () => void;
 	}
 
 	let {
@@ -37,14 +32,9 @@
 		isBackendLive = false,
 		activeModelLabel = 'estatica (base)',
 		isSpecificModel = false,
-		isRetraining = false,
-		retrainMessage = null,
-		retrainError = null,
-		lastRetrainDuration = null,
 		classicMetadata = null,
 		seriesMetadata = null,
-		lstmMetadata = null,
-		onRetrain
+		lstmMetadata = null
 	}: Props = $props();
 
 	let showTrainingMetrics = $state(false);
@@ -180,27 +170,10 @@
 			</div>
 
 			<div class="flex flex-col items-end gap-1.5 shrink-0">
-				{#if onRetrain}
-					<button
-						type="button"
-						disabled={isRetraining}
-						onclick={onRetrain}
-						class="w-full px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container disabled:opacity-60 text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer"
-						title="Reentrenar los 5 modelos ML y LSTM con los datos históricos de la materia seleccionada"
-					>
-						<span
-							class="material-symbols-outlined text-base {isRetraining ? 'animate-spin' : ''}"
-						>
-							{isRetraining ? 'autorenew' : 'model_training'}
-						</span>
-						<span>{isRetraining ? 'Reentrenando...' : 'Reentrenar materia'}</span>
-					</button>
-				{/if}
-
 				<button
 					type="button"
 					onclick={() => (showTrainingMetrics = !showTrainingMetrics)}
-					class="w-full px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 font-label-sm text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+					class="w-full px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 font-label-sm text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
 					aria-expanded={showTrainingMetrics}
 				>
 					<span class="material-symbols-outlined text-sm text-secondary">monitoring</span>
@@ -211,22 +184,6 @@
 				</button>
 			</div>
 		</div>
-
-		{#if retrainMessage}
-			<div
-				class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-body-sm text-xs flex items-center gap-1.5"
-			>
-				<span class="material-symbols-outlined text-sm shrink-0">check_circle</span>
-				<span class="truncate" title={retrainMessage}>{retrainMessage}</span>
-			</div>
-		{:else if retrainError}
-			<div
-				class="px-2.5 py-1.5 rounded-lg bg-error/10 border border-error/30 text-error font-body-sm text-xs flex items-center gap-1.5"
-			>
-				<span class="material-symbols-outlined text-sm shrink-0">error</span>
-				<span class="truncate" title={retrainError}>{retrainError}</span>
-			</div>
-		{/if}
 	</div>
 
 	<!-- Panel Desplegable de Métricas del Último Entrenamiento -->
@@ -254,11 +211,6 @@
 					<span class="px-2 py-0.5 rounded bg-surface-container-low font-code-num text-xs text-on-surface">
 						Tasa aprobación real: <strong>{approvalRateDisplay}</strong>
 					</span>
-					{#if lastRetrainDuration !== null}
-						<span class="px-2 py-0.5 rounded bg-emerald-500/15 font-code-num text-xs text-emerald-700 dark:text-emerald-300 font-semibold">
-							Tiempo: {lastRetrainDuration}s
-						</span>
-					{/if}
 					{#if classicMetadata?.fallback_global}
 						<span class="px-2 py-0.5 rounded bg-amber-500/15 font-label-sm text-xs text-amber-800 dark:text-amber-300 font-semibold">
 							Cohorte Complementada
@@ -272,9 +224,9 @@
 				<div class="lg:col-span-7 bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-2">
 					<div class="flex items-center justify-between">
 						<span class="font-label-sm text-xs uppercase font-bold text-on-surface tracking-wider">
-							Modelos Clásicos (3 Variables: P1, P2, TP/Lab)
+							Modelos Clásicos ({classicMetadata?.variables?.length ?? 8} Features Pre-Final)
 						</span>
-						<span class="font-code-num text-[11px] text-outline">Test Split 30%</span>
+						<span class="font-code-num text-[11px] text-outline">Test Split 20%</span>
 					</div>
 
 					<div class="overflow-x-auto">

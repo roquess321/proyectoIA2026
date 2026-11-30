@@ -1,16 +1,18 @@
 {
   "materia": "ESTATICA",
   "slug": "estatica",
+  "materia_dataset": "ESTATICA",
+  "fallback_global": false,
   "tipo_modelo": "Serie Temporal Multi-Hito / Proceso Secuencial",
   "metricas": {
     "hito_1_primer_parcial": {
-      "auc_roc": 0.8124,
+      "auc_roc": 0.7988,
       "variables": [
         "Primer.Par"
       ]
     },
     "hito_2_tp_taller": {
-      "auc_roc": 0.9212,
+      "auc_roc": 0.84,
       "variables": [
         "Primer.Par",
         "TPLab.",
@@ -19,7 +21,7 @@
       ]
     },
     "hito_3_proceso_completo": {
-      "auc_roc": 0.9816,
+      "auc_roc": 0.8997,
       "variables": [
         "Primer.Par",
         "Segundo.Par",
@@ -30,5 +32,5 @@
       ]
     }
   },
-  "total_registros_entrenamiento": 1798
+  "total_registros_entrenamiento": 853
 }
