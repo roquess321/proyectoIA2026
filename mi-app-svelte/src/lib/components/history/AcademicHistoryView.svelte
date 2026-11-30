@@ -120,16 +120,6 @@
 					</span>
 				</div>
 			</div>
-
-			<button
-				type="button"
-				class="px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors self-start sm:self-auto cursor-pointer"
-				onclick={() => loadHistoryData()}
-				title="Refrescar historial desde la base de datos"
-			>
-				<span class="material-symbols-outlined text-base {isLoading ? 'animate-spin' : ''}">refresh</span>
-				Actualizar
-			</button>
 		</div>
 	{:else}
 		<div
