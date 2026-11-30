@@ -538,42 +538,62 @@
 		subject: OfficialCurriculumSubject;
 		sections: Record<string, OfficialClassBlock[]>;
 		sectionKeys: string[];
+		isElective?: boolean;
 	}
 
 	/**
 	 * Cruza en vivo las materias HABILITADAS de la Malla Dinámica (excluyendo las ya aprobadas o simuladas)
 	 * con las clases oficiales de la resolución del próximo semestre.
+	 * También incluye automáticamente las optativas reales de la carrera en la resolución cuando
+	 * el estudiante tiene habilitada al menos una Optativa (OPT1..OPT4) en su Malla Dinámica.
 	 */
 	let nextSemesterOffers = $derived.by<NextSubjectOffer[]>(() => {
 		const clases = nextClassScheduleData?.clases ?? [];
 		if (clases.length === 0) return [];
 
-		// Materias habilitadas o en curso aún NO aprobadas (reales ni simuladas)
+		// Materias habilitadas aún NO aprobadas (reales ni simuladas)
 		const eligible = curriculum.subjects.filter((s) => {
 			if (approvedSet.has(s.code)) return false;
 			const st = getSubjectDynamicStatus(s).status;
 			return st === 'habilitada' || st === 'especial';
 		});
 
+		const hasEnabledElectiveSlot = eligible.some(
+			(s) => s.code.toUpperCase().startsWith('OPT') || s.name.toLowerCase().includes('optativa')
+		);
+
 		const offers: NextSubjectOffer[] = [];
+		const matchedBlockIndices = new Set<number>();
+
 		for (const subj of eligible) {
+			if (subj.code.toUpperCase().startsWith('OPT')) continue;
+
 			const subjNames = new Set<string>([
 				compactNorm(subj.name),
 				...(subj.aliases ?? []).map((a) => compactNorm(a))
 			]);
 
-			const matchedBlocks = clases.filter((blk) => {
+			const matchedBlocks: OfficialClassBlock[] = [];
+			clases.forEach((blk, idx) => {
 				const cBlk = compactNorm(blk.asignatura);
-				if (!cBlk) return false;
-				if (subjNames.has(cBlk)) return true;
-				// Coincidencia tolerante (ej. singular/plural o prefijo >= 8 caracteres)
-				for (const sn of subjNames) {
-					if (sn.length >= 8 && (cBlk.includes(sn) || sn.includes(cBlk))) {
-						return true;
+				if (!cBlk) return;
+				let isMatch = subjNames.has(cBlk);
+				if (!isMatch) {
+					for (const sn of subjNames) {
+						if (sn.length >= 8 && (cBlk.includes(sn) || sn.includes(cBlk))) {
+							isMatch = true;
+							break;
+						}
 					}
 				}
-				const viaFinder = findCurriculumSubject(curriculum, blk.asignatura);
-				return viaFinder?.code === subj.code;
+				if (!isMatch) {
+					const viaFinder = findCurriculumSubject(curriculum, blk.asignatura);
+					isMatch = viaFinder?.code === subj.code;
+				}
+				if (isMatch) {
+					matchedBlocks.push(blk);
+					matchedBlockIndices.add(idx);
+				}
 			});
 
 			if (matchedBlocks.length === 0) continue;
@@ -585,10 +605,77 @@
 				sections[sec].push(blk);
 			}
 			const sectionKeys = Object.keys(sections).sort();
-			offers.push({ subject: subj, sections, sectionKeys });
+			offers.push({ subject: subj, sections, sectionKeys, isElective: false });
 		}
 
-		offers.sort((a, b) => a.subject.semester - b.subject.semester || a.subject.name.localeCompare(b.subject.name));
+		// Agregar optativas reales de la carrera desde la resolución cuando hay cupo OPT habilitado
+		if (hasEnabledElectiveSlot) {
+			// Excluir materias obligatorias de la malla (aunque ya estén aprobadas o bloqueadas)
+			const mandatoryCompactNames = new Set<string>();
+			for (const s of curriculum.subjects) {
+				if (s.code.toUpperCase().startsWith('OPT')) continue;
+				mandatoryCompactNames.add(compactNorm(s.name));
+				for (const a of s.aliases ?? []) mandatoryCompactNames.add(compactNorm(a));
+			}
+
+			const approvedRawNames = new Set<string>(
+				(studentData?.notas ?? [])
+					.filter((n) => n.aprobado && typeof n.nota === 'number' && n.nota >= 2)
+					.map((n) => compactNorm(n.asignatura))
+			);
+
+			const electiveGroups = new Map<string, { displayName: string; blocks: OfficialClassBlock[] }>();
+			clases.forEach((blk, idx) => {
+				if (matchedBlockIndices.has(idx)) return;
+				// Solo optativas específicas de la carrera (no Cursos Básicos ni Complementarias)
+				const carUpper = blk.carrera.toUpperCase();
+				if (carUpper.includes('BASICO') || carUpper.includes('COMPLEMENTAR')) return;
+
+				const cBlk = compactNorm(blk.asignatura);
+				if (!cBlk || cBlk.length < 3) return;
+				if (approvedRawNames.has(cBlk)) return;
+
+				// Verificar que no sea una obligatoria bloqueada/aprobada de la malla
+				if (mandatoryCompactNames.has(cBlk)) return;
+				const viaFinder = findCurriculumSubject(curriculum, blk.asignatura);
+				if (viaFinder && !viaFinder.code.toUpperCase().startsWith('OPT')) return;
+
+				const existing = electiveGroups.get(cBlk);
+				if (existing) {
+					existing.blocks.push(blk);
+				} else {
+					electiveGroups.set(cBlk, { displayName: blk.asignatura, blocks: [blk] });
+				}
+			});
+
+			for (const [cKey, grp] of electiveGroups.entries()) {
+				const sections: Record<string, OfficialClassBlock[]> = {};
+				for (const blk of grp.blocks) {
+					const sec = (blk.seccion || 'A').trim().toUpperCase();
+					if (!sections[sec]) sections[sec] = [];
+					sections[sec].push(blk);
+				}
+				const sectionKeys = Object.keys(sections).sort();
+				offers.push({
+					subject: {
+						code: `OPT_${cKey.slice(0, 12)}`,
+						name: grp.displayName,
+						semester: 10,
+						cycle: 'CP',
+						prerequisites: [],
+						ruleNote: 'Optativa de carrera'
+					},
+					sections,
+					sectionKeys,
+					isElective: true
+				});
+			}
+		}
+
+		offers.sort((a, b) => {
+			if (Boolean(a.isElective) !== Boolean(b.isElective)) return a.isElective ? 1 : -1;
+			return a.subject.semester - b.subject.semester || a.subject.name.localeCompare(b.subject.name);
+		});
 		return offers;
 	});
 
@@ -1374,7 +1461,11 @@
 												{offer.subject.name}
 											</span>
 											<span class="font-code-num text-[10px] text-on-surface-variant">
-												{offer.subject.semester}° Sem • {offer.subject.code}
+												{#if offer.isElective}
+													<span class="text-amber-700 dark:text-amber-300 font-semibold">Optativa</span> • Resolución {nextClassScheduleData?.periodo ?? ''}
+												{:else}
+													{offer.subject.semester}° Sem • {offer.subject.code}
+												{/if}
 											</span>
 										</div>
 										{#if chosenSec}
