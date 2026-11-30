@@ -140,10 +140,10 @@
 				<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/10">
 					{#each filteredRecords as row, idx (`${row.code}-${row.actaNumber}-${row.period}-${row.status}-${idx}`)}
 						<tr
-							class="hover:bg-surface-container cursor-pointer transition-colors {selectedRecord &&
+							class="hover:bg-surface-container/70 dark:hover:bg-slate-800/60 cursor-pointer transition-colors {selectedRecord &&
 							selectedRecord.code === row.code &&
 							selectedRecord.actaNumber === row.actaNumber
-								? 'bg-surface-container-high/80'
+								? 'bg-sky-500/10 dark:bg-sky-400/15 ring-1 ring-inset ring-sky-500/30'
 								: ''}"
 							onclick={() => onSelectRecord(row)}
 						>
