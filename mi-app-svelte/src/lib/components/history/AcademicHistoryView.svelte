@@ -2,7 +2,11 @@
 	import { onMount } from "svelte";
 	import { academicState } from "../../academic-state.svelte";
 	import { authState } from "../../auth-state.svelte";
-	import { getEstudiante, type EstudianteSummary } from "../../services/scraper";
+	import {
+		getCachedEstudiante,
+		getEstudiante,
+		type EstudianteSummary
+	} from "../../services/scraper";
 	import { buildHistoryData, type HistoryDataResult } from "../../services/history-data";
 	import type { AcademicRecord } from "../../types/academic-history";
 	import HistoryHeader from "./HistoryHeader.svelte";
@@ -11,8 +15,9 @@
 	import CorrelativesPanel from "./CorrelativesPanel.svelte";
 	import CurriculumGrid from "./CurriculumGrid.svelte";
 
-	let isLoading = $state(false);
-	let studentData = $state<EstudianteSummary | null>(null);
+	const initialCached = getCachedEstudiante(authState.user?.cedula);
+	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
+	let studentData = $state<EstudianteSummary | null>(initialCached);
 	let activeTab = $state<"history" | "curriculum">("history");
 	let isSyncing = $state(false);
 	let toastMessage = $state<string | null>(null);

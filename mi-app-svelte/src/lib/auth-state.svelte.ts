@@ -1,3 +1,5 @@
+import { clearCachedEstudiante } from "./services/scraper";
+
 export interface UserSession {
   id?: number;
   usuario?: string;
@@ -53,6 +55,7 @@ export class AuthState {
     this.user = null;
     if (typeof window !== "undefined") {
       localStorage.removeItem(STORAGE_KEY);
+      clearCachedEstudiante();
     }
   }
 }

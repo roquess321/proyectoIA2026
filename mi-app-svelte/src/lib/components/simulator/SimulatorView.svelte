@@ -2,7 +2,11 @@
 	import { onMount } from 'svelte';
 	import { academicState } from '../../academic-state.svelte';
 	import { authState } from '../../auth-state.svelte';
-	import { getEstudiante, type EstudianteSummary } from '../../services/scraper';
+	import {
+		getCachedEstudiante,
+		getEstudiante,
+		type EstudianteSummary
+	} from '../../services/scraper';
 	import { buildSimulatorSubjects, type SimulatorData } from '../../services/simulator-data';
 	import {
 		getAvailableMLModels,
@@ -21,8 +25,9 @@
 	import FinalExamScenarios from './FinalExamScenarios.svelte';
 	import AiCopilotChat from './AiCopilotChat.svelte';
 
-	let isLoading = $state(false);
-	let studentData = $state<EstudianteSummary | null>(null);
+	const initialCached = getCachedEstudiante(authState.user?.cedula);
+	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
+	let studentData = $state<EstudianteSummary | null>(initialCached);
 
 	// Estado del motor ML / Deep Learning real del backend
 	let mlCatalog = $state<MLModelsCatalogResponse | null>(null);

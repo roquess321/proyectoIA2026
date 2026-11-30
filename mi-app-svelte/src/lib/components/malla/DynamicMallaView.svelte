@@ -2,7 +2,11 @@
 	import { onMount } from 'svelte';
 	import { academicState } from '../../academic-state.svelte';
 	import { authState } from '../../auth-state.svelte';
-	import { getEstudiante, type EstudianteSummary } from '../../services/scraper';
+	import {
+		getCachedEstudiante,
+		getEstudiante,
+		type EstudianteSummary
+	} from '../../services/scraper';
 	import {
 		OFFICIAL_CURRICULA,
 		findCurriculumSubject,
@@ -330,6 +334,16 @@
 			// Ignorar JSON inválido
 		}
 		if (user?.cedula) {
+			const cached = getCachedEstudiante(user.cedula);
+			if (cached) {
+				studentData = cached;
+				const detected = resolveOfficialCurriculum(
+					`${user?.carrera || ''} ${(cached.inscripciones || []).map((i) => i.carrera || '').join(' ')}`
+				);
+				const targetCurr = detected ?? curriculum;
+				if (detected) selectedCareerKey = detected.careerKey;
+				applyInswebApproved(cached, targetCurr);
+			}
 			void loadFromInsweb();
 		}
 	});

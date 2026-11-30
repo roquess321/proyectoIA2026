@@ -156,6 +156,38 @@ export async function syncInsweb(
   return (await res.json()) as ScraperSyncResponse;
 }
 
+const STUDENT_CACHE_PREFIX = "fiuna_student_cache_v1_";
+
+/**
+ * Lee el snapshot en caché de sesión del estudiante para evitar parpadeos de datos mock al recargar (F5).
+ */
+export function getCachedEstudiante(
+  cedula?: string | null,
+): EstudianteSummary | null {
+  if (typeof window === "undefined" || !cedula) return null;
+  try {
+    const raw = sessionStorage.getItem(`${STUDENT_CACHE_PREFIX}${cedula.trim()}`);
+    if (!raw) return null;
+    return JSON.parse(raw) as EstudianteSummary;
+  } catch {
+    return null;
+  }
+}
+
+export function clearCachedEstudiante(): void {
+  if (typeof window === "undefined") return;
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(STUDENT_CACHE_PREFIX)) keys.push(k);
+    }
+    for (const k of keys) sessionStorage.removeItem(k);
+  } catch {
+    // Ignorar si sessionStorage no está disponible
+  }
+}
+
 /**
  * Obtiene el resumen consolidado de los datos académicos guardados en SQLite.
  */
@@ -173,7 +205,18 @@ export async function getEstudiante(
       errData.detail || `Error al consultar estudiante (${res.status})`,
     );
   }
-  return (await res.json()) as EstudianteSummary;
+  const data = (await res.json()) as EstudianteSummary;
+  if (typeof window !== "undefined") {
+    try {
+      sessionStorage.setItem(
+        `${STUDENT_CACHE_PREFIX}${cedula.trim()}`,
+        JSON.stringify(data),
+      );
+    } catch {
+      // Ignorar si se excede cuota de sessionStorage
+    }
+  }
+  return data;
 }
 
 export interface OfficialExamItem {

@@ -3,6 +3,7 @@
 	import { academicState } from "../../academic-state.svelte";
 	import { authState } from "../../auth-state.svelte";
 	import {
+		getCachedEstudiante,
 		getEstudiante,
 		getOfficialExamSchedule,
 		type EstudianteSummary,
@@ -15,9 +16,10 @@
 	import CourseTracker from "./CourseTracker.svelte";
 	import ExamCalendar from "./ExamCalendar.svelte";
 
-	let isLoading = $state(false);
+	const initialCached = getCachedEstudiante(authState.user?.cedula);
+	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
 	let loadError = $state<string | null>(null);
-	let studentData = $state<EstudianteSummary | null>(null);
+	let studentData = $state<EstudianteSummary | null>(initialCached);
 	let officialSchedule = $state<OfficialScheduleResponse | null>(null);
 
 	const user = $derived(authState.user);
@@ -104,6 +106,17 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg">
+	{#if authState.isLoggedIn && isLoading && !studentData}
+		<div class="flex flex-col gap-space-md animate-pulse">
+			<div class="h-24 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+			<div class="grid grid-cols-2 lg:grid-cols-5 gap-space-md">
+				{#each [1, 2, 3, 4, 5] as _}
+					<div class="h-28 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+				{/each}
+			</div>
+			<div class="h-64 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+		</div>
+	{:else}
 	<!-- Banner de Estado Académico y Datos del Alumno -->
 	<StatusBanner profile={dashboard.profile} />
 
@@ -229,4 +242,5 @@
 			/>
 		</div>
 	</div>
+	{/if}
 </div>
