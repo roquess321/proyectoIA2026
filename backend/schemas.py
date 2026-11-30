@@ -280,5 +280,26 @@ class OfficialScheduleResponse(BaseModel):
     examenes: List[OfficialExamItem] = []
 
 
+class OfficialClassBlock(BaseModel):
+    carrera: str
+    semestre: str = ""
+    seccion: str = "A"
+    asignatura: str
+    tipo: str = "Teoría"
+    dia: str
+    inicio: str
+    fin: str
+
+
+class OfficialClassScheduleResponse(BaseModel):
+    source: str
+    periodo: Optional[str] = None
+    fuente: str
+    archivo: str
+    periodos_disponibles: List[str] = []
+    total_clases: int = 0
+    clases: List[OfficialClassBlock] = []
+
+
 
 

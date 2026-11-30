@@ -198,6 +198,19 @@ class TestScheduleCareerFiltering(unittest.TestCase):
                 self.assertIn("Ingenieria Mecanica", ex["subtitle"])
                 self.assertNotIn("Electromecanica", ex["subtitle"])
 
+    def test_official_class_schedule_loader(self) -> None:
+        from backend.services.class_schedule import cargar_horarios_clases_oficiales
+
+        res = cargar_horarios_clases_oficiales(carrera="Ingeniería Mecatrónica")
+        self.assertEqual(res["source"], "archivo_oficial")
+        self.assertEqual(res["periodo"], "2027-1")
+        self.assertGreater(res["total_clases"], 50)
+        for blk in res["clases"]:
+            self.assertIn(
+                blk["carrera"],
+                {"INGENIERIA MECATRONICA", "CURSOS BASICOS", "ASIGNATURAS COMPLEMENTARIAS"},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -62,9 +62,11 @@ from backend.schemas import (
     MLSequentialPredictRequest,
     MLSequentialPredictResponse,
     OfficialScheduleResponse,
+    OfficialClassScheduleResponse,
 )
 from backend.services.llm import call_gemini
 from backend.services.schedule import cargar_calendario_oficial
+from backend.services.class_schedule import cargar_horarios_clases_oficiales
 from backend.services.scraper import ejecutar_pipeline_estudiante
 from backend.services.security import hash_password, verify_password
 from backend.services.ml import (
@@ -972,6 +974,18 @@ def obtener_horarios_examenes(
         secciones_por_materia=secciones_por_materia or None,
         carreras_por_materia=carreras_por_materia or None,
     )
+
+
+@app.get("/api/horarios/clases", response_model=OfficialClassScheduleResponse, tags=["Horarios Oficiales"])
+def obtener_horarios_clases(
+    periodo: Optional[str] = None,
+    carrera: Optional[str] = None,
+):
+    """
+    Devuelve los horarios oficiales de clases del próximo semestre desde data/Horarios de clases/<periodo>/.
+    Detecta automáticamente la resolución más reciente cuando se añade una nueva carpeta de periodo.
+    """
+    return cargar_horarios_clases_oficiales(periodo=periodo, carrera=carrera)
 
 
 @app.get("/api/ml/models", tags=["Machine Learning"])

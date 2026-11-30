@@ -265,3 +265,51 @@ export async function getOfficialExamSchedule(
   }
   return (await res.json()) as OfficialScheduleResponse;
 }
+
+export interface OfficialClassBlock {
+  carrera: string;
+  semestre: string;
+  seccion: string;
+  asignatura: string;
+  tipo: string;
+  dia: string;
+  inicio: string;
+  fin: string;
+}
+
+export interface OfficialClassScheduleResponse {
+  source: string;
+  periodo: string | null;
+  fuente: string;
+  archivo: string;
+  periodos_disponibles: string[];
+  total_clases: number;
+  clases: OfficialClassBlock[];
+}
+
+/**
+ * Obtiene los horarios oficiales de clases del próximo semestre desde data/Horarios de clases/<periodo>/.
+ */
+export async function getOfficialClassSchedule(
+  carrera?: string | null,
+  periodo?: string | null,
+): Promise<OfficialClassScheduleResponse> {
+  const params = new URLSearchParams();
+  if (carrera && carrera.trim()) {
+    params.set("carrera", carrera.trim());
+  }
+  if (periodo && periodo.trim()) {
+    params.set("periodo", periodo.trim());
+  }
+  const query = params.toString();
+  const apiBase = getApiBase();
+  const url = query
+    ? `${apiBase}/api/horarios/clases?${query}`
+    : `${apiBase}/api/horarios/clases`;
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Error al consultar horarios oficiales de clases (${res.status})`);
+  }
+  return (await res.json()) as OfficialClassScheduleResponse;
+}

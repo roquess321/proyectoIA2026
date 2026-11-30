@@ -5,12 +5,16 @@
 	import {
 		getCachedEstudiante,
 		getEstudiante,
+		getOfficialClassSchedule,
 		type EstudianteSummary,
-		type InscripcionData
+		type InscripcionData,
+		type OfficialClassBlock,
+		type OfficialClassScheduleResponse
 	} from '../../services/scraper';
 	import {
 		OFFICIAL_CURRICULA,
 		findCurriculumSubject,
+		normalizeSubjectName,
 		resolveBestCurriculumForStudent,
 		resolveOfficialCurriculum,
 		type OfficialCurriculum,
@@ -455,6 +459,210 @@
 
 	let totalScheduledBlocks = $derived(Object.keys(scheduleGrid).length);
 
+	// === SUB-VENTANA 2 DE HORARIO: PRÓXIMO SEMESTRE (RESOLUCIÓN OFICIAL + MALLA DINÁMICA) ===
+	type ScheduleSubTab = 'actual' | 'proximo';
+	let scheduleSubTab = $state<ScheduleSubTab>('actual');
+	let nextClassScheduleData = $state<OfficialClassScheduleResponse | null>(null);
+	let selectedNextPeriod = $state<string>('');
+	let isLoadingNextSchedule = $state(false);
+	let nextScheduleError = $state<string | null>(null);
+	/** Mapa codeMateria -> seccion seleccionada (ej. { "Termo": "A" }), aislado por cédula */
+	let selectedNextSections = $state<Record<string, string>>({});
+
+	const NEXT_SCHEDULE_STORAGE_PREFIX = 'fiuna_next_schedule_v1_';
+
+	function getNextScheduleStorageKey(cedula?: string | null, careerKey?: string): string {
+		const id = cedula?.trim() || 'guest';
+		return `${NEXT_SCHEDULE_STORAGE_PREFIX}${id}_${careerKey || curriculum.careerKey}`;
+	}
+
+	function loadSavedNextSections(cedula?: string | null, careerKey?: string): void {
+		selectedNextSections = {};
+		if (typeof window === 'undefined') return;
+		try {
+			const raw = localStorage.getItem(getNextScheduleStorageKey(cedula, careerKey));
+			if (raw) {
+				selectedNextSections = JSON.parse(raw) as Record<string, string>;
+			}
+		} catch {
+			selectedNextSections = {};
+		}
+	}
+
+	function saveNextSections(): void {
+		if (typeof window === 'undefined') return;
+		try {
+			localStorage.setItem(
+				getNextScheduleStorageKey(user?.cedula, curriculum.careerKey),
+				JSON.stringify(selectedNextSections)
+			);
+		} catch {
+			// Ignorar storage inaccesible
+		}
+	}
+
+	async function loadNextSemesterResolution(careerName: string, periodo?: string): Promise<void> {
+		isLoadingNextSchedule = true;
+		nextScheduleError = null;
+		try {
+			const data = await getOfficialClassSchedule(careerName, periodo || undefined);
+			nextClassScheduleData = data;
+			if (!selectedNextPeriod && data.periodo) {
+				selectedNextPeriod = data.periodo;
+			}
+		} catch {
+			nextScheduleError =
+				'No se pudo cargar la resolución oficial de horarios de clases desde el backend.';
+		} finally {
+			isLoadingNextSchedule = false;
+		}
+	}
+
+	function compactNorm(text: string): string {
+		return normalizeSubjectName(text).replace(/\s+/g, '');
+	}
+
+	interface NextSubjectOffer {
+		subject: OfficialCurriculumSubject;
+		sections: Record<string, OfficialClassBlock[]>;
+		sectionKeys: string[];
+	}
+
+	/**
+	 * Cruza en vivo las materias HABILITADAS de la Malla Dinámica (excluyendo las ya aprobadas o simuladas)
+	 * con las clases oficiales de la resolución del próximo semestre.
+	 */
+	let nextSemesterOffers = $derived.by<NextSubjectOffer[]>(() => {
+		const clases = nextClassScheduleData?.clases ?? [];
+		if (clases.length === 0) return [];
+
+		// Materias habilitadas o en curso aún NO aprobadas (reales ni simuladas)
+		const eligible = curriculum.subjects.filter((s) => {
+			if (approvedSet.has(s.code)) return false;
+			const st = getSubjectDynamicStatus(s).status;
+			return st === 'habilitada' || st === 'especial';
+		});
+
+		const offers: NextSubjectOffer[] = [];
+		for (const subj of eligible) {
+			const subjNames = new Set<string>([
+				compactNorm(subj.name),
+				...(subj.aliases ?? []).map((a) => compactNorm(a))
+			]);
+
+			const matchedBlocks = clases.filter((blk) => {
+				const cBlk = compactNorm(blk.asignatura);
+				if (!cBlk) return false;
+				if (subjNames.has(cBlk)) return true;
+				const viaFinder = findCurriculumSubject(curriculum, blk.asignatura);
+				return viaFinder?.code === subj.code;
+			});
+
+			if (matchedBlocks.length === 0) continue;
+
+			const sections: Record<string, OfficialClassBlock[]> = {};
+			for (const blk of matchedBlocks) {
+				const sec = (blk.seccion || 'A').trim().toUpperCase();
+				if (!sections[sec]) sections[sec] = [];
+				sections[sec].push(blk);
+			}
+			const sectionKeys = Object.keys(sections).sort();
+			offers.push({ subject: subj, sections, sectionKeys });
+		}
+
+		offers.sort((a, b) => a.subject.semester - b.subject.semester || a.subject.name.localeCompare(b.subject.name));
+		return offers;
+	});
+
+	function toggleNextSection(subjectCode: string, sec: string): void {
+		const next = { ...selectedNextSections };
+		if (next[subjectCode] === sec) {
+			delete next[subjectCode];
+		} else {
+			next[subjectCode] = sec;
+		}
+		selectedNextSections = next;
+		saveNextSections();
+	}
+
+	function clearNextScheduleSelection(): void {
+		selectedNextSections = {};
+		saveNextSections();
+	}
+
+	interface NextGridCellEntry {
+		subjectCode: string;
+		subject: string;
+		type: 'Teoría' | 'Práctica' | 'Laboratorio';
+		section: string;
+		exactTime: string;
+	}
+
+	/** Grilla horaria del próximo semestre + detección automática de choques */
+	let nextScheduleComputed = $derived.by(() => {
+		const grid: Record<string, NextGridCellEntry[]> = {};
+		const offerByCode = new Map(nextSemesterOffers.map((o) => [o.subject.code, o]));
+		let activeSubjectsCount = 0;
+
+		for (const [code, sec] of Object.entries(selectedNextSections)) {
+			const offer = offerByCode.get(code);
+			if (!offer) continue; // Si la materia fue aprobada en Malla Dinámica, se quita automáticamente
+			const blocks = offer.sections[sec];
+			if (!blocks || blocks.length === 0) continue;
+			activeSubjectsCount += 1;
+
+			for (const blk of blocks) {
+				const day = normalizeDayName(blk.dia);
+				if (!day) continue;
+				const mStart = blk.inicio.match(/^(\d{1,2}):(\d{2})$/);
+				const mEnd = blk.fin.match(/^(\d{1,2}):(\d{2})$/);
+				if (!mStart || !mEnd) continue;
+				const startH = parseInt(mStart[1], 10);
+				const endH = parseInt(mEnd[1], 10);
+				const endM = parseInt(mEnd[2], 10);
+				const lastSlotHour = endM > 0 ? endH : Math.max(startH, endH - 1);
+
+				const tipoNorm: 'Teoría' | 'Práctica' | 'Laboratorio' =
+					blk.tipo === 'Laboratorio'
+						? 'Laboratorio'
+						: blk.tipo === 'Práctica'
+							? 'Práctica'
+							: 'Teoría';
+
+				for (let h = startH; h <= lastSlotHour; h++) {
+					if (h < 7 || h > 21) continue;
+					const slotLabel = `${String(h).padStart(2, '0')}:00 - ${String(h + 1).padStart(2, '0')}:00`;
+					const key = `${day}|${slotLabel}`;
+					if (!grid[key]) grid[key] = [];
+					const dup = grid[key].some(
+						(e) => e.subjectCode === code && e.type === tipoNorm && e.exactTime === `${blk.inicio}–${blk.fin}`
+					);
+					if (!dup) {
+						grid[key].push({
+							subjectCode: code,
+							subject: offer.subject.name,
+							type: tipoNorm,
+							section: sec,
+							exactTime: `${blk.inicio}–${blk.fin}`
+						});
+					}
+				}
+			}
+		}
+
+		const conflicts: string[] = [];
+		for (const [key, entries] of Object.entries(grid)) {
+			const uniqueCodes = new Set(entries.map((e) => e.subjectCode));
+			if (uniqueCodes.size > 1) {
+				const [d, s] = key.split('|');
+				const names = Array.from(new Set(entries.map((e) => `${e.subject} (${e.section})`))).join(' vs ');
+				conflicts.push(`${d} ${s}: ${names}`);
+			}
+		}
+
+		return { grid, conflicts, activeSubjectsCount };
+	});
+
 	// === TAB 3: CALCULADORA INTERACTIVA DEL ÁBACO VIGENTE FIUNA (solo %) ===
 	let procesoPctInput = $state(70); // Evaluación de Proceso: 0–100% (habilita desde 50%)
 	let finalPctInput = $state(60); // Examen Final: 0–100% (mínimo aprobatorio: 40%)
@@ -515,6 +723,16 @@
 				studentData = null;
 				selectedCareerKey = OFFICIAL_CURRICULA[0].careerKey;
 			}
+		});
+	});
+	$effect(() => {
+		const activeCareerName = curriculum.careerName;
+		const activeCareerKey = curriculum.careerKey;
+		const activePeriod = selectedNextPeriod;
+		const activeCedula = user?.cedula ?? null;
+		untrack(() => {
+			loadSavedNextSections(activeCedula, activeCareerKey);
+			void loadNextSemesterResolution(activeCareerName, activePeriod);
 		});
 	});
 </script>
@@ -828,10 +1046,64 @@
 	<!-- ==================== TAB 2: PLANIFICADOR DE HORARIO ==================== -->
 	{:else if activeTab === 'horario'}
 		<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+			<!-- Selector de sub-ventanas: Semestre en Curso vs. Próximo Semestre -->
+			<div class="flex flex-wrap items-center justify-between gap-2 pb-space-sm border-b border-outline-variant/25">
+				<div class="inline-flex rounded-xl bg-surface-container-low p-1 border border-outline-variant/30 gap-1">
+					<button
+						type="button"
+						onclick={() => (scheduleSubTab = 'actual')}
+						class="px-3.5 py-1.5 rounded-lg font-label-sm text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer {scheduleSubTab === 'actual'
+							? 'bg-primary text-on-primary shadow-xs'
+							: 'text-on-surface-variant hover:text-on-surface'}"
+					>
+						<span class="material-symbols-outlined text-base">today</span>
+						<span>Semestre en Curso</span>
+					</button>
+					<button
+						type="button"
+						onclick={() => (scheduleSubTab = 'proximo')}
+						class="px-3.5 py-1.5 rounded-lg font-label-sm text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer {scheduleSubTab === 'proximo'
+							? 'bg-primary text-on-primary shadow-xs'
+							: 'text-on-surface-variant hover:text-on-surface'}"
+					>
+						<span class="material-symbols-outlined text-base">event_upcoming</span>
+						<span>Próximo Semestre ({nextClassScheduleData?.periodo ?? 'Resolución'})</span>
+						{#if nextSemesterOffers.length > 0}
+							<span class="px-1.5 py-0.5 rounded-full text-[10px] font-code-num font-bold {scheduleSubTab === 'proximo' ? 'bg-white/20 text-on-primary' : 'bg-sky-500/20 text-sky-700 dark:text-sky-300'}">
+								{nextSemesterOffers.length} hab.
+							</span>
+						{/if}
+					</button>
+				</div>
+
+				{#if scheduleSubTab === 'proximo' && nextClassScheduleData}
+					<div class="flex items-center gap-2 flex-wrap">
+						{#if nextClassScheduleData.periodos_disponibles.length > 1}
+							<select
+								value={selectedNextPeriod}
+								onchange={(e) => {
+									selectedNextPeriod = e.currentTarget.value;
+								}}
+								aria-label="Seleccionar resolución de periodo"
+								class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant/40 text-xs font-code-num font-semibold text-on-surface cursor-pointer"
+							>
+								{#each nextClassScheduleData.periodos_disponibles as per}
+									<option value={per}>{per}</option>
+								{/each}
+							</select>
+						{/if}
+						<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-code-num text-[11px] font-semibold">
+							{nextClassScheduleData.fuente}
+						</span>
+					</div>
+				{/if}
+			</div>
+
+			{#if scheduleSubTab === 'actual'}
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 				<div>
 					<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
-						Horario de Clases (Lunes a Sábado)
+						Horario de Clases — Semestre en Curso (Lunes a Sábado)
 					</h2>
 					<p class="font-body-sm text-body-sm text-on-surface-variant">
 						{#if inswebClassesLoadedCount > 0}
@@ -991,6 +1263,173 @@
 					</tbody>
 				</table>
 			</div>
+			{:else}
+			<!-- ==================== SUB-VENTANA 2: PRÓXIMO SEMESTRE (MALLA DINÁMICA + RESOLUCIÓN OFICIAL) ==================== -->
+			<div class="flex flex-col gap-space-md">
+				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+					<div>
+						<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+							Planificador de Próximo Semestre — {curriculum.careerName}
+						</h2>
+						<p class="font-body-sm text-body-sm text-on-surface-variant">
+							Se actualiza automáticamente según las materias <strong>habilitadas</strong> en tu Malla Dinámica (incluyendo aprobaciones simuladas) y la resolución oficial vigente en <code>data/Horarios de clases/</code>.
+						</p>
+					</div>
+					<div class="flex items-center gap-2 self-start sm:self-auto">
+						<button
+							type="button"
+							onclick={() => loadNextSemesterResolution(curriculum.careerName, selectedNextPeriod)}
+							class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold border border-outline-variant/30 flex items-center gap-1 cursor-pointer"
+						>
+							<span class="material-symbols-outlined text-sm {isLoadingNextSchedule ? 'animate-spin' : ''}">refresh</span>
+							<span>Recargar resolución</span>
+						</button>
+						<button
+							type="button"
+							onclick={clearNextScheduleSelection}
+							class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs font-semibold border border-outline-variant/30 cursor-pointer"
+						>
+							Limpiar selección
+						</button>
+					</div>
+				</div>
+
+				{#if nextScheduleError}
+					<div class="p-3 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 text-xs font-medium">
+						{nextScheduleError}
+					</div>
+				{/if}
+
+				{#if nextScheduleComputed.conflicts.length > 0}
+					<div class="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-800 dark:text-red-300 flex flex-col gap-1">
+						<div class="flex items-center gap-1.5 font-label-sm text-xs font-bold uppercase">
+							<span class="material-symbols-outlined text-base">warning</span>
+							<span>Choque de horario detectado ({nextScheduleComputed.conflicts.length} bloque{nextScheduleComputed.conflicts.length === 1 ? '' : 's'})</span>
+						</div>
+						<ul class="text-xs list-disc pl-5 space-y-0.5">
+							{#each nextScheduleComputed.conflicts.slice(0, 5) as c}
+								<li>{c}</li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+
+				<!-- Selector de Materias Habilitadas y Secciones de la Resolución -->
+				<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-space-sm">
+					<div class="flex items-center justify-between flex-wrap gap-2">
+						<span class="font-label-sm text-xs uppercase font-bold text-on-surface">
+							Materias habilitadas con horario disponible ({nextSemesterOffers.length})
+						</span>
+						<span class="font-code-num text-xs text-secondary font-semibold">
+							Seleccionadas: {nextScheduleComputed.activeSubjectsCount}
+						</span>
+					</div>
+
+					{#if isLoadingNextSchedule}
+						<p class="text-xs text-on-surface-variant animate-pulse">
+							Consultando resolución oficial de horarios de clases...
+						</p>
+					{:else if nextSemesterOffers.length === 0}
+						<p class="text-xs text-on-surface-variant">
+							No se encontraron horarios habilitados para esta carrera en la resolución cargada. Probá simular aprobaciones en la pestaña <strong>Malla Dinámica</strong> o verificá que la carpeta <code>data/Horarios de clases/</code> tenga la resolución del periodo.
+						</p>
+					{:else}
+						<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
+							{#each nextSemesterOffers as offer (offer.subject.code)}
+								{@const chosenSec = selectedNextSections[offer.subject.code]}
+								<div class="p-2.5 rounded-lg border flex flex-col gap-1.5 transition-colors {chosenSec
+									? 'bg-sky-500/10 border-sky-500/45'
+									: 'bg-surface-container-lowest border-outline-variant/25'}">
+									<div class="flex items-start justify-between gap-2">
+										<div class="flex flex-col">
+											<span class="font-label-sm text-xs font-bold text-on-surface leading-tight">
+												{offer.subject.name}
+											</span>
+											<span class="font-code-num text-[10px] text-on-surface-variant">
+												{offer.subject.semester}° Sem • {offer.subject.code}
+											</span>
+										</div>
+										{#if chosenSec}
+											<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-code-num text-[10px] font-bold">
+												Sec. {chosenSec}
+											</span>
+										{/if}
+									</div>
+									<div class="flex flex-wrap gap-1.5">
+										{#each offer.sectionKeys as sec}
+											<button
+												type="button"
+												onclick={() => toggleNextSection(offer.subject.code, sec)}
+												class="px-2 py-0.5 rounded text-[11px] font-code-num font-semibold border cursor-pointer transition-all {chosenSec === sec
+													? 'bg-primary text-on-primary border-primary shadow-xs'
+													: 'bg-surface-container-low text-on-surface-variant border-outline-variant/35 hover:border-secondary hover:text-on-surface'}"
+											>
+												Sec. {sec} ({offer.sections[sec].length})
+											</button>
+										{/each}
+									</div>
+								</div>
+							{/each}
+						</div>
+					{/if}
+				</div>
+
+				<!-- Grilla Horaria del Próximo Semestre -->
+				<div class="overflow-x-auto">
+					<table class="w-full border-collapse min-w-[760px]">
+						<thead>
+							<tr class="border-b border-outline-variant/30">
+								<th class="py-2 px-2 text-left font-label-sm text-xs uppercase text-outline w-32">Horario</th>
+								{#each DAYS as day}
+									<th class="py-2 px-2 text-center font-label-sm text-xs uppercase text-on-surface">{day}</th>
+								{/each}
+							</tr>
+						</thead>
+						<tbody>
+							{#each TIME_SLOTS as slot}
+								<tr class="border-b border-outline-variant/15">
+									<td class="py-2 px-2 font-code-num text-xs text-on-surface-variant whitespace-nowrap font-semibold">
+										{slot}
+									</td>
+									{#each DAYS as day}
+										{@const key = `${day}|${slot}`}
+										{@const entries = nextScheduleComputed.grid[key] ?? []}
+										{@const isConflict = new Set(entries.map((e) => e.subjectCode)).size > 1}
+										<td class="p-1 align-top">
+											<div
+												class="w-full min-h-[54px] p-1.5 rounded-lg border flex flex-col gap-1 {isConflict
+													? 'bg-red-500/20 border-red-500/60'
+													: entries.length > 0
+														? entries[0].type === 'Laboratorio'
+															? 'bg-emerald-500/15 border-emerald-500/40'
+															: entries[0].type === 'Práctica'
+																? 'bg-amber-500/15 border-amber-500/40'
+																: 'bg-sky-500/15 border-sky-500/40'
+														: 'bg-surface-container-low/40 border-dashed border-outline-variant/20'}"
+											>
+												{#each entries as entry}
+													<div class="flex flex-col">
+														<span class="font-label-sm text-[11px] font-bold text-on-surface leading-tight line-clamp-2">
+															{entry.subject}
+														</span>
+														<span class="font-code-num text-[10px] text-on-surface-variant">
+															{entry.type} • Sec. {entry.section}
+														</span>
+														<span class="font-code-num text-[10px] {isConflict ? 'text-red-700 dark:text-red-300 font-bold' : 'text-secondary font-semibold'}">
+															{entry.exactTime}
+														</span>
+													</div>
+												{/each}
+											</div>
+										</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</div>
+			{/if}
 		</div>
 
 	<!-- ==================== TAB 3: ÁBACO DE NOTAS INTERACTIVO ==================== -->
