@@ -4,7 +4,7 @@
 
 	export interface Props {
 		records: AcademicRecord[];
-		selectedRecord: AcademicRecord;
+		selectedRecord?: AcademicRecord;
 		onSelectRecord: (record: AcademicRecord) => void;
 	}
 
@@ -139,10 +139,11 @@
 					</tr>
 				</thead>
 				<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/10">
-					{#each filteredRecords as row (row.code)}
+					{#each filteredRecords as row, idx (`${row.code}-${row.actaNumber}-${row.period}-${row.status}-${idx}`)}
 						<tr
-							class="hover:bg-surface-container cursor-pointer transition-colors {selectedRecord.code ===
-							row.code
+							class="hover:bg-surface-container cursor-pointer transition-colors {selectedRecord &&
+							selectedRecord.code === row.code &&
+							selectedRecord.actaNumber === row.actaNumber
 								? 'bg-surface-container-high/80'
 								: ''}"
 							onclick={() => onSelectRecord(row)}

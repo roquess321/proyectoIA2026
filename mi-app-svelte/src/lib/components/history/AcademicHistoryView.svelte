@@ -59,9 +59,14 @@
 	let historyData: HistoryDataResult = $derived(buildHistoryData(studentData, user));
 
 	let selectedCode = $state<string>("");
+	let selectedActa = $state<string>("");
 
-	let selectedRecord: AcademicRecord = $derived(
-		historyData.records.find((r) => r.code === selectedCode) ?? historyData.records[0]
+	let selectedRecord: AcademicRecord | undefined = $derived(
+		historyData.records.find(
+			(r) => r.code === selectedCode && (!selectedActa || r.actaNumber === selectedActa)
+		) ??
+			historyData.records.find((r) => r.code === selectedCode) ??
+			historyData.records[0]
 	);
 
 	function showToast(message: string, durationMs = 3500) {
@@ -101,10 +106,12 @@
 
 	function handleSelectRecord(record: AcademicRecord) {
 		selectedCode = record.code;
+		selectedActa = record.actaNumber;
 	}
 
 	function handleSelectCourseByCode(code: string) {
 		selectedCode = code;
+		selectedActa = "";
 		activeTab = "history";
 	}
 </script>
@@ -291,7 +298,9 @@
 
 			<!-- Right: Correlatives Inspector Panel (4 cols) -->
 			<div class="xl:col-span-4">
-				<CorrelativesPanel {selectedRecord} />
+				{#if selectedRecord}
+					<CorrelativesPanel {selectedRecord} />
+				{/if}
 			</div>
 		</div>
 	{:else}
