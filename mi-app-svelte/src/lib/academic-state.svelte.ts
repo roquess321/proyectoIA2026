@@ -112,6 +112,13 @@ export const navItems: NavItem[] = [
     subtitle: "Simulador Predictivo",
   },
   {
+    path: "malla-dinamica",
+    href: "/malla-dinamica",
+    icon: "grid_view",
+    title: "Malla Dinámica",
+    subtitle: "Correlativas, Horario & Ábaco",
+  },
+  {
     path: "historial-malla-curricular",
     href: "/historial-malla-curricular",
     icon: "account_tree",

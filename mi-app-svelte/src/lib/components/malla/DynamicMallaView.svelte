@@ -1,0 +1,878 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { academicState } from '../../academic-state.svelte';
+	import { authState } from '../../auth-state.svelte';
+	import { getEstudiante, type EstudianteSummary } from '../../services/scraper';
+	import {
+		OFFICIAL_CURRICULA,
+		findCurriculumSubject,
+		type OfficialCurriculumSubject
+	} from '../../data/mallas-oficiales';
+	import {
+		buildFiunaAbacoProjection,
+		evaluateFiunaAbacoGrade,
+		evaluateFiunaExoneration
+	} from '../../services/fiuna-abaco';
+
+	type ActiveTab = 'malla' | 'horario' | 'abaco';
+	let activeTab = $state<ActiveTab>('malla');
+
+	// Malla oficial activa (MCT 2023 por defecto; extensible a más carreras)
+	const curriculum = OFFICIAL_CURRICULA[0];
+	const byCode = new Map<string, OfficialCurriculumSubject>(
+		curriculum.subjects.map((s) => [s.code, s])
+	);
+	const semesters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+
+	// === TAB 1: MALLA DINÁMICA & PERMANENCIA (10 AÑOS + PRÓRROGA) ===
+	let approvedCodes = $state<string[]>([]);
+	let inProgressCodes = $state<string[]>([]);
+	let cicloInicio = $state('2020-01');
+	let prorrogaAnhos = $state(0);
+	let studentData = $state<EstudianteSummary | null>(null);
+	let isLoadingStudent = $state(false);
+	let filterCycle = $state<'todos' | 'CB' | 'CP' | 'habilitadas'>('todos');
+
+	const user = $derived(authState.user);
+
+	function applyInswebApproved(summary: EstudianteSummary): void {
+		const app = new Set<string>();
+		const cur = new Set<string>();
+		for (const nota of summary.notas || []) {
+			if (nota.aprobado && typeof nota.nota === 'number' && nota.nota >= 2) {
+				const match = findCurriculumSubject(curriculum, nota.asignatura);
+				if (match) app.add(match.code);
+			}
+		}
+		for (const ins of summary.inscripciones || []) {
+			const match = findCurriculumSubject(curriculum, ins.asignatura);
+			if (match && !app.has(match.code)) cur.add(match.code);
+		}
+		approvedCodes = Array.from(app);
+		inProgressCodes = Array.from(cur);
+
+		// Inferir año de inicio aproximado a partir del acta más antigua si existe
+		const years = (summary.notas || [])
+			.map((n) => {
+				const m = (n.fecha || '').match(/(20\d{2})/);
+				return m ? parseInt(m[1], 10) : null;
+			})
+			.filter((y): y is number => y !== null);
+		if (years.length > 0) {
+			const minYear = Math.min(...years);
+			cicloInicio = `${minYear}-01`;
+		}
+	}
+
+	async function loadFromInsweb(): Promise<void> {
+		if (!user?.cedula) return;
+		isLoadingStudent = true;
+		try {
+			const data = await getEstudiante(user.cedula);
+			studentData = data;
+			applyInswebApproved(data);
+		} catch {
+			// Mantiene estado interactivo local si el backend está offline
+		} finally {
+			isLoadingStudent = false;
+		}
+	}
+
+	function toggleSubjectApproved(code: string): void {
+		if (approvedCodes.includes(code)) {
+			approvedCodes = approvedCodes.filter((c) => c !== code);
+		} else {
+			approvedCodes = [...approvedCodes, code];
+		}
+	}
+
+	function clearSimulation(): void {
+		approvedCodes = [];
+	}
+
+	let approvedSet = $derived(new Set(approvedCodes));
+	let inProgressSet = $derived(new Set(inProgressCodes));
+
+	type DynamicStatus = 'aprobada' | 'habilitada' | 'especial' | 'bloqueada';
+
+	function getSubjectDynamicStatus(subj: OfficialCurriculumSubject): {
+		status: DynamicStatus;
+		missing: string[];
+	} {
+		if (approvedSet.has(subj.code)) {
+			return { status: 'aprobada', missing: [] };
+		}
+		const missing = subj.prerequisites.filter((pre) => !approvedSet.has(pre));
+		if (missing.length > 0) {
+			return { status: 'bloqueada', missing };
+		}
+		if (subj.ruleNote) {
+			return { status: 'especial', missing: [] };
+		}
+		return { status: 'habilitada', missing: [] };
+	}
+
+	let stats = $derived.by(() => {
+		const total = curriculum.subjects.length;
+		const aprobadas = approvedCodes.length;
+		const noAprobadas = Math.max(0, total - aprobadas);
+		const pctAprobadas = total > 0 ? +((aprobadas / total) * 100).toFixed(1) : 0;
+		const pctFaltantes = +(100 - pctAprobadas).toFixed(1);
+
+		let habilitadasCount = 0;
+		let especialesCount = 0;
+		for (const s of curriculum.subjects) {
+			const st = getSubjectDynamicStatus(s).status;
+			if (st === 'habilitada') habilitadasCount++;
+			else if (st === 'especial') especialesCount++;
+		}
+		return { total, aprobadas, noAprobadas, pctAprobadas, pctFaltantes, habilitadasCount, especialesCount };
+	});
+
+	// Cálculo de permanencia (regla exacta del Excel: Año Inicio + 10 + Prórroga)
+	let permanencia = $derived.by(() => {
+		const m = cicloInicio.trim().match(/^(\d{4})-(0[12])$/);
+		if (!m) {
+			return { valid: false, cicloLimite: 'Formato: AÑO-01 o AÑO-02', dentroDePlazo: true, anhosRestantes: 0 };
+		}
+		const anhoInicio = parseInt(m[1], 10);
+		const sem = m[2];
+		const prorroga = Math.max(0, Math.min(5, Number(prorrogaAnhos) || 0));
+		const anhoLimite = anhoInicio + 10 + prorroga;
+		const now = new Date();
+		const currentYear = now.getFullYear();
+		const currentSem = now.getMonth() < 6 ? 1 : 2;
+		const limitVal = anhoLimite * 10 + parseInt(sem, 10);
+		const currVal = currentYear * 10 + currentSem;
+		const dentroDePlazo = currVal < limitVal;
+		const anhosRestantes = Math.max(0, +(anhoLimite - currentYear + (parseInt(sem, 10) - currentSem) * 0.5).toFixed(1));
+		return {
+			valid: true,
+			cicloLimite: `${anhoLimite}-${sem}`,
+			dentroDePlazo,
+			anhosRestantes
+		};
+	});
+
+	let habilitadasList = $derived(
+		curriculum.subjects.filter((s) => {
+			const st = getSubjectDynamicStatus(s).status;
+			return st === 'habilitada' || st === 'especial' || inProgressSet.has(s.code);
+		})
+	);
+
+	// === TAB 2: PLANIFICADOR DE HORARIO SEMANAL (Lunes a Sábado, 07:30–21:50) ===
+	const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
+	const TIME_SLOTS = [
+		'07:30 - 09:20',
+		'09:30 - 11:20',
+		'11:30 - 13:20',
+		'14:00 - 15:50',
+		'16:00 - 17:50',
+		'18:00 - 19:50',
+		'20:00 - 21:50'
+	] as const;
+
+	interface ScheduleEntry {
+		subject: string;
+		type: 'Teoría' | 'Práctica' | 'Laboratorio';
+		room: string;
+	}
+
+	const SCHEDULE_STORAGE_KEY = 'fiuna_dynamic_schedule_v1';
+	let scheduleGrid = $state<Record<string, ScheduleEntry>>({});
+	let selectedSlotKey = $state<string | null>(null);
+	let slotSubjectInput = $state('');
+	let slotTypeInput = $state<'Teoría' | 'Práctica' | 'Laboratorio'>('Teoría');
+	let slotRoomInput = $state('');
+
+	function saveSchedule(): void {
+		try {
+			localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleGrid));
+		} catch {
+			// Ignorar si storage no está disponible
+		}
+	}
+
+	function openSlotEditor(day: string, slot: string): void {
+		const key = `${day}|${slot}`;
+		selectedSlotKey = key;
+		const existing = scheduleGrid[key];
+		if (existing) {
+			slotSubjectInput = existing.subject;
+			slotTypeInput = existing.type;
+			slotRoomInput = existing.room;
+		} else {
+			slotSubjectInput = habilitadasList[0]?.name ?? '';
+			slotTypeInput = 'Teoría';
+			slotRoomInput = '';
+		}
+	}
+
+	function saveSlotEntry(): void {
+		if (!selectedSlotKey) return;
+		const clean = slotSubjectInput.trim();
+		if (!clean) {
+			const next = { ...scheduleGrid };
+			delete next[selectedSlotKey];
+			scheduleGrid = next;
+		} else {
+			scheduleGrid = {
+				...scheduleGrid,
+				[selectedSlotKey]: {
+					subject: clean,
+					type: slotTypeInput,
+					room: slotRoomInput.trim()
+				}
+			};
+		}
+		saveSchedule();
+		selectedSlotKey = null;
+	}
+
+	function removeSlotEntry(key: string): void {
+		const next = { ...scheduleGrid };
+		delete next[key];
+		scheduleGrid = next;
+		saveSchedule();
+		if (selectedSlotKey === key) selectedSlotKey = null;
+	}
+
+	function clearSchedule(): void {
+		scheduleGrid = {};
+		saveSchedule();
+		selectedSlotKey = null;
+	}
+
+	let totalScheduledBlocks = $derived(Object.keys(scheduleGrid).length);
+
+	// === TAB 3: CALCULADORA INTERACTIVA DEL ÁBACO OFICIAL FIUNA (Excel: Ábaco 2024-2) ===
+	let abacoMode = $state<'puntos' | 'porcentaje'>('puntos');
+	let firmaPts = $state(48); // Escala 0–70 pts (Excel)
+	let examenPts = $state(18); // Escala 0–30 pts (Excel)
+	let procesoPctInput = $state(69); // Escala 0–100%
+	let finalPctInput = $state(60); // Escala 0–100%
+
+	let effectiveProcesoPct = $derived(
+		abacoMode === 'puntos'
+			? Math.max(0, Math.min(100, Math.round((firmaPts / 70) * 100)))
+			: Math.max(0, Math.min(100, Math.round(procesoPctInput)))
+	);
+	let effectiveFinalPct = $derived(
+		abacoMode === 'puntos'
+			? Math.max(0, Math.min(100, Math.round((examenPts / 30) * 100)))
+			: Math.max(0, Math.min(100, Math.round(finalPctInput)))
+	);
+
+	let abacoGrade = $derived(evaluateFiunaAbacoGrade(effectiveProcesoPct, effectiveFinalPct));
+	let abacoExon = $derived(evaluateFiunaExoneration(effectiveProcesoPct));
+	let abacoProjection = $derived(buildFiunaAbacoProjection(effectiveProcesoPct));
+
+	const ABACO_SAMPLE_PROCESS = [50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100] as const;
+	const ABACO_SAMPLE_FINAL = [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40] as const;
+
+	function gradeColorClass(grade: number): string {
+		if (grade === 5) return 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/40';
+		if (grade === 4) return 'bg-amber-400/25 text-amber-900 dark:text-amber-200 border-amber-500/40';
+		if (grade === 3) return 'bg-sky-500/20 text-sky-900 dark:text-sky-200 border-sky-500/40';
+		if (grade === 2) return 'bg-rose-400/20 text-rose-900 dark:text-rose-200 border-rose-400/40';
+		return 'bg-slate-400/20 text-slate-700 dark:text-slate-400 border-slate-500/30';
+	}
+
+	onMount(() => {
+		academicState.activeNav = 'malla-dinamica';
+		try {
+			const saved = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+			if (saved) {
+				scheduleGrid = JSON.parse(saved) as Record<string, ScheduleEntry>;
+			}
+		} catch {
+			// Ignorar JSON inválido
+		}
+		if (user?.cedula) {
+			void loadFromInsweb();
+		}
+	});
+</script>
+
+<svelte:head>
+	<title>Malla Dinámica, Horario &amp; Ábaco - FIUNA Academic AI Suite</title>
+</svelte:head>
+
+<div class="flex flex-col w-full gap-space-lg pb-16">
+	<!-- Cabecera -->
+	<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+		<div class="flex flex-col gap-1">
+			<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+				Malla Dinámica &amp; Planificador FIUNA
+			</h1>
+			<p class="font-body-md text-body-md text-on-surface-variant">
+				Simulá el desbloqueo de correlativas ({curriculum.careerName} — {curriculum.plan}), controlá tu plazo de permanencia, armá tu horario semanal y calculá notas en el Ábaco Oficial.
+			</p>
+		</div>
+
+		<!-- Selector de Pestañas -->
+		<div class="inline-flex rounded-xl bg-surface-container p-1 border border-outline-variant/30 self-start md:self-auto shrink-0">
+			<button
+				type="button"
+				onclick={() => (activeTab = 'malla')}
+				class="px-3.5 py-2 rounded-lg font-label-sm text-xs sm:text-label-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer {activeTab === 'malla'
+					? 'bg-primary text-on-primary shadow-sm'
+					: 'text-on-surface-variant hover:text-on-surface'}"
+			>
+				<span class="material-symbols-outlined text-base">grid_view</span>
+				<span>Malla Dinámica</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (activeTab = 'horario')}
+				class="px-3.5 py-2 rounded-lg font-label-sm text-xs sm:text-label-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer {activeTab === 'horario'
+					? 'bg-primary text-on-primary shadow-sm'
+					: 'text-on-surface-variant hover:text-on-surface'}"
+			>
+				<span class="material-symbols-outlined text-base">calendar_view_week</span>
+				<span>Horario ({totalScheduledBlocks})</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (activeTab = 'abaco')}
+				class="px-3.5 py-2 rounded-lg font-label-sm text-xs sm:text-label-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer {activeTab === 'abaco'
+					? 'bg-primary text-on-primary shadow-sm'
+					: 'text-on-surface-variant hover:text-on-surface'}"
+			>
+				<span class="material-symbols-outlined text-base">calculate</span>
+				<span>Ábaco de Notas</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- ==================== TAB 1: MALLA DINÁMICA ==================== -->
+	{#if activeTab === 'malla'}
+		<!-- Panel Superior: Permanencia + KPIs de Avance -->
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+			<!-- Control de Permanencia (Regla 10 años + Prórroga) -->
+			<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+				<div class="flex items-center justify-between gap-2">
+					<div class="flex items-center gap-2">
+						<span class="material-symbols-outlined text-secondary text-xl">hourglass_top</span>
+						<span class="font-label-md text-label-md font-bold text-on-surface">
+							Control de Permanencia FIUNA (10 años)
+						</span>
+					</div>
+					<span
+						class="px-2.5 py-0.5 rounded font-code-num text-xs font-bold {permanencia.dentroDePlazo
+							? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30'
+							: 'bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30'}"
+					>
+						Límite: {permanencia.cicloLimite}
+					</span>
+				</div>
+
+				<div class="grid grid-cols-2 gap-space-sm mt-1">
+					<label class="flex flex-col gap-1">
+						<span class="font-label-sm text-xs text-on-surface-variant">Ciclo de Inicio (AÑO-01/02)</span>
+						<input
+							type="text"
+							bind:value={cicloInicio}
+							placeholder="2020-01"
+							class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/40 font-code-num text-sm text-on-surface focus:outline-none focus:border-primary"
+						/>
+					</label>
+					<label class="flex flex-col gap-1">
+						<span class="font-label-sm text-xs text-on-surface-variant">Prórroga (años)</span>
+						<input
+							type="number"
+							min="0"
+							max="5"
+							bind:value={prorrogaAnhos}
+							class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/40 font-code-num text-sm text-on-surface focus:outline-none focus:border-primary"
+						/>
+					</label>
+				</div>
+
+				<p class="font-body-sm text-xs text-on-surface-variant">
+					{#if !permanencia.valid}
+						Ingresá el ciclo de inicio con formato <code>AÑO-01</code> o <code>AÑO-02</code>.
+					{:else if permanencia.dentroDePlazo}
+						Estás <strong class="text-sky-600 dark:text-sky-300">dentro del plazo reglamentario</strong> (~{permanencia.anhosRestantes} años restantes antes del ciclo límite {permanencia.cicloLimite}).
+					{:else}
+						<strong class="text-error">Ciclo límite alcanzado ({permanencia.cicloLimite}):</strong> requiere gestión de prórroga en Coordinación.
+					{/if}
+				</p>
+			</div>
+
+			<!-- KPIs Dinámicos + Acciones -->
+			<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm">
+				<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+					<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col">
+						<span class="font-label-sm text-[11px] uppercase text-outline">Aprobadas</span>
+						<span class="font-headline-md text-xl font-bold text-emerald-600 dark:text-emerald-400 font-code-num">
+							{stats.aprobadas} / {stats.total}
+						</span>
+						<span class="font-code-num text-xs text-on-surface-variant">{stats.pctAprobadas}% avance</span>
+					</div>
+					<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col">
+						<span class="font-label-sm text-[11px] uppercase text-outline">Faltantes</span>
+						<span class="font-headline-md text-xl font-bold text-on-surface font-code-num">
+							{stats.noAprobadas}
+						</span>
+						<span class="font-code-num text-xs text-on-surface-variant">{stats.pctFaltantes}% restante</span>
+					</div>
+					<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col">
+						<span class="font-label-sm text-[11px] uppercase text-outline">Habilitadas</span>
+						<span class="font-headline-md text-xl font-bold text-secondary font-code-num">
+							{stats.habilitadasCount}
+						</span>
+						<span class="font-code-num text-xs text-on-surface-variant">Listas para cursar</span>
+					</div>
+					<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col">
+						<span class="font-label-sm text-[11px] uppercase text-outline">Req. Especial</span>
+						<span class="font-headline-md text-xl font-bold text-amber-600 dark:text-amber-300 font-code-num">
+							{stats.especialesCount}
+						</span>
+						<span class="font-code-num text-xs text-on-surface-variant">Reglamento / 8vo</span>
+					</div>
+				</div>
+
+				<!-- Barra de Progreso + Botones -->
+				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+					<div class="flex flex-wrap items-center gap-2 text-xs">
+						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Aprobada</span>
+						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Habilitada</span>
+						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Req. Especial</span>
+						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Bloqueada</span>
+					</div>
+
+					<div class="flex items-center gap-2 flex-wrap">
+						{#if user?.cedula}
+							<button
+								type="button"
+								disabled={isLoadingStudent}
+								onclick={() => (studentData ? applyInswebApproved(studentData) : loadFromInsweb())}
+								class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-60"
+							>
+								<span class="material-symbols-outlined text-sm {isLoadingStudent ? 'animate-spin' : ''}">sync</span>
+								<span>Cargar desde InsWeb</span>
+							</button>
+						{/if}
+						<button
+							type="button"
+							onclick={clearSimulation}
+							class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs font-semibold border border-outline-variant/30 cursor-pointer"
+						>
+							Limpiar checks
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Filtro rápido -->
+		<div class="flex items-center gap-2 flex-wrap">
+			{#each [
+				{ id: 'todos', label: 'Todos los semestres (1°–10°)' },
+				{ id: 'CB', label: 'Cursos Básicos (1°–4°)' },
+				{ id: 'CP', label: 'Cursos Profesionales (5°–10°)' },
+				{ id: 'habilitadas', label: 'Solo Habilitadas ahora' }
+			] as const as f}
+				<button
+					type="button"
+					onclick={() => (filterCycle = f.id)}
+					class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer {filterCycle === f.id
+						? 'bg-primary-container text-white'
+						: 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface border border-outline-variant/30'}"
+				>
+					{f.label}
+				</button>
+			{/each}
+		</div>
+
+		<!-- Grilla de los 10 Semestres Interactivos -->
+		<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-space-md">
+			{#each semesters as sem}
+				{@const semSubjects = curriculum.subjects.filter((s) => {
+					if (s.semester !== sem) return false;
+					if (filterCycle === 'CB') return s.cycle === 'CB';
+					if (filterCycle === 'CP') return s.cycle === 'CP';
+					if (filterCycle === 'habilitadas') return getSubjectDynamicStatus(s).status === 'habilitada';
+					return true;
+				})}
+				{#if semSubjects.length > 0}
+					<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-2">
+						<div class="flex items-center justify-between pb-1.5 border-b border-outline-variant/20">
+							<span class="font-label-md text-sm font-bold text-on-surface">
+								{sem}° Semestre
+							</span>
+							<span class="font-code-num text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
+								{sem <= 4 ? 'CB' : 'CP'}
+							</span>
+						</div>
+
+						<div class="flex flex-col gap-1.5">
+							{#each semSubjects as subj (subj.code)}
+								{@const dyn = getSubjectDynamicStatus(subj)}
+								<button
+									type="button"
+									onclick={() => toggleSubjectApproved(subj.code)}
+									class="w-full text-left p-2 rounded-lg border transition-all cursor-pointer flex items-start gap-2 {dyn.status === 'aprobada'
+										? 'bg-emerald-500/15 border-emerald-500/45 text-on-surface'
+										: dyn.status === 'habilitada'
+											? 'bg-sky-500/12 border-sky-500/40 text-on-surface hover:bg-sky-500/20'
+											: dyn.status === 'especial'
+												? 'bg-amber-500/12 border-amber-500/40 text-on-surface hover:bg-amber-500/20'
+												: 'bg-surface-container-low border-outline-variant/25 text-on-surface-variant opacity-80 hover:opacity-100'}"
+								>
+									<span
+										class="material-symbols-outlined text-base mt-0.5 shrink-0 {dyn.status === 'aprobada'
+											? 'text-emerald-600 dark:text-emerald-400'
+											: dyn.status === 'habilitada'
+												? 'text-sky-600 dark:text-sky-400'
+												: dyn.status === 'especial'
+													? 'text-amber-600 dark:text-amber-400'
+													: 'text-outline'}"
+									>
+										{dyn.status === 'aprobada'
+											? 'check_box'
+											: dyn.status === 'habilitada'
+												? 'check_box_outline_blank'
+												: dyn.status === 'especial'
+													? 'gavel'
+													: 'lock'}
+									</span>
+									<div class="flex flex-col min-w-0 flex-1">
+										<div class="flex items-center justify-between gap-1">
+											<span class="font-label-sm text-xs font-semibold leading-snug">
+												{subj.name}
+											</span>
+											{#if inProgressSet.has(subj.code) && dyn.status !== 'aprobada'}
+												<span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-primary text-on-primary shrink-0">
+													Cursando
+												</span>
+											{/if}
+										</div>
+										<span class="font-code-num text-[10px] text-outline mt-0.5 truncate">
+											{#if dyn.status === 'aprobada'}
+												Aprobada ({subj.code})
+											{:else if dyn.status === 'habilitada'}
+												Habilitada • {subj.code}
+											{:else if dyn.status === 'especial'}
+												{subj.ruleNote}
+											{:else}
+												Falta: {dyn.missing.map((c) => byCode.get(c)?.code ?? c).join(', ')}
+											{/if}
+										</span>
+									</div>
+								</button>
+							{/each}
+						</div>
+					</div>
+				{/if}
+			{/each}
+		</div>
+
+	<!-- ==================== TAB 2: PLANIFICADOR DE HORARIO ==================== -->
+	{:else if activeTab === 'horario'}
+		<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+				<div>
+					<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+						Planificador de Horario de Clases (Lunes a Sábado)
+					</h2>
+					<p class="font-body-sm text-body-sm text-on-surface-variant">
+						Hacé clic en cualquier bloque horario para asignar una materia habilitada. Tu horario se guarda automáticamente en el navegador.
+					</p>
+				</div>
+				<button
+					type="button"
+					onclick={clearSchedule}
+					class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs font-semibold border border-outline-variant/30 self-start sm:self-auto cursor-pointer"
+				>
+					Limpiar horario
+				</button>
+			</div>
+
+			{#if selectedSlotKey}
+				{@const [selDay, selTime] = selectedSlotKey.split('|')}
+				<div class="p-space-md rounded-xl bg-surface-container-low border border-primary/40 flex flex-col gap-space-sm">
+					<div class="flex items-center justify-between">
+						<span class="font-label-md text-sm font-bold text-on-surface">
+							Editar bloque: <span class="text-secondary">{selDay} • {selTime}</span>
+						</span>
+						<button
+							type="button"
+							onclick={() => (selectedSlotKey = null)}
+							class="text-xs text-outline hover:text-on-surface cursor-pointer"
+						>
+							Cerrar
+						</button>
+					</div>
+					<div class="grid grid-cols-1 sm:grid-cols-4 gap-space-sm">
+						<div class="sm:col-span-2 flex flex-col gap-1">
+							<span class="text-xs text-on-surface-variant font-medium">Materia (habilitadas o libre)</span>
+							<input
+								type="text"
+								list="habilitadas-datalist"
+								bind:value={slotSubjectInput}
+								placeholder="Ej. Electrónica 1"
+								class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-sm text-on-surface"
+							/>
+							<datalist id="habilitadas-datalist">
+								{#each habilitadasList as h}
+									<option value={h.name}></option>
+								{/each}
+							</datalist>
+						</div>
+						<div class="flex flex-col gap-1">
+							<span class="text-xs text-on-surface-variant font-medium">Tipo</span>
+							<select
+								bind:value={slotTypeInput}
+								class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-sm text-on-surface"
+							>
+								<option value="Teoría">Teoría</option>
+								<option value="Práctica">Práctica</option>
+								<option value="Laboratorio">Laboratorio</option>
+							</select>
+						</div>
+						<div class="flex flex-col gap-1">
+							<span class="text-xs text-on-surface-variant font-medium">Aula / Sección</span>
+							<input
+								type="text"
+								bind:value={slotRoomInput}
+								placeholder="Ej. Sec. A - Aula 12"
+								class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-sm text-on-surface"
+							/>
+						</div>
+					</div>
+					<div class="flex items-center gap-2 justify-end">
+						{#if scheduleGrid[selectedSlotKey]}
+							<button
+								type="button"
+								onclick={() => selectedSlotKey && removeSlotEntry(selectedSlotKey)}
+								class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-700 dark:text-red-300 text-xs font-semibold cursor-pointer"
+							>
+								Quitar bloque
+							</button>
+						{/if}
+						<button
+							type="button"
+							onclick={saveSlotEntry}
+							class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer"
+						>
+							Guardar en horario
+						</button>
+					</div>
+				</div>
+			{/if}
+
+			<div class="overflow-x-auto">
+				<table class="w-full border-collapse min-w-[760px]">
+					<thead>
+						<tr class="border-b border-outline-variant/30">
+							<th class="py-2 px-2 text-left font-label-sm text-xs uppercase text-outline w-32">Horario</th>
+							{#each DAYS as day}
+								<th class="py-2 px-2 text-center font-label-sm text-xs uppercase text-on-surface">{day}</th>
+							{/each}
+						</tr>
+					</thead>
+					<tbody>
+						{#each TIME_SLOTS as slot}
+							<tr class="border-b border-outline-variant/15">
+								<td class="py-2 px-2 font-code-num text-xs text-on-surface-variant whitespace-nowrap font-semibold">
+									{slot}
+								</td>
+								{#each DAYS as day}
+									{@const key = `${day}|${slot}`}
+									{@const entry = scheduleGrid[key]}
+									<td class="p-1 align-top">
+										<button
+											type="button"
+											onclick={() => openSlotEditor(day, slot)}
+											class="w-full min-h-[58px] p-1.5 rounded-lg text-left transition-all cursor-pointer border {entry
+												? entry.type === 'Laboratorio'
+													? 'bg-emerald-500/15 border-emerald-500/40'
+													: entry.type === 'Práctica'
+														? 'bg-amber-500/15 border-amber-500/40'
+														: 'bg-sky-500/15 border-sky-500/40'
+												: 'bg-surface-container-low/60 border-dashed border-outline-variant/25 hover:border-secondary/50 hover:bg-surface-container'}"
+										>
+											{#if entry}
+												<div class="flex flex-col gap-0.5">
+													<span class="font-label-sm text-xs font-bold text-on-surface leading-tight line-clamp-2">
+														{entry.subject}
+													</span>
+													<span class="font-code-num text-[10px] text-on-surface-variant">
+														{entry.type}{entry.room ? ` • ${entry.room}` : ''}
+													</span>
+												</div>
+											{:else}
+												<span class="text-[11px] text-outline/60 flex items-center justify-center h-full">+</span>
+											{/if}
+										</button>
+									</td>
+								{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+	<!-- ==================== TAB 3: ÁBACO DE NOTAS INTERACTIVO ==================== -->
+	{:else}
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+			<!-- Controles y Resultado Instantáneo -->
+			<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+				<div class="flex items-center justify-between gap-2">
+					<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+						Calculadora Ábaco FIUNA
+					</h2>
+					<div class="inline-flex rounded-lg bg-surface-container p-0.5 border border-outline-variant/30">
+						<button
+							type="button"
+							onclick={() => (abacoMode = 'puntos')}
+							class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer {abacoMode === 'puntos'
+								? 'bg-primary text-on-primary'
+								: 'text-on-surface-variant'}"
+						>
+							Puntos (70 / 30)
+						</button>
+						<button
+							type="button"
+							onclick={() => (abacoMode = 'porcentaje')}
+							class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer {abacoMode === 'porcentaje'
+								? 'bg-primary text-on-primary'
+								: 'text-on-surface-variant'}"
+						>
+							Porcentaje (%)
+						</button>
+					</div>
+				</div>
+
+				{#if abacoMode === 'puntos'}
+					<div class="flex flex-col gap-3">
+						<label class="flex flex-col gap-1">
+							<div class="flex justify-between text-xs font-semibold">
+								<span class="text-on-surface">Evaluación de Proceso / Firma (0–70 pts)</span>
+								<span class="font-code-num text-secondary">{firmaPts} pts ({effectiveProcesoPct}%)</span>
+							</div>
+							<input type="range" min="0" max="70" step="1" bind:value={firmaPts} class="w-full accent-secondary cursor-pointer" />
+						</label>
+						<label class="flex flex-col gap-1">
+							<div class="flex justify-between text-xs font-semibold">
+								<span class="text-on-surface">Examen Final (0–30 pts)</span>
+								<span class="font-code-num text-secondary">{examenPts} pts ({effectiveFinalPct}%)</span>
+							</div>
+							<input type="range" min="0" max="30" step="1" bind:value={examenPts} class="w-full accent-secondary cursor-pointer" />
+						</label>
+					</div>
+				{:else}
+					<div class="flex flex-col gap-3">
+						<label class="flex flex-col gap-1">
+							<div class="flex justify-between text-xs font-semibold">
+								<span class="text-on-surface">Evaluación de Proceso (0–100%)</span>
+								<span class="font-code-num text-secondary">{procesoPctInput}%</span>
+							</div>
+							<input type="range" min="0" max="100" step="1" bind:value={procesoPctInput} class="w-full accent-secondary cursor-pointer" />
+						</label>
+						<label class="flex flex-col gap-1">
+							<div class="flex justify-between text-xs font-semibold">
+								<span class="text-on-surface">Examen Final (0–100%)</span>
+								<span class="font-code-num text-secondary">{finalPctInput}%</span>
+							</div>
+							<input type="range" min="0" max="100" step="1" bind:value={finalPctInput} class="w-full accent-secondary cursor-pointer" />
+						</label>
+					</div>
+				{/if}
+
+				<!-- Resultado Grande -->
+				<div class="p-space-md rounded-xl border flex items-center justify-between {gradeColorClass(abacoGrade)}">
+					<div class="flex flex-col">
+						<span class="font-label-sm text-xs uppercase font-bold opacity-85">Nota Final Obtenida</span>
+						<span class="font-body-sm text-xs mt-0.5">
+							Proceso {effectiveProcesoPct}% • Final {effectiveFinalPct}%
+						</span>
+					</div>
+					<span class="font-headline-xl text-4xl font-bold font-code-num">
+						{abacoGrade}
+					</span>
+				</div>
+
+				<!-- Exoneración -->
+				<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1 text-xs">
+					<span class="font-bold text-on-surface uppercase tracking-wider text-[11px]">
+						Exoneración por Proceso ({effectiveProcesoPct}%)
+					</span>
+					<div class="flex items-center justify-between">
+						<span class="text-on-surface-variant">Ciclo Básico (CB):</span>
+						<strong class="font-code-num text-on-surface">
+							{abacoExon.cicloBasico ? `Exonera con Nota ${abacoExon.cicloBasico}` : 'No exonera (< 71%)'}
+						</strong>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="text-on-surface-variant">Ciclo Profesional (CP):</span>
+						<strong class="font-code-num text-on-surface">
+							{abacoExon.cicloProfesional ? `Exonera con Nota ${abacoExon.cicloProfesional}` : 'No exonera (< 81%)'}
+						</strong>
+					</div>
+				</div>
+
+				<!-- Mínimo necesario en Final para cada Nota -->
+				<div class="grid grid-cols-4 gap-2">
+					{#each ([2, 3, 4, 5] as const) as g}
+						{@const sc = abacoProjection.scenarios[g]}
+						<div class="p-2 rounded-lg bg-surface-container-low text-center flex flex-col">
+							<span class="text-[10px] font-bold uppercase text-outline">Nota {g}</span>
+							<span class="font-code-num text-sm font-bold text-primary mt-0.5">
+								{sc.minFinalPercent !== null ? `${sc.minFinalPercent}%` : 'N/A'}
+							</span>
+						</div>
+					{/each}
+				</div>
+			</div>
+
+			<!-- Matriz Visual del Ábaco Oficial FIUNA -->
+			<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+				<div class="flex items-center justify-between">
+					<h3 class="font-label-md text-label-md font-bold text-on-surface">
+						Matriz de Referencia del Ábaco Oficial FIUNA (Fórmula 30% Final + 70% Proceso)
+					</h3>
+					<span class="font-code-num text-xs text-outline">Eje X: Proceso • Eje Y: Final</span>
+				</div>
+				<div class="overflow-x-auto">
+					<table class="w-full border-collapse font-code-num text-xs text-center">
+						<thead>
+							<tr>
+								<th class="p-1.5 text-left text-outline">Final \ Proc.</th>
+								{#each ABACO_SAMPLE_PROCESS as p}
+									<th class="p-1.5 {Math.abs(effectiveProcesoPct - p) <= 2 ? 'text-primary font-bold underline' : 'text-on-surface-variant'}">
+										{p}%
+									</th>
+								{/each}
+							</tr>
+						</thead>
+						<tbody>
+							{#each ABACO_SAMPLE_FINAL as f}
+								<tr>
+									<td class="p-1.5 text-left font-semibold {Math.abs(effectiveFinalPct - f) <= 2 ? 'text-primary underline' : 'text-on-surface-variant'}">
+										{f}%
+									</td>
+									{#each ABACO_SAMPLE_PROCESS as p}
+										{@const g = evaluateFiunaAbacoGrade(p, f)}
+										{@const isNear = Math.abs(effectiveProcesoPct - p) <= 2 && Math.abs(effectiveFinalPct - f) <= 2}
+										<td class="p-1">
+											<span
+												class="inline-flex w-7 h-6 items-center justify-center rounded border text-[11px] font-bold {gradeColorClass(g)} {isNear ? 'ring-2 ring-primary scale-110' : ''}"
+											>
+												{g}
+											</span>
+										</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	{/if}
+</div>
