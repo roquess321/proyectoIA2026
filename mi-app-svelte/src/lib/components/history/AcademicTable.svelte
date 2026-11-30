@@ -132,7 +132,6 @@
 						<th class="py-space-sm px-space-sm text-center">Semestre</th>
 						<th class="py-space-sm px-space-sm text-center">Calificación</th>
 						<th class="py-space-sm px-space-sm">Oportunidad</th>
-						<th class="py-space-sm px-space-sm text-center">Créd.</th>
 						<th class="py-space-sm px-space-sm">Periodo</th>
 						<th class="py-space-sm px-space-sm font-code-num text-code-num">Acta InsWeb</th>
 						<th class="py-space-sm px-space-md text-right">Estado</th>
@@ -174,9 +173,6 @@
 							<td class="py-space-sm px-space-sm text-on-surface-variant">
 								{row.opportunity}
 							</td>
-							<td class="py-space-sm px-space-sm text-center font-code-num text-code-num">
-								{row.credits}
-							</td>
 							<td class="py-space-sm px-space-sm font-code-num text-code-num">
 								{row.period}
 							</td>
@@ -202,7 +198,7 @@
 						</tr>
 					{:else}
 						<tr>
-							<td colspan="9" class="py-space-lg text-center text-on-surface-variant">
+							<td colspan="8" class="py-space-lg text-center text-on-surface-variant">
 								No se encontraron asignaturas con los filtros seleccionados.
 							</td>
 						</tr>

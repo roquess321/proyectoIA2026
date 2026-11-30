@@ -64,7 +64,7 @@
 				{stats.inProgressCount}
 			</span>
 			<span class="font-code-num text-code-num text-on-surface-variant">
-				{stats.inProgressCredits} Créditos
+				Matriculadas
 			</span>
 		</div>
 	</div>
