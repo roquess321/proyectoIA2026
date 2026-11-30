@@ -943,6 +943,7 @@ def obtener_horarios_examenes(
     inscripciones_asigs: Optional[List[str]] = None
     carreras_alumno: List[str] = []
     secciones_por_materia: Dict[str, set[str]] = {}
+    carreras_por_materia: Dict[str, set[str]] = {}
     if cedula and cedula.strip():
         clean_ci = cedula.strip().replace(".", "")
         rows = db.query(Inscripcion).filter(Inscripcion.cedula == clean_ci).all()
@@ -950,7 +951,11 @@ def obtener_horarios_examenes(
             inscripciones_asigs = [r.asignatura for r in rows if r.asignatura]
             carreras_alumno.extend([r.carrera for r in rows if r.carrera])
             for r in rows:
-                if not r.asignatura or not r.horarios:
+                if not r.asignatura:
+                    continue
+                if r.carrera:
+                    carreras_por_materia.setdefault(r.asignatura, set()).add(r.carrera)
+                if not r.horarios:
                     continue
                 secs = secciones_por_materia.setdefault(r.asignatura, set())
                 for linea in r.horarios:
@@ -965,6 +970,7 @@ def obtener_horarios_examenes(
         inscripciones=inscripciones_asigs,
         carreras_alumno=carreras_alumno or None,
         secciones_por_materia=secciones_por_materia or None,
+        carreras_por_materia=carreras_por_materia or None,
     )
 
 

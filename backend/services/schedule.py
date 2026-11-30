@@ -147,10 +147,38 @@ def _seccion_compatible(
     return True
 
 
+def _carreras_para_materia(
+    examen_asig: str,
+    carreras_por_materia_norm: Optional[Dict[str, List[str]]],
+    carreras_fallback: List[str],
+) -> List[str]:
+    """Devuelve las carreras específicas en las que el alumno está inscripto a esta materia."""
+    if not carreras_por_materia_norm:
+        return carreras_fallback
+    ex_norm = _normalizar(examen_asig)
+    ex_sing = _singularizar_tokens(ex_norm)
+    matched: List[str] = []
+    for ins_norm, cars in carreras_por_materia_norm.items():
+        if not cars:
+            continue
+        ins_sing = _singularizar_tokens(ins_norm)
+        if (
+            ex_norm == ins_norm
+            or ex_norm in ins_norm
+            or ins_norm in ex_norm
+            or ex_sing == ins_sing
+            or ex_sing in ins_sing
+            or ins_sing in ex_sing
+        ):
+            matched.extend(cars)
+    return matched if matched else carreras_fallback
+
+
 def cargar_calendario_oficial(
     inscripciones: Optional[List[str]] = None,
     carreras_alumno: Optional[List[str]] = None,
     secciones_por_materia: Optional[Dict[str, Set[str]]] = None,
+    carreras_por_materia: Optional[Dict[str, Set[str]]] = None,
 ) -> Dict[str, Any]:
     """
     Lee el calendario oficial desde data/horarios_oficiales/ y lo formatea para el Dashboard.
@@ -193,6 +221,15 @@ def cargar_calendario_oficial(
             if asig and secs
         }
         if secciones_por_materia
+        else None
+    )
+    carreras_por_materia_norm: Optional[Dict[str, List[str]]] = (
+        {
+            _normalizar(asig): [_normalizar(c) for c in cars if c and c.strip()]
+            for asig, cars in carreras_por_materia.items()
+            if asig and cars
+        }
+        if carreras_por_materia
         else None
     )
     hoy = date.today()
@@ -263,7 +300,10 @@ def cargar_calendario_oficial(
             if not _seccion_compatible(asignatura, codigo_item, secciones_norm):
                 continue
             eventos_solo_materia.append(evento)
-            if _carrera_compatible(carrera_item, carreras_norm):
+            carreras_objetivo = _carreras_para_materia(
+                asignatura, carreras_por_materia_norm, carreras_norm
+            )
+            if _carrera_compatible(carrera_item, carreras_objetivo):
                 eventos_carrera_y_materia.append(evento)
 
     if eventos_carrera_y_materia:

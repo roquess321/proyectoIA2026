@@ -174,6 +174,30 @@ class TestScheduleCareerFiltering(unittest.TestCase):
         self.assertEqual(parciales[0]["fecha"], "2026-12-01")
         self.assertIn("Sec. A", parciales[0]["subtitle"])
 
+    def test_per_subject_career_filtering_prevents_cross_career_leakage(self) -> None:
+        from backend.services.schedule import cargar_calendario_oficial
+
+        cal = cargar_calendario_oficial(
+            inscripciones=[
+                "AIRE ACONDICIONADO Y REFRIGERACION",
+                "DIBUJO MECANICO",
+                "SISTEMAS DE CONTROL AUTOMATICO",
+            ],
+            carreras_alumno=[
+                "INGENIERIA ELECTROMECANICA SEMESTRAL 2013",
+                "INGENIERIA MECANICA SEMESTRAL 2023",
+            ],
+            carreras_por_materia={
+                "AIRE ACONDICIONADO Y REFRIGERACION": {"INGENIERIA ELECTROMECANICA SEMESTRAL 2013"},
+                "DIBUJO MECANICO": {"INGENIERIA MECANICA SEMESTRAL 2013"},
+                "SISTEMAS DE CONTROL AUTOMATICO": {"INGENIERIA MECANICA SEMESTRAL 2023"},
+            },
+        )
+        for ex in cal["examenes"]:
+            if "DIBUJO MECANICO" in ex["title"] or "SISTEMAS DE CONTROL AUTOMATICO" in ex["title"]:
+                self.assertIn("Ingenieria Mecanica", ex["subtitle"])
+                self.assertNotIn("Electromecanica", ex["subtitle"])
+
 
 if __name__ == "__main__":
     unittest.main()
