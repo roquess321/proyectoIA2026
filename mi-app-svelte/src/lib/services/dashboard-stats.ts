@@ -198,10 +198,14 @@ export function buildDashboardData(
     // Buscar parciales del periodo más reciente que pertenezcan a esta asignatura
     const matchParciales = getLatestPeriodParciales(parciales, normName);
 
-    // Construir desglose de calificaciones
+    // Construir desglose de calificaciones (escala real 0–100 de InsWeb)
     const grades: CourseGrade[] = [];
-    let acumulado = 0;
+    let sumaNotas = 0;
+    let cantidadNotas = 0;
     let tieneEvaluacion = false;
+    let tieneP2 = false;
+    let minParcial: number | null = null;
+    let promedioOficialInsweb: number | null = null;
 
     if (matchParciales.length > 0) {
       for (const p of matchParciales) {
@@ -214,6 +218,9 @@ export function buildDashboardData(
 
         if (puntaje !== null && puntaje !== undefined) {
           if (isPromedioResumen) {
+            if (promedioOficialInsweb === null || puntaje > promedioOficialInsweb) {
+              promedioOficialInsweb = puntaje;
+            }
             grades.push({
               label: tipoLimpio,
               value: `${puntaje}%`,
@@ -223,13 +230,19 @@ export function buildDashboardData(
             continue;
           }
           tieneEvaluacion = true;
-          acumulado += puntaje;
+          sumaNotas += puntaje;
+          cantidadNotas += 1;
+          if (tipoLower.includes("segundo parcial")) {
+            tieneP2 = true;
+          }
+          if (tipoLower.includes("parcial")) {
+            minParcial = minParcial === null ? puntaje : Math.min(minParcial, puntaje);
+          }
           grades.push({
             label: tipoLimpio,
             value: `${puntaje}`,
             subtext: p.periodo ? `Periodo ${p.periodo}` : "Calificado",
-            highlight:
-              puntaje < 20 && tipoLower.includes("parcial"),
+            highlight: puntaje < 50 && tipoLower.includes("parcial"),
           });
         } else if (!isPromedioResumen) {
           grades.push({
@@ -258,28 +271,31 @@ export function buildDashboardData(
           isPending: true,
         },
         {
-          label: "Taller / Asistencia",
-          value: "Regular",
-          subtext: "96% Asistencia",
-          isApproved: true,
-        },
-        {
-          label: "Meta de Firma",
-          value: "≥ 40 pts",
+          label: "Meta Ábaco FIUNA",
+          value: "≥ 50%",
           subtext: "Habilitación mínima",
           highlight: true,
         },
       );
-    } else if (grades.length < 4) {
+    } else if (grades.length < 4 && promedioOficialInsweb === null) {
       grades.push({
-        label: "Meta Habilitación",
-        value: "≥ 40 pts",
-        subtext: "Para derecho a examen",
+        label: "Meta Ábaco FIUNA",
+        value: "≥ 50%",
+        subtext: "Habilitación mínima",
         highlight: true,
       });
     }
 
-    // Determinar Estado y Pronóstico IA
+    // Indicador real en escala 0–100: usa Promedio Ponderado oficial cuando P2 ya fue rendido,
+    // o el promedio de las evaluaciones parciales rendidas hasta el momento.
+    const rendimientoPct =
+      tieneP2 && promedioOficialInsweb !== null
+        ? promedioOficialInsweb
+        : cantidadNotas > 0
+          ? Math.round((sumaNotas / cantidadNotas) * 10) / 10
+          : null;
+
+    // Determinar Estado y Pronóstico IA fiel a la escala 0–100 y al Ábaco Oficial FIUNA
     let status:
       "habilitado" | "en_curso" | "excelencia" | "alerta" | "favorable" =
       "en_curso";
@@ -288,14 +304,46 @@ export function buildDashboardData(
       type: "neutral",
       dot: true,
     };
-    let aiPrognosis = {
+    let aiPrognosis: Course["aiPrognosis"] = {
       text: "Pronóstico IA FIUNA:",
-      highlightText: "Cursada activa. Regularidad en asistencia requerida.",
+      highlightText: "Cursada activa sin evaluaciones registradas aún.",
     };
     let hasAlertBorder = false;
 
-    if (tieneEvaluacion) {
-      if (acumulado >= 45) {
+    if (tieneEvaluacion && rendimientoPct !== null) {
+      const tieneParcialCritico = minParcial !== null && minParcial < 40;
+      if (rendimientoPct < 50) {
+        status = "alerta";
+        statusBadge = {
+          text: "ALERTA CRÍTICA",
+          type: "error",
+          icon: "report_problem",
+        };
+        aiPrognosis = {
+          text: "Alerta Crítica:",
+          highlightText: `Rendimiento actual (${rendimientoPct}%) por debajo del mínimo de 50% de habilitación del Ábaco FIUNA.`,
+          isCritical: true,
+        };
+        hasAlertBorder = true;
+        alertCount++;
+        alertMessage = `Alerta crítica en ${cleanName}`;
+      } else if (rendimientoPct < 65 || tieneParcialCritico) {
+        status = "en_curso";
+        statusBadge = {
+          text: "EN ALERTA",
+          type: "neutral",
+          dot: true,
+        };
+        aiPrognosis = {
+          text: "Atención Preventiva:",
+          highlightText:
+            tieneParcialCritico
+              ? `Proceso en ${rendimientoPct}%, pero con parcial teórico bajo (${minParcial}/100). Reforzar teoría para el examen final.`
+              : `Rendimiento ajustado (${rendimientoPct}%). Consolidar puntaje para asegurar margen en el examen final.`,
+        };
+        alertCount++;
+        if (!alertMessage) alertMessage = `Atención en ${cleanName}`;
+      } else if (rendimientoPct >= 75) {
         status = "excelencia";
         statusBadge = {
           text: "EXCELENCIA EN CURSADA",
@@ -304,10 +352,10 @@ export function buildDashboardData(
         };
         aiPrognosis = {
           text: "Pronóstico IA:",
-          highlightText: "Alto rendimiento. Candidato a Nota 4 o 5 en final.",
+          highlightText: `Alto rendimiento (${rendimientoPct}%). Candidato a exoneración o Nota 4–5 según Ábaco FIUNA.`,
         };
         safeCount++;
-      } else if (acumulado >= 35) {
+      } else {
         status = "habilitado";
         statusBadge = {
           text: "HABILITACIÓN FAVORABLE",
@@ -316,27 +364,8 @@ export function buildDashboardData(
         };
         aiPrognosis = {
           text: "Pronóstico IA:",
-          highlightText:
-            "Habilitación encaminada. Asegurar puntaje en 2do Parcial.",
+          highlightText: `Rendimiento sólido (${rendimientoPct}%). Habilitación bien encaminada.`,
         };
-        safeCount++;
-      } else if (acumulado > 0 && acumulado < 25) {
-        status = "alerta";
-        statusBadge = {
-          text: "EN RIESGO DE HABILITACIÓN",
-          type: "error",
-          icon: "report_problem",
-        };
-        aiPrognosis = {
-          text: "Alerta Predictiva:",
-          highlightText: `Requiere ≥ ${Math.max(15, 40 - acumulado)} pts en siguiente examen para firmar.`,
-        };
-        hasAlertBorder = true;
-        alertCount++;
-        alertMessage = `Atención en ${cleanName}`;
-      } else {
-        status = "favorable";
-        statusBadge = { text: "EN EVALUACIÓN", type: "neutral", dot: true };
         safeCount++;
       }
     } else {
@@ -357,9 +386,12 @@ export function buildDashboardData(
       statusBadge,
       grades,
       aiPrognosis,
-      accumulatedScore: tieneEvaluacion
-        ? `Puntaje Acumulado: ${acumulado} pts`
-        : "Puntajes en carga por departamento",
+      accumulatedScore:
+        tieneP2 && promedioOficialInsweb !== null
+          ? `Promedio Proceso: ${promedioOficialInsweb}%`
+          : tieneEvaluacion && rendimientoPct !== null
+            ? `Promedio Evaluado: ${rendimientoPct}%`
+            : "Puntajes en carga por departamento",
       hasAlertBorder,
     };
   });
