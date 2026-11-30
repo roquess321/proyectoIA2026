@@ -142,7 +142,7 @@
 			<div class="flex flex-col min-w-0">
 				<div class="flex items-center gap-1.5 flex-wrap">
 					<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
-						AUC-ROC Validado (GB H3)
+						Confiabilidad del Modelo IA
 					</span>
 					<span
 						class="w-2 h-2 rounded-full {isBackendLive ? 'bg-emerald-500' : 'bg-amber-500'}"

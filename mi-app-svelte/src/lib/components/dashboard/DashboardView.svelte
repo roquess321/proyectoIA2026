@@ -115,11 +115,8 @@
 		>
 			<div class="flex items-center gap-2">
 				<span class="material-symbols-outlined text-primary text-base animate-spin">sync</span>
-				<span>Consultando récords académicos y evaluaciones en base de datos SQLite...</span>
+				<span>Cargando tu historial académico y evaluaciones...</span>
 			</div>
-			<span class="font-code-num text-xs bg-surface-container px-2 py-0.5 rounded font-semibold text-primary">
-				copilot.db
-			</span>
 		</div>
 	{/if}
 

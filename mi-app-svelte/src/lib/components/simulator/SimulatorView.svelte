@@ -301,11 +301,8 @@
 		>
 			<div class="flex items-center gap-2">
 				<span class="material-symbols-outlined text-primary text-base animate-spin">sync</span>
-				<span>Cargando materias inscritas y parciales del estudiante desde SQLite...</span>
+				<span>Cargando tus materias inscritas y evaluaciones...</span>
 			</div>
-			<span class="font-code-num text-xs bg-surface-container px-2 py-0.5 rounded font-semibold text-primary">
-				copilot.db
-			</span>
 		</div>
 	{:else if !simData.isRealData}
 		<div

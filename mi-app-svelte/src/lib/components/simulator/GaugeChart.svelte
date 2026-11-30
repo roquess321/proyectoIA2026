@@ -158,15 +158,15 @@
 						{mlLoading ? 'sync' : mlPrediction || mlSequential ? 'psychology' : 'info'}
 					</span>
 					{#if mlLoading}
-						Calculando inferencia IA...
+						Calculando predicción IA...
 					{:else if mlPrediction}
-						Inferencia Real (5 Modelos ML + LSTM)
+						Predicción IA (5 modelos históricos)
 					{:else if mlSequential}
-						Serie Temporal Real ({mlSequential.hito})
+						Proyección Temporal IA ({mlSequential.hito})
 					{:else if probability === null}
 						Esperando nota de 1er Parcial
 					{:else}
-						Estimación aritmética local (Backend offline)
+						Estimación aritmética local (servidor desconectado)
 					{/if}
 				</span>
 			</div>

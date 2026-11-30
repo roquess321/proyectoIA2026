@@ -59,6 +59,9 @@
     let deleteError = $state<string | null>(null);
     let deleteSuccessMsg = $state<string | null>(null);
 
+    // Monitor técnico de scraping oculto por defecto (Progressive Disclosure UX/UI)
+    let showScraperMonitor = $state(false);
+
     const carrerasDisponibles = [
         "Ingeniería Electromecánica",
         "Ingeniería Civil",
@@ -177,6 +180,7 @@
 
         const cedula = authState.user.cedula;
         isSyncing = true;
+        showScraperMonitor = true;
         academicState.resetPipelineForRun(cedula);
         let receivedStreamError = false;
 
@@ -290,19 +294,39 @@
             <p
                 class="font-body-md text-body-md text-on-surface-variant max-w-2xl"
             >
-                Gestión de cuentas locales encriptadas e ingesta automatizada sin interfaz gráfica
-                con los servidores centrales de la UNA (<code
-                    class="font-code-num text-code-num text-on-surface bg-surface-container-high px-1 py-0.5 rounded"
-                    >insweb.ing.una.py</code
-                >).
+                Accedé a tu historial académico de FIUNA, calendario oficial de exámenes,
+                predicciones de aprobación y cálculo exacto con el Ábaco Oficial.
             </p>
         </div>
+
+        <button
+            type="button"
+            onclick={() => (showScraperMonitor = !showScraperMonitor)}
+            aria-expanded={showScraperMonitor}
+            class="px-3.5 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 font-label-sm text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors self-start md:self-auto cursor-pointer shrink-0"
+        >
+            <span
+                class="w-2 h-2 rounded-full {academicState.isScrapingLive
+                    ? 'bg-emerald-500 animate-ping'
+                    : academicState.backendOnline === true
+                      ? 'bg-emerald-500'
+                      : academicState.backendOnline === false
+                        ? 'bg-error'
+                        : 'bg-slate-400'}"
+            ></span>
+            <span class="material-symbols-outlined text-base text-secondary">monitoring</span>
+            <span>{showScraperMonitor ? "Ocultar monitor en vivo" : "Monitor en vivo"}</span>
+        </button>
     </div>
 
-    <!-- Grilla Principal -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+    <!-- Grilla Principal (centrada cuando el monitor técnico está oculto) -->
+    <div
+        class={showScraperMonitor
+            ? "grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start"
+            : "max-w-2xl mx-auto w-full flex flex-col gap-space-lg"}
+    >
         <!-- Columna Izquierda: Formulario de Autenticación / Vinculación -->
-        <div class="lg:col-span-6 flex flex-col gap-space-lg">
+        <div class={showScraperMonitor ? "lg:col-span-6 flex flex-col gap-space-lg" : "w-full flex flex-col gap-space-lg"}>
             <div
                 class="bg-surface-container-lowest rounded-xl shadow-sm p-4 sm:p-space-md lg:p-space-xl flex flex-col gap-space-lg relative overflow-hidden border border-outline-variant/30"
             >
@@ -918,7 +942,8 @@
             </div>
         </div>
 
-        <!-- Columna Derecha: Monitor de Scraping en Vivo -->
+        <!-- Columna Derecha: Monitor de Scraping en Vivo (Oculto por defecto) -->
+        {#if showScraperMonitor}
         <div class="lg:col-span-6 flex flex-col gap-space-lg">
             <div
                 class="bg-surface-container-lowest rounded-xl shadow-sm p-4 sm:p-space-md lg:p-space-xl flex flex-col gap-space-lg border border-outline-variant/30"
@@ -1332,6 +1357,7 @@
                 </div>
             </div>
         </div>
+        {/if}
     </div>
 
     <!-- Barra Inferior de Acción -->
