@@ -1,5 +1,5 @@
 /**
- * Motor exacto del Ábaco Oficial de Calificaciones FIUNA (data/Abaco.jpg).
+ * Motor exacto del Ábaco Vigente de Calificaciones FIUNA (data/Abaco_Vigente.jpg).
  *
  * Reglas oficiales verificadas celda a celda contra el Ábaco FIUNA:
  * - Eje horizontal: Evaluación de Proceso P ∈ [50, 100] (habilitación mínima: 50%).

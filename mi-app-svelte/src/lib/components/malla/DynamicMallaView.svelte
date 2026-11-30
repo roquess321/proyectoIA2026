@@ -397,22 +397,15 @@
 
 	let totalScheduledBlocks = $derived(Object.keys(scheduleGrid).length);
 
-	// === TAB 3: CALCULADORA INTERACTIVA DEL ÁBACO OFICIAL FIUNA (Excel: Ábaco 2024-2) ===
-	let abacoMode = $state<'puntos' | 'porcentaje'>('puntos');
-	let firmaPts = $state(48); // Escala 0–70 pts (Excel)
-	let examenPts = $state(18); // Escala 0–30 pts (Excel)
-	let procesoPctInput = $state(69); // Escala 0–100%
-	let finalPctInput = $state(60); // Escala 0–100%
+	// === TAB 3: CALCULADORA INTERACTIVA DEL ÁBACO VIGENTE FIUNA (solo %) ===
+	let procesoPctInput = $state(70); // Evaluación de Proceso: 0–100% (habilita desde 50%)
+	let finalPctInput = $state(60); // Examen Final: 0–100% (mínimo aprobatorio: 40%)
 
 	let effectiveProcesoPct = $derived(
-		abacoMode === 'puntos'
-			? Math.max(0, Math.min(100, Math.round((firmaPts / 70) * 100)))
-			: Math.max(0, Math.min(100, Math.round(procesoPctInput)))
+		Math.max(0, Math.min(100, Math.round(Number(procesoPctInput) || 0)))
 	);
 	let effectiveFinalPct = $derived(
-		abacoMode === 'puntos'
-			? Math.max(0, Math.min(100, Math.round((examenPts / 30) * 100)))
-			: Math.max(0, Math.min(100, Math.round(finalPctInput)))
+		Math.max(0, Math.min(100, Math.round(Number(finalPctInput) || 0)))
 	);
 
 	let abacoGrade = $derived(evaluateFiunaAbacoGrade(effectiveProcesoPct, effectiveFinalPct));
@@ -937,66 +930,80 @@
 			<!-- Controles y Resultado Instantáneo -->
 			<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
 				<div class="flex items-center justify-between gap-2">
-					<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
-						Calculadora Ábaco FIUNA
-					</h2>
-					<div class="inline-flex rounded-lg bg-surface-container p-0.5 border border-outline-variant/30">
-						<button
-							type="button"
-							onclick={() => (abacoMode = 'puntos')}
-							class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer {abacoMode === 'puntos'
-								? 'bg-primary text-on-primary'
-								: 'text-on-surface-variant'}"
-						>
-							Puntos (70 / 30)
-						</button>
-						<button
-							type="button"
-							onclick={() => (abacoMode = 'porcentaje')}
-							class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer {abacoMode === 'porcentaje'
-								? 'bg-primary text-on-primary'
-								: 'text-on-surface-variant'}"
-						>
-							Porcentaje (%)
-						</button>
+					<div>
+						<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+							Calculadora Ábaco Vigente FIUNA
+						</h2>
+						<p class="font-body-sm text-xs text-on-surface-variant">
+							Escala oficial en porcentajes (%) • Proceso ≥ 50% y Final ≥ 40%
+						</p>
 					</div>
+					<span class="px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-code-num text-xs font-bold shrink-0">
+						Escala %
+					</span>
 				</div>
 
-				{#if abacoMode === 'puntos'}
-					<div class="flex flex-col gap-3">
-						<label class="flex flex-col gap-1">
-							<div class="flex justify-between text-xs font-semibold">
-								<span class="text-on-surface">Evaluación de Proceso / Firma (0–70 pts)</span>
-								<span class="font-code-num text-secondary">{firmaPts} pts ({effectiveProcesoPct}%)</span>
+				<div class="flex flex-col gap-3">
+					<label class="flex flex-col gap-1.5">
+						<div class="flex items-center justify-between text-xs font-semibold gap-2">
+							<span class="text-on-surface">Evaluación de Proceso (0–100%)</span>
+							<div class="flex items-center gap-1">
+								<input
+									type="number"
+									min="0"
+									max="100"
+									step="1"
+									bind:value={procesoPctInput}
+									class="w-16 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/40 text-right font-code-num text-xs font-bold text-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+								/>
+								<span class="font-code-num text-xs font-bold text-secondary">%</span>
 							</div>
-							<input type="range" min="0" max="70" step="1" bind:value={firmaPts} class="w-full accent-secondary cursor-pointer" />
-						</label>
-						<label class="flex flex-col gap-1">
-							<div class="flex justify-between text-xs font-semibold">
-								<span class="text-on-surface">Examen Final (0–30 pts)</span>
-								<span class="font-code-num text-secondary">{examenPts} pts ({effectiveFinalPct}%)</span>
+						</div>
+						<input
+							type="range"
+							min="0"
+							max="100"
+							step="1"
+							bind:value={procesoPctInput}
+							class="w-full accent-secondary cursor-pointer"
+						/>
+						{#if effectiveProcesoPct < 50}
+							<span class="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
+								Por debajo de 50%: asignatura no habilitada para rendir examen final.
+							</span>
+						{/if}
+					</label>
+
+					<label class="flex flex-col gap-1.5">
+						<div class="flex items-center justify-between text-xs font-semibold gap-2">
+							<span class="text-on-surface">Examen Final (0–100%)</span>
+							<div class="flex items-center gap-1">
+								<input
+									type="number"
+									min="0"
+									max="100"
+									step="1"
+									bind:value={finalPctInput}
+									class="w-16 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/40 text-right font-code-num text-xs font-bold text-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+								/>
+								<span class="font-code-num text-xs font-bold text-secondary">%</span>
 							</div>
-							<input type="range" min="0" max="30" step="1" bind:value={examenPts} class="w-full accent-secondary cursor-pointer" />
-						</label>
-					</div>
-				{:else}
-					<div class="flex flex-col gap-3">
-						<label class="flex flex-col gap-1">
-							<div class="flex justify-between text-xs font-semibold">
-								<span class="text-on-surface">Evaluación de Proceso (0–100%)</span>
-								<span class="font-code-num text-secondary">{procesoPctInput}%</span>
-							</div>
-							<input type="range" min="0" max="100" step="1" bind:value={procesoPctInput} class="w-full accent-secondary cursor-pointer" />
-						</label>
-						<label class="flex flex-col gap-1">
-							<div class="flex justify-between text-xs font-semibold">
-								<span class="text-on-surface">Examen Final (0–100%)</span>
-								<span class="font-code-num text-secondary">{finalPctInput}%</span>
-							</div>
-							<input type="range" min="0" max="100" step="1" bind:value={finalPctInput} class="w-full accent-secondary cursor-pointer" />
-						</label>
-					</div>
-				{/if}
+						</div>
+						<input
+							type="range"
+							min="0"
+							max="100"
+							step="1"
+							bind:value={finalPctInput}
+							class="w-full accent-secondary cursor-pointer"
+						/>
+						{#if effectiveFinalPct < 40}
+							<span class="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
+								Por debajo de 40% en el Examen Final: calificación automática 1.
+							</span>
+						{/if}
+					</label>
+				</div>
 
 				<!-- Resultado Grande -->
 				<div class="p-space-md rounded-xl border flex items-center justify-between {gradeColorClass(abacoGrade)}">
@@ -1044,13 +1051,13 @@
 				</div>
 			</div>
 
-			<!-- Matriz Visual del Ábaco Oficial FIUNA -->
+			<!-- Matriz Visual del Ábaco Vigente FIUNA -->
 			<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
-				<div class="flex items-center justify-between">
+				<div class="flex flex-wrap items-center justify-between gap-2">
 					<h3 class="font-label-md text-label-md font-bold text-on-surface">
-						Matriz de Referencia del Ábaco Oficial FIUNA (Fórmula 30% Final + 70% Proceso)
+						Matriz del Ábaco Vigente FIUNA (Evaluación de Proceso % vs Examen Final %)
 					</h3>
-					<span class="font-code-num text-xs text-outline">Eje X: Proceso • Eje Y: Final</span>
+					<span class="font-code-num text-xs text-outline">Eje X: Proceso (%) • Eje Y: Final (%)</span>
 				</div>
 				<div class="overflow-x-auto">
 					<table class="w-full border-collapse font-code-num text-xs text-center">
@@ -1074,16 +1081,46 @@
 										{@const g = evaluateFiunaAbacoGrade(p, f)}
 										{@const isNear = Math.abs(effectiveProcesoPct - p) <= 2 && Math.abs(effectiveFinalPct - f) <= 2}
 										<td class="p-1">
-											<span
-												class="inline-flex w-7 h-6 items-center justify-center rounded border text-[11px] font-bold {gradeColorClass(g)} {isNear ? 'ring-2 ring-primary scale-110' : ''}"
+											<button
+												type="button"
+												onclick={() => {
+													procesoPctInput = p;
+													finalPctInput = f;
+												}}
+												title="Proceso {p}% • Final {f}% → Nota {g}"
+												class="inline-flex w-7 h-6 items-center justify-center rounded border text-[11px] font-bold cursor-pointer transition-transform hover:scale-105 {gradeColorClass(g)} {isNear ? 'ring-2 ring-primary scale-110' : ''}"
 											>
 												{g}
-											</span>
+											</button>
 										</td>
 									{/each}
 								</tr>
 							{/each}
 						</tbody>
+						<tfoot class="border-t-2 border-outline-variant/40">
+							<tr>
+								<td class="p-1.5 text-left font-bold text-on-surface-variant text-[11px]">Exon. CB</td>
+								{#each ABACO_SAMPLE_PROCESS as p}
+									{@const cb = evaluateFiunaExoneration(p).cicloBasico ?? 1}
+									<td class="p-1">
+										<span class="inline-flex w-7 h-6 items-center justify-center rounded border text-[11px] font-bold {gradeColorClass(cb)}">
+											{cb}
+										</span>
+									</td>
+								{/each}
+							</tr>
+							<tr>
+								<td class="p-1.5 text-left font-bold text-on-surface-variant text-[11px]">Exon. CP</td>
+								{#each ABACO_SAMPLE_PROCESS as p}
+									{@const cp = evaluateFiunaExoneration(p).cicloProfesional ?? 1}
+									<td class="p-1">
+										<span class="inline-flex w-7 h-6 items-center justify-center rounded border text-[11px] font-bold {gradeColorClass(cp)}">
+											{cp}
+										</span>
+									</td>
+								{/each}
+							</tr>
+						</tfoot>
 					</table>
 				</div>
 			</div>
