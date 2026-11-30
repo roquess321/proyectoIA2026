@@ -197,15 +197,6 @@
 			</div>
 
 			<div class="flex items-center gap-2 self-start sm:self-auto">
-				<button
-					type="button"
-					class="px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors"
-					onclick={() => loadStudentStats()}
-					title="Actualizar datos desde la base de datos"
-				>
-					<span class="material-symbols-outlined text-base {isLoading ? 'animate-spin' : ''}">refresh</span>
-					Actualizar
-				</button>
 				<a
 					href="/"
 					class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-sm text-label-sm flex items-center gap-1 transition-colors font-semibold"
