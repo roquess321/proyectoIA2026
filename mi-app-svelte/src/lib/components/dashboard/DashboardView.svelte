@@ -14,8 +14,6 @@
 	import StatCards from "./StatCards.svelte";
 	import CourseTracker from "./CourseTracker.svelte";
 	import ExamCalendar from "./ExamCalendar.svelte";
-	import AiCopilotCard from "./AiCopilotCard.svelte";
-	import NoticeCard from "./NoticeCard.svelte";
 
 	let isLoading = $state(false);
 	let loadError = $state<string | null>(null);
@@ -230,7 +228,7 @@
 			<CourseTracker courses={dashboard.courses} />
 		</div>
 
-		<!-- Derecha: Calendario de Evaluaciones, Copiloto IA y Avisos (4 Cols) -->
+		<!-- Derecha: Calendario Oficial de Evaluaciones (4 Cols) -->
 		<div class="lg:col-span-4 flex flex-col gap-space-md">
 			<ExamCalendar
 				exams={activeExams}
@@ -238,12 +236,6 @@
 				sourceLabel={officialSchedule?.fuente ?? null}
 				periodCode={officialSchedule?.periodo ?? null}
 			/>
-			<AiCopilotCard
-				courses={dashboard.courses}
-				isRealData={dashboard.isRealData}
-				totalAprobadas={dashboard.totalAprobadas}
-			/>
-			<NoticeCard />
 		</div>
 	</div>
 </div>
