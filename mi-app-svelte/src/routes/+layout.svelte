@@ -1,15 +1,10 @@
 <script lang="ts">
-	import favicon from "#lib/assets/favicon.svg";
 	import Sidebar from "#lib/components/Sidebar.svelte";
 	import Header from "#lib/components/Header.svelte";
 	import type { LayoutProps } from "./$types";
 
 	let { children }: LayoutProps = $props();
 </script>
-
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
 
 <div class="bg-background font-body-md text-on-surface min-h-screen">
 	<!-- Barra lateral institucional -->
