@@ -14,6 +14,11 @@ import {
   academicRecords as mockAcademicRecords,
   curriculumBlocks as mockCurriculumBlocks,
 } from "../data/academic-history-mock";
+import {
+  resolveOfficialCurriculum,
+  getOfficialPrerequisitesAndUnlocks,
+  buildOfficialCurriculumBlocks,
+} from "../data/mallas-oficiales";
 
 export interface HistoryDataResult {
   stats: HistoryStatsData;
@@ -154,6 +159,10 @@ export function buildHistoryData(
 
   const notas = studentData.notas || [];
   const inscripciones = studentData.inscripciones || [];
+  const careerLabel = user?.carrera || inscripciones[0]?.carrera || "Ingeniería";
+  const officialCurriculum = resolveOfficialCurriculum(
+    `${user?.carrera || ""} ${inscripciones.map((i) => i.carrera || "").join(" ")}`,
+  );
 
   // 1. Mapeo de notas finales oficiales
   const records: AcademicRecord[] = [];
@@ -171,26 +180,31 @@ export function buildHistoryData(
     }
 
     const { dept, deptName } = inferirDepartamento(nombreNorm);
-    const code = generarCodigoMateria(nombreNorm, idx);
+    const {
+      subject: currSubj,
+      prerequisites,
+      unlocks,
+    } = getOfficialPrerequisitesAndUnlocks(officialCurriculum, nombreNorm);
+    const code = currSubj?.code || generarCodigoMateria(nombreNorm, idx);
     const period = inferirPeriodo(nota.fecha);
     const status: AcademicStatus = esAprobada ? "APROBADA" : "PENDIENTE";
 
-    const creditos = 5; // Créditos promedio por asignatura en FIUNA
+    const creditos = 4;
 
     records.push({
       code,
       name: nombreNorm,
       department: dept,
       departmentName: deptName,
-      semester: `Acta ${nota.nro_acta || (idx + 1)}`,
+      semester: currSubj ? `${currSubj.semester}° Sem` : `Acta ${nota.nro_acta || (idx + 1)}`,
       grade: typeof nota.nota === "number" ? nota.nota : null,
       opportunity: nota.tipo || (nota.nota === 1 ? "Extraordinaria" : "1ra Convocatoria"),
       credits: creditos,
       period,
       actaNumber: nota.nro_acta ? `#${nota.nro_acta}` : `Acta ${idx + 1}`,
       status,
-      prerequisites: ["Plan de Correlativas FIUNA"],
-      unlocks: ["Asignaturas de Ciclos Posteriores"],
+      prerequisites,
+      unlocks,
       aiInsight: {
         text: esAprobada
           ? `Asignatura oficial aprobada con Nota ${nota.nota} según Acta InsWeb #${nota.nro_acta || "S/N"}.`
@@ -206,8 +220,17 @@ export function buildHistoryData(
   inscripciones.forEach((ins, idx) => {
     const nombreNorm = ins.asignatura.trim();
     const { dept, deptName } = inferirDepartamento(nombreNorm);
-    const code = generarCodigoMateria(nombreNorm, 50 + idx);
-    const semestreStr = ins.semestre ? `${ins.semestre}° Sem` : "En Curso";
+    const {
+      subject: currSubj,
+      prerequisites,
+      unlocks,
+    } = getOfficialPrerequisitesAndUnlocks(officialCurriculum, nombreNorm);
+    const code = currSubj?.code || generarCodigoMateria(nombreNorm, 50 + idx);
+    const semestreStr = currSubj
+      ? `${currSubj.semester}° Sem`
+      : ins.semestre
+        ? `${ins.semestre}° Sem`
+        : "En Curso";
 
     records.unshift({
       code,
@@ -217,12 +240,12 @@ export function buildHistoryData(
       semester: semestreStr,
       grade: null,
       opportunity: "Cursando Ciclo Actual",
-      credits: 5,
+      credits: 4,
       period: activePeriodCode,
       actaNumber: "En Proceso",
       status: "CURSO",
-      prerequisites: ["Habilitación previa en sistema"],
-      unlocks: ["Siguiente semestre de la malla"],
+      prerequisites,
+      unlocks,
       aiInsight: {
         text: `Materia matriculada en el ciclo lectivo activo (${ins.carrera || "Ingeniería"}).`,
         projectedUnlock: "Próximo Periodo Ordinario",
@@ -232,7 +255,7 @@ export function buildHistoryData(
   });
 
   // 3. Cálculo de métricas académicas oficiales
-  const totalMallaCarrera = 54; // Carga total típica de un plan de ingeniería FIUNA
+  const totalMallaCarrera = officialCurriculum?.totalSubjects ?? 54;
   const notasNumericas = notas
     .map((n) => n.nota)
     .filter((n): n is number => typeof n === "number" && n >= 1 && n <= 5);
@@ -243,10 +266,10 @@ export function buildHistoryData(
   const approvedCount = materiasAprobadasSet.size;
   const inProgressCount = inscripciones.length;
   const approvedPercentage = Number(
-    ((approvedCount / totalMallaCarrera) * 100).toFixed(1),
+    Math.min(100, (approvedCount / totalMallaCarrera) * 100).toFixed(1),
   );
   const pendingCount = Math.max(0, totalMallaCarrera - approvedCount - inProgressCount);
-  const inProgressCredits = inProgressCount * 5;
+  const inProgressCredits = inProgressCount * 4;
 
   const deltaNum = (promedioPPG - 3.2).toFixed(2);
   const deltaCohort = `${Number(deltaNum) >= 0 ? "+" : ""}${deltaNum} vs Cohorte Histórica FIUNA`;
@@ -262,47 +285,53 @@ export function buildHistoryData(
     deltaCohort,
   };
 
-  // 4. Adaptación de la malla curricular con los datos reales
-  const curriculumBlocks: SemesterCurriculumBlock[] = mockCurriculumBlocks.map(
-    (block) => {
-      const updatedCourses = block.courses.map((course) => {
-        const cNameUpper = course.name.toUpperCase();
-        // Buscar si esta materia de la malla coincide con las notas o inscripciones reales
-        const notaEncontrada = notas.find((n) =>
-          n.asignatura.toUpperCase().includes(cNameUpper) ||
-          cNameUpper.includes(n.asignatura.toUpperCase()),
-        );
+  // 4. Malla curricular oficial de la carrera (10 semestres con correlativas exactas) o fallback
+  const curriculumBlocks: SemesterCurriculumBlock[] = officialCurriculum
+    ? buildOfficialCurriculumBlocks(officialCurriculum, notas, inscripciones)
+    : mockCurriculumBlocks.map((block) => {
+        const updatedCourses = block.courses.map((course) => {
+          const cNameUpper = course.name.toUpperCase();
+          const notaEncontrada = notas.find(
+            (n) =>
+              n.asignatura.toUpperCase().includes(cNameUpper) ||
+              cNameUpper.includes(n.asignatura.toUpperCase()),
+          );
 
-        if (notaEncontrada && notaEncontrada.aprobado && notaEncontrada.nota && notaEncontrada.nota >= 2) {
-          return {
-            ...course,
-            status: "APROBADA" as const,
-            gradeText: `Aprobada • Nota ${notaEncontrada.nota}`,
-          };
-        }
+          if (
+            notaEncontrada &&
+            notaEncontrada.aprobado &&
+            notaEncontrada.nota &&
+            notaEncontrada.nota >= 2
+          ) {
+            return {
+              ...course,
+              status: "APROBADA" as const,
+              gradeText: `Aprobada • Nota ${notaEncontrada.nota}`,
+            };
+          }
 
-        const enCurso = inscripciones.find((i) =>
-          i.asignatura.toUpperCase().includes(cNameUpper) ||
-          cNameUpper.includes(i.asignatura.toUpperCase()),
-        );
+          const enCurso = inscripciones.find(
+            (i) =>
+              i.asignatura.toUpperCase().includes(cNameUpper) ||
+              cNameUpper.includes(i.asignatura.toUpperCase()),
+          );
 
-        if (enCurso) {
-          return {
-            ...course,
-            status: "CURSO" as const,
-            gradeText: "En curso • Periodo Activo",
-          };
-        }
+          if (enCurso) {
+            return {
+              ...course,
+              status: "CURSO" as const,
+              gradeText: "En curso • Periodo Activo",
+            };
+          }
 
-        return course;
+          return course;
+        });
+
+        return {
+          ...block,
+          courses: updatedCourses,
+        };
       });
-
-      return {
-        ...block,
-        courses: updatedCourses,
-      };
-    },
-  );
 
   return {
     stats,
@@ -311,7 +340,9 @@ export function buildHistoryData(
     isRealData: true,
     estudianteNombre: user?.nombre || studentData.cedula,
     cedula: studentData.cedula,
-    carrera: user?.carrera || inscripciones[0]?.carrera || "Ingeniería",
+    carrera: officialCurriculum
+      ? `${officialCurriculum.careerName} — ${officialCurriculum.plan}`
+      : careerLabel,
     totalActas: notas.length,
   };
 }

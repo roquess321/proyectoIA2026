@@ -12,6 +12,7 @@ import type {
   NotaFinalData,
 } from "./scraper";
 import type { UserSession } from "../auth-state.svelte";
+import { resolveOfficialCurriculum } from "../data/mallas-oficiales";
 import {
   studentProfile as mockProfile,
   metricCards as mockMetrics,
@@ -146,15 +147,18 @@ export function buildDashboardData(
   );
   const totalAprobadas = materiasAprobadas.length;
 
-  // Estimación de malla FIUNA (~54 materias estándar para carreras de ingeniería)
-  const totalMateriasMalla = 54;
+  // Malla oficial de la carrera si está disponible (ej. Mecatrónica Plan 2023 = 62 asignaturas)
+  const officialCurriculum = resolveOfficialCurriculum(
+    `${user.carrera || ""} ${inscripciones.map((i) => i.carrera || "").join(" ")}`,
+  );
+  const totalMateriasMalla = officialCurriculum?.totalSubjects ?? 54;
   const faltantes = Math.max(0, totalMateriasMalla - totalAprobadas);
   const progressPercent = Math.min(
     100,
     +((totalAprobadas / totalMateriasMalla) * 100).toFixed(1),
   );
   const creditosEstimados = totalAprobadas * 4;
-  const totalCreditos = 235;
+  const totalCreditos = totalMateriasMalla * 4;
 
   // 3. SEMESTRE ACTUAL OFICIAL (semestre de la asignatura inscrita más baja)
   let minSemestre: number | null = null;
