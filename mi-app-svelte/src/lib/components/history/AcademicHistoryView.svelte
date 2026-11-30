@@ -16,8 +16,6 @@
 	const initialCached = getCachedEstudiante(authState.user?.cedula);
 	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
 	let studentData = $state<EstudianteSummary | null>(initialCached);
-	let isSyncing = $state(false);
-	let toastMessage = $state<string | null>(null);
 
 	const user = $derived(authState.user);
 
@@ -66,41 +64,6 @@
 			historyData.records[0]
 	);
 
-	function showToast(message: string, durationMs = 3500) {
-		toastMessage = message;
-		setTimeout(() => {
-			if (toastMessage === message) {
-				toastMessage = null;
-			}
-		}, durationMs);
-	}
-
-	function handleExportPdf() {
-		showToast(
-			`Generando Certificado Oficial de Historial Académico y Malla FIUNA (C.I. ${user?.cedula || "Invitado"}) con código QR de verificación...`,
-		);
-	}
-
-	async function handleSyncInsweb() {
-		if (isSyncing) return;
-		isSyncing = true;
-
-		try {
-			if (user?.cedula) {
-				await loadHistoryData();
-				showToast(
-					`Datos académicos sincronizados con éxito desde copilot.db. ${historyData.records.length} registros cargados.`,
-				);
-			} else {
-				showToast("Inicia sesión y vincula tu cuenta InsWeb para sincronizar tus calificaciones.");
-			}
-		} catch (e: unknown) {
-			showToast("Error al sincronizar con el servidor local.");
-		} finally {
-			isSyncing = false;
-		}
-	}
-
 	function handleSelectRecord(record: AcademicRecord) {
 		selectedCode = record.code;
 		selectedActa = record.actaNumber;
@@ -112,28 +75,8 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg relative">
-	<!-- Toast notification -->
-	{#if toastMessage}
-		<div
-			class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-space-md py-3 rounded-lg shadow-xl border border-secondary/30 flex items-center gap-space-sm max-w-md animate-fade-in"
-		>
-			<span class="material-symbols-outlined text-secondary text-xl">info</span>
-			<span class="font-body-sm text-body-sm font-medium">{toastMessage}</span>
-			<button
-				type="button"
-				class="ml-auto text-on-primary/70 hover:text-on-primary cursor-pointer"
-				onclick={() => (toastMessage = null)}
-			>
-				<span class="material-symbols-outlined text-base">close</span>
-			</button>
-		</div>
-	{/if}
-
-	<!-- Top Header & Actions -->
+	<!-- Top Header -->
 	<HistoryHeader
-		onExportPdf={handleExportPdf}
-		onSyncInsweb={handleSyncInsweb}
-		{isSyncing}
 		cedula={historyData.cedula}
 		carrera={historyData.carrera}
 	/>
