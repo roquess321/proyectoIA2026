@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { SubjectSimulation } from '../../types/simulator';
 	import type { MLPredictResponse, MLSequentialPredictResponse } from '../../services/types';
+	import { buildFiunaAbacoProjection } from '../../services/fiuna-abaco';
 
 	export interface Props {
 		subject: SubjectSimulation;
@@ -18,9 +19,18 @@
 		mlSequential = null
 	}: Props = $props();
 
+	// Proyección oficial con el Ábaco FIUNA cuando InsWeb ya calculó el Promedio Ponderado y existe nota de P2
+	let abacoProjection = $derived(
+		subject.p2 !== null &&
+			subject.procesoOficial !== null &&
+			subject.procesoOficial !== undefined
+			? buildFiunaAbacoProjection(subject.procesoOficial)
+			: null
+	);
+
 	let safeProcess = $derived(totalProcess ?? 0);
 
-	// Calculations for required final scores (Scale: Final is out of 50 pts, min required usually 20 pts)
+	// Fallback para modo demostración con pesos 50/50
 	let neededN2 = $derived(Math.max(20, Math.round(60 - safeProcess)));
 	let neededN3 = $derived(Math.max(25, Math.round(75 - safeProcess)));
 	let neededN4 = $derived(Math.max(30, Math.round(86 - safeProcess)));
@@ -31,7 +41,7 @@
 	let isN4Reachable = $derived(neededN4 <= 50 && safeProcess >= 30);
 	let isN5Reachable = $derived(neededN5 <= 50 && safeProcess >= 30);
 
-	// Referencias aritméticas locales de exigencia sobre el examen final (no es salida ML)
+	// Referencias aritméticas locales de exigencia sobre el examen final (solo modo demo 50/50)
 	let factibilidadN2 = $derived(
 		isN2Reachable ? Math.max(10, Math.min(94, Math.round(105 - (neededN2 / 50) * 60))) : 0
 	);
@@ -50,25 +60,106 @@
 				Escenarios en Examen Final &amp; Diagnóstico Temporal
 			</h2>
 			<span class="font-body-sm text-body-sm text-on-surface-variant">
-				{#if subject.hasOfficialWeights && totalProcess !== null}
+				{#if abacoProjection}
+					Cálculo exacto según Ábaco Oficial FIUNA con tu Promedio de Proceso de InsWeb ({abacoProjection.processPercent}%)
+				{:else if subject.hasOfficialWeights && totalProcess !== null}
 					Requerimientos sobre el examen de 50 puntos acumulativos según ponderación FIUNA
 				{:else}
-					Análisis cualitativo y proyección secuencial fiel a las calificaciones registradas en InsWeb
+					El motor IA predice tu probabilidad de aprobación; el Ábaco de Examen Final se activa al completarse el Promedio Ponderado en InsWeb
 				{/if}
 			</span>
 		</div>
 		<span
 			class="font-label-sm text-label-sm bg-surface-container-high text-on-surface font-semibold px-2.5 py-1 rounded self-start sm:self-center"
 		>
-			{#if subject.hasOfficialWeights && totalProcess !== null}
+			{#if abacoProjection}
+				Ábaco FIUNA • Proceso {abacoProjection.processPercent}%
+			{:else if subject.hasOfficialWeights && totalProcess !== null}
 				Ponderación 50% Proceso / 50% Final
 			{:else}
-				Sin ponderación 50/50 forzada
+				Esperando Promedio Ponderado InsWeb
 			{/if}
 		</span>
 	</div>
 
-	{#if subject.hasOfficialWeights && totalProcess !== null}
+	{#if abacoProjection}
+		{#if !abacoProjection.isHabilitado}
+			<div class="p-space-md rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-500/30 flex items-start gap-3">
+				<span class="material-symbols-outlined text-rose-500 text-xl shrink-0 mt-0.5">warning</span>
+				<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+					Tu promedio de proceso oficial en InsWeb es <strong>{abacoProjection.processPercent}%</strong>, por debajo del mínimo de <strong>50%</strong> requerido en el Ábaco Oficial FIUNA para habilitar el examen final. Necesitás rendir recuperatorio para alcanzar el derecho a examen.
+				</p>
+			</div>
+		{:else if abacoProjection.exoneration.cicloBasico || abacoProjection.exoneration.cicloProfesional}
+			<div class="p-space-md rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/30 flex items-start gap-3">
+				<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-xl shrink-0 mt-0.5">workspace_premium</span>
+				<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+					<strong>¡Calificás para Exoneración según el Ábaco FIUNA!</strong> Con <strong>{abacoProjection.processPercent}%</strong> de proceso:
+					{#if abacoProjection.exoneration.cicloBasico}
+						<span><strong>Ciclo Básico (CB): Nota {abacoProjection.exoneration.cicloBasico}</strong></span>
+					{/if}
+					{#if abacoProjection.exoneration.cicloBasico && abacoProjection.exoneration.cicloProfesional}
+						<span> · </span>
+					{/if}
+					{#if abacoProjection.exoneration.cicloProfesional}
+						<span><strong>Ciclo Profesional (CP): Nota {abacoProjection.exoneration.cicloProfesional}</strong></span>
+					{:else}
+						<span> (en Ciclo Profesional la exoneración inicia desde 81%).</span>
+					{/if}
+					Si decidís rendir el final para mejorar calificación, estos son los puntajes mínimos exactos:
+				</p>
+			</div>
+		{/if}
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+			{#each ([2, 3, 4, 5] as const) as grade}
+				{@const sc = abacoProjection.scenarios[grade]}
+				<div
+					class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between transition-all hover:bg-surface-container-high/80"
+				>
+					<div class="flex items-center justify-between">
+						<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary-container text-secondary-fixed dark:text-[#b1c7f0]">
+							NOTA {grade}
+						</span>
+						<span class="font-label-sm text-label-sm text-secondary font-semibold">{sc.label}</span>
+					</div>
+					<div class="my-space-sm flex flex-col">
+						<span class="font-headline-md text-headline-md font-bold text-primary font-code-num">
+							{#if sc.reachable && sc.minFinalPercent !== null}
+								{sc.minFinalPercent}% <span class="text-sm font-normal text-on-surface-variant">en Final</span>
+							{:else}
+								Inalcanzable
+							{/if}
+						</span>
+						<span class="font-label-sm text-label-sm text-on-surface-variant">
+							{#if sc.reachable && sc.minFinalPercent !== null}
+								{#if sc.minFinalPercent <= 40}
+									Mínimo reglamentario (40%)
+								{:else if sc.minFinalPercent <= 65}
+									Exigencia moderada
+								{:else if sc.minFinalPercent <= 80}
+									Exigencia alta
+								{:else}
+									Exigencia máxima ({sc.threshold}%)
+								{/if}
+							{:else}
+								Requiere ≥ 50% en proceso
+							{/if}
+						</span>
+					</div>
+					<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+						<div
+							class="{grade === 2 ? 'bg-secondary' : grade === 3 ? 'bg-primary' : grade === 4 ? 'bg-amber-500' : 'bg-rose-400'} h-full rounded-full transition-all duration-300"
+							style="width: {sc.reachable && sc.minFinalPercent !== null ? sc.minFinalPercent : 0}%"
+						></div>
+					</div>
+					<span class="font-code-num text-code-num text-on-surface-variant text-right mt-1.5 font-medium">
+						Ábaco FIUNA • Umbral {sc.threshold}%
+					</span>
+				</div>
+			{/each}
+		</div>
+	{:else if subject.hasOfficialWeights && totalProcess !== null}
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-sm">
 			<!-- Nota 2 (Aprobado) -->
 			<div
@@ -208,7 +299,7 @@
 		<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
 			<span class="material-symbols-outlined text-secondary text-xl shrink-0 mt-0.5">info</span>
 			<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-				Ponderación oficial (50/50) no disponible en InsWeb para esta cátedra — se omite el cálculo forzoso de puntaje en examen final para mantener la fidelidad de los datos.
+				El cálculo exacto de nota en examen final mediante el <strong>Ábaco Oficial FIUNA</strong> se habilitará automáticamente cuando InsWeb publique tu <strong>Promedio Ponderado</strong> de proceso (al completarse todas las evaluaciones parciales). Mientras tanto, el motor IA sigue proyectando tu probabilidad de aprobación arriba.
 			</p>
 		</div>
 	{/if}

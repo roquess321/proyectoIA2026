@@ -209,7 +209,7 @@
 				: null;
 
 		const hasP2 = p2Proj || subj.p2 !== null || subj.hasOfficialWeights;
-		const rawP2 = subj.p2 !== null && !p2Proj ? subj.p2 : p2Val;
+		const rawP2 = subj.p2 !== null ? subj.p2 : p2Val;
 		const p2_100: number | null = hasP2
 			? subj.p2Max === 100
 				? rawP2
@@ -290,20 +290,23 @@
 	}
 
 	function handleSetP2(val: number) {
+		if (currentSubject.p2 !== null) return;
 		p2Value = val;
 		includeP2Projection = true;
 	}
 
 	function handleToggleP2Projection(enabled: boolean) {
+		if (currentSubject.p2 !== null) return;
 		includeP2Projection = enabled;
 	}
 
 	// Solo calcular suma de proceso sobre 50 si la materia usa pesos oficiales 50/50
+	let effectiveP2 = $derived(currentSubject.p2 !== null ? currentSubject.p2 : p2Value);
 	let totalProcess = $derived(
 		currentSubject.hasOfficialWeights &&
 			currentSubject.p1 !== null &&
 			currentSubject.lab !== null
-			? currentSubject.p1 + p2Value + currentSubject.lab
+			? currentSubject.p1 + effectiveP2 + currentSubject.lab
 			: null
 	);
 

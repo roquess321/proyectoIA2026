@@ -17,6 +17,12 @@ export interface SubjectSimulation {
   labPendingDeliveries: number;
   defaultP2: number;
   hasOfficialWeights: boolean;
+  /** Promedio ponderado oficial calculado por InsWeb (0-100) al completarse evaluaciones de proceso */
+  promedioPonderado?: number | null;
+  /** Promedio con recuperatorio oficial de InsWeb (0-100) si aplica */
+  promedioRecuperatorio?: number | null;
+  /** Mayor valor vigente entre promedioPonderado y promedioRecuperatorio para consultar el Ábaco FIUNA */
+  procesoOficial?: number | null;
   attendanceRate: number;
   attendedSessions: number;
   totalSessions: number;

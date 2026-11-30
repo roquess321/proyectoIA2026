@@ -206,9 +206,22 @@ export function buildDashboardData(
     if (matchParciales.length > 0) {
       for (const p of matchParciales) {
         const tipoLimpio = cleanAcademicText(p.tipo_examen);
+        const tipoLower = tipoLimpio.toLowerCase();
+        const isPromedioResumen =
+          tipoLower.includes("promedio ponderado") ||
+          tipoLower.includes("promedio recuperatorio");
         const puntaje = p.puntaje;
 
         if (puntaje !== null && puntaje !== undefined) {
+          if (isPromedioResumen) {
+            grades.push({
+              label: tipoLimpio,
+              value: `${puntaje}%`,
+              subtext: "Promedio InsWeb",
+              highlight: puntaje < 50,
+            });
+            continue;
+          }
           tieneEvaluacion = true;
           acumulado += puntaje;
           grades.push({
@@ -216,9 +229,9 @@ export function buildDashboardData(
             value: `${puntaje}`,
             subtext: p.periodo ? `Periodo ${p.periodo}` : "Calificado",
             highlight:
-              puntaje < 20 && tipoLimpio.toLowerCase().includes("parcial"),
+              puntaje < 20 && tipoLower.includes("parcial"),
           });
-        } else {
+        } else if (!isPromedioResumen) {
           grades.push({
             label: tipoLimpio,
             value: "Pendiente",

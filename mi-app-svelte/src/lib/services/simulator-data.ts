@@ -166,6 +166,35 @@ export function buildSimulatorSubjects(
         : null;
     const labLabel = labEval ? cleanAcademicText(labEval.tipo_examen) : undefined;
 
+    // Promedio ponderado oficial calculado por InsWeb (para proyección con Ábaco FIUNA)
+    const promPondEval = matchParciales.find((p) => {
+      const t = cleanAcademicText(p.tipo_examen).toLowerCase();
+      return t === "promedio ponderado" || t.includes("promedio ponderado");
+    });
+    const promedioPonderado: number | null =
+      promPondEval &&
+      promPondEval.puntaje !== null &&
+      promPondEval.puntaje !== undefined
+        ? +Number(promPondEval.puntaje).toFixed(1)
+        : null;
+
+    const promRecuEval = matchParciales.find((p) => {
+      const t = cleanAcademicText(p.tipo_examen).toLowerCase();
+      return t === "promedio recuperatorio" || t.includes("promedio recuperatorio");
+    });
+    const promedioRecuperatorio: number | null =
+      promRecuEval &&
+      promRecuEval.puntaje !== null &&
+      promRecuEval.puntaje !== undefined
+        ? +Number(promRecuEval.puntaje).toFixed(1)
+        : null;
+
+    const procesoCandidates = [promedioPonderado, promedioRecuperatorio].filter(
+      (v): v is number => v !== null && v > 0,
+    );
+    const procesoOficial: number | null =
+      procesoCandidates.length > 0 ? Math.max(...procesoCandidates) : null;
+
     const defaultP2 = p2 !== null ? Math.round(p2) : 60;
 
     const slug = cleanName
@@ -217,6 +246,9 @@ export function buildSimulatorSubjects(
       labPendingDeliveries: hasLab && lab === null ? 1 : 0,
       defaultP2,
       hasOfficialWeights: false,
+      promedioPonderado,
+      promedioRecuperatorio,
+      procesoOficial,
       attendanceRate: 88.0,
       attendedSessions: 28,
       totalSessions: 32,

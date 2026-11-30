@@ -82,6 +82,29 @@ def sanitizar_parciales(ficha_raw: Any) -> List[Dict[str, Any]]:
                                         }
                                     )
 
+                        # Preservar promedios oficiales calculados por InsWeb para proyección con Ábaco FIUNA
+                        prom_pond = _limpiar_puntaje(materia.get("promedio_ponderado"))
+                        if prom_pond is not None:
+                            parciales_limpios.append(
+                                {
+                                    "asignatura": nombre_asig,
+                                    "tipo_examen": "Promedio Ponderado",
+                                    "puntaje": prom_pond,
+                                    "periodo": _limpiar_texto(periodo),
+                                }
+                            )
+
+                        prom_recu = _limpiar_puntaje(materia.get("promedio_recuperatorio"))
+                        if prom_recu is not None:
+                            parciales_limpios.append(
+                                {
+                                    "asignatura": nombre_asig,
+                                    "tipo_examen": "Promedio Recuperatorio",
+                                    "puntaje": prom_recu,
+                                    "periodo": _limpiar_texto(periodo),
+                                }
+                            )
+
     return parciales_limpios
 
 

@@ -70,6 +70,27 @@ class TestScraperCleaner(unittest.TestCase):
         self.assertIsNone(por_clave[("ELECTRONICA 1", "Trabajo Práctico / Taller / Otros")]["puntaje"])
         self.assertEqual(por_clave[("SEÑALES Y SISTEMAS", "Primer Parcial")]["periodo"], "2026_C1")
 
+    def test_sanitizar_parciales_preserva_promedios_oficiales(self) -> None:
+        ficha_raw = {
+            "2026_C2": [
+                {
+                    "asignatura": "INTELIGENCIA ARTIFICIAL",
+                    "evaluaciones": [
+                        {"tipo_examen": "Primer Parcial", "puntaje": 91.0, "puntaje_preliminar": "91"},
+                        {"tipo_examen": "Segundo Parcial", "puntaje": 80.0, "puntaje_preliminar": "80"},
+                    ],
+                    "promedio_ponderado": 83.0,
+                    "promedio_recuperatorio": 85.5,
+                    "derecho": True,
+                }
+            ]
+        }
+
+        limpios = sanitizar_parciales(ficha_raw)
+        por_tipo = {item["tipo_examen"]: item["puntaje"] for item in limpios}
+        self.assertEqual(por_tipo["Promedio Ponderado"], 83.0)
+        self.assertEqual(por_tipo["Promedio Recuperatorio"], 85.5)
+
     def test_sanitizar_inscripciones_and_notas(self) -> None:
         raw = {
             "inscripciones": {
