@@ -889,57 +889,6 @@
                     </span>
                 </div>
             </div>
-
-            <div
-                class="bg-surface-container rounded-xl p-space-lg flex items-center gap-space-md shadow-sm border border-outline-variant/30"
-            >
-                <div class="h-16 w-16 rounded-xl overflow-hidden shrink-0 shadow-inner bg-brand-primary/10">
-                    <img
-                        class="w-full h-full object-cover"
-                        alt="Detalle de placa de circuito electrónico universitario"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB_ed-DwBNGaoP4tnasZLrMI7imLs3tvqV0AMYjo-ycWIECz0K655ZsUatGSItYPGS1-OJLntXbNKgjObEHauPgkdrhk8iWTvu3Vja4j492Do--TOitdpdzQ1bKlMwIwHEUtbLZdHEYch0lixj2a3M4o__llHaJVCfASAsexRpYBsgG3-FQEidyse3qDDkijYqXGty7SZjnEKlFw6nMh6yggwgLFVLVUAmDs69q7okedUnpa1jmbn2"
-                        onerror={(e) => {
-                            const img = e.currentTarget as HTMLImageElement;
-                            img.classList.add('hidden');
-                            img.nextElementSibling?.classList.remove('hidden');
-                            img.nextElementSibling?.classList.add('flex');
-                        }}
-                    />
-                    <div
-                        class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-brand-primary to-brand-secondary text-white"
-                        aria-hidden="true"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            class="h-7 w-7"
-                        >
-                            <rect x="6" y="6" width="12" height="12" rx="2" />
-                            <path d="M9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="flex flex-col">
-                    <span
-                        class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold"
-                    >
-                        Desacoplamiento Modular
-                    </span>
-                    <span
-                        class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold"
-                    >
-                        Arquitectura Preparada para API Central UNA
-                    </span>
-                    <p
-                        class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"
-                    >
-                        El sistema de autenticación local vincula las materias mediante la Cédula de Identidad. En el futuro, podrá conectarse de manera transparente al backend institucional de la universidad.
-                    </p>
-                </div>
-            </div>
         </div>
 
         <!-- Columna Derecha: Monitor de Scraping en Vivo (Oculto por defecto) -->
@@ -1358,38 +1307,5 @@
             </div>
         </div>
         {/if}
-    </div>
-
-    <!-- Barra Inferior de Acción -->
-    <div
-        class="mt-space-xl p-space-lg bg-surface-container-low rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-md border border-outline-variant/30"
-    >
-        <div class="flex items-center gap-space-md">
-            <div
-                class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0"
-            >
-                <span class="material-symbols-outlined">auto_graph</span>
-            </div>
-            <div class="flex flex-col">
-                <span class="font-label-md text-label-md font-bold text-on-surface">
-                    Dashboard Académico &amp; Simulador Predictivo FIUNA
-                </span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">
-                    Explora tus probabilidades de firma de actas, cálculo de ponderaciones y asistencia.
-                </span>
-            </div>
-        </div>
-        <div class="flex items-center gap-space-sm w-full md:w-auto">
-            <button
-                type="button"
-                class="w-full md:w-auto px-space-lg py-2.5 bg-primary text-on-primary rounded font-label-md text-label-md uppercase tracking-wider font-semibold text-center hover:bg-primary-container transition-all shadow-sm inline-block"
-                onclick={() => {
-                    academicState.activeNav = "dashboard";
-                    goto("/dashboard");
-                }}
-            >
-                Acceder al Dashboard
-            </button>
-        </div>
     </div>
 </div>
