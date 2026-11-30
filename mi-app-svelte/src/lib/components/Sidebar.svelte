@@ -27,7 +27,7 @@
 	<div class="flex flex-col">
 		<!-- Brand / Logo -->
 		<div
-			class="h-16 flex items-center justify-between px-space-lg gap-space-sm bg-primary text-on-primary"
+			class="h-16 flex items-center justify-between px-space-lg gap-space-sm bg-[#001026] dark:bg-[#0d182b] dark:border-b dark:border-slate-700/40 text-white"
 		>
 			<div class="flex items-center gap-space-sm">
 				<img
