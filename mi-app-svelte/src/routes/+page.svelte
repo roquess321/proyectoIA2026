@@ -63,12 +63,13 @@
     let showScraperMonitor = $state(false);
 
     const carrerasDisponibles = [
-        "Ingeniería Electromecánica",
         "Ingeniería Civil",
-        "Ingeniería Industrial",
+        "Ingeniería Electromecánica",
         "Ingeniería Electrónica",
-        "Ingeniería Mecatrónica",
-        "Ingeniería Geográfica y Ambiental"
+        "Ingeniería Geográfica y Ambiental",
+        "Ingeniería Industrial",
+        "Ingeniería Mecánica",
+        "Ingeniería Mecatrónica"
     ];
 
     async function handleLoginSubmit(event: SubmitEvent): Promise<void> {
