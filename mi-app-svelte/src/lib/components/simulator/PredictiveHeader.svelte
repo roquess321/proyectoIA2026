@@ -40,9 +40,9 @@
 	let showTrainingMetrics = $state(false);
 
 	let aucDisplay = $derived(
-		bestAuc !== null && bestAuc !== undefined ? `${(bestAuc * 100).toFixed(1)}%` : '98.2%'
+		bestAuc !== null && bestAuc !== undefined ? `${(bestAuc * 100).toFixed(1)}%` : '--%'
 	);
-	let samplesDisplay = $derived(sampleCount ?? 1798);
+	let samplesDisplay = $derived(sampleCount !== null && sampleCount !== undefined ? sampleCount : '--');
 	let modelsDisplay = $derived(activeModelsCount ?? 5);
 
 	function fmtPct(val: number | undefined | null): string {

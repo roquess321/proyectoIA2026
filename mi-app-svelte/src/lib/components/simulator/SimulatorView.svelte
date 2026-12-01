@@ -26,6 +26,7 @@
 	import AiCopilotChat from './AiCopilotChat.svelte';
 
 	const initialCached = getCachedEstudiante(authState.user?.cedula);
+	let hydrated = $state(false);
 	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
 	let studentData = $state<EstudianteSummary | null>(initialCached);
 
@@ -84,6 +85,7 @@
 	}
 
 	onMount(() => {
+		hydrated = true;
 		academicState.activeNav = 'agente-ia-pronosticos';
 		void loadModelCatalog();
 		if (user?.cedula) {
@@ -353,6 +355,13 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg pb-20 sm:pb-24">
+	{#if !hydrated || (authState.isLoggedIn && isLoading && !studentData)}
+		<div class="flex flex-col gap-space-md animate-pulse">
+			<div class="h-28 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+			<div class="h-56 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+			<div class="h-64 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+		</div>
+	{:else}
 	<!-- Banner Informativo del Estado de la Base de Datos -->
 	{#if isLoading}
 		<div
@@ -448,4 +457,5 @@
 		onSetP2={handleSetP2}
 		onSwitchSubject={handleSubjectChange}
 	/>
+	{/if}
 </div>

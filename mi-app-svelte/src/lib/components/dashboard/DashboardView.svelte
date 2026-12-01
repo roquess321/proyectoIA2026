@@ -17,6 +17,7 @@
 	import ExamCalendar from "./ExamCalendar.svelte";
 
 	const initialCached = getCachedEstudiante(authState.user?.cedula);
+	let hydrated = $state(false);
 	let isLoading = $state(Boolean(authState.user?.cedula && !initialCached));
 	let loadError = $state<string | null>(null);
 	let studentData = $state<EstudianteSummary | null>(initialCached);
@@ -53,6 +54,7 @@
 	}
 
 	onMount(() => {
+		hydrated = true;
 		academicState.activeNav = "dashboard";
 		void loadOfficialSchedule();
 		if (user?.cedula) {
@@ -106,7 +108,7 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg">
-	{#if authState.isLoggedIn && isLoading && !studentData}
+	{#if !hydrated || (authState.isLoggedIn && isLoading && !studentData)}
 		<div class="flex flex-col gap-space-md animate-pulse">
 			<div class="h-24 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
 			<div class="grid grid-cols-2 lg:grid-cols-5 gap-space-md">
