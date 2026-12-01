@@ -6,6 +6,7 @@
 	import { chat as geminiChat } from '../../services/gemini';
 	import { initialChatMessages } from '../../data/simulator-mock';
 	import { authState } from '../../auth-state.svelte';
+	import MarkdownMessage from '../common/MarkdownMessage.svelte';
 
 	export interface Props {
 		subject: SubjectSimulation;
@@ -17,12 +18,27 @@
 	let { subject, quickPrompts, onSetP2, onSwitchSubject }: Props = $props();
 
 	let isOpen = $state(false);
+	let isExpanded = $state(false);
+	let copiedMsgId = $state<string | null>(null);
 	let messages = $state<ChatMessage[]>([...initialChatMessages]);
 	let inputText = $state('');
 	let isTyping = $state(false);
 	let chatContainer = $state<HTMLDivElement | null>(null);
 	let errorMessage = $state('');
 	let currentSessionId = $state<string | null>(null);
+
+	async function copyMessage(id: string, text: string): Promise<void> {
+		if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+		try {
+			await navigator.clipboard.writeText(text);
+			copiedMsgId = id;
+			setTimeout(() => {
+				if (copiedMsgId === id) copiedMsgId = null;
+			}, 1800);
+		} catch {
+			// Ignorar si el navegador bloquea el portapapeles
+		}
+	}
 
 	/** Historial de conversación en memoria de la UI */
 	let geminiHistory = $state<GeminiChatMessage[]>([]);
@@ -196,7 +212,9 @@
 	<!-- Ventana Flotante (Escritorio) / Pantalla Completa (Celular) -->
 	<div
 		in:fly={{ y: 20, duration: 200 }}
-		class="fixed inset-0 z-[60] w-full h-[100dvh] rounded-none sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[440px] md:w-[460px] sm:h-[680px] sm:max-h-[calc(100vh-3rem)] sm:rounded-2xl sm:border sm:border-outline-variant/30 sm:shadow-2xl flex flex-col bg-surface-container-lowest overflow-hidden"
+		class="fixed inset-0 z-[60] w-full h-[100dvh] rounded-none sm:inset-auto sm:bottom-6 sm:right-6 {isExpanded
+			? 'sm:w-[620px] md:w-[680px] sm:h-[760px]'
+			: 'sm:w-[460px] md:w-[490px] sm:h-[680px]'} sm:max-w-[calc(100vw-3rem)] sm:max-h-[calc(100vh-3rem)] sm:rounded-2xl sm:border sm:border-outline-variant/30 sm:shadow-2xl flex flex-col bg-surface-container-lowest overflow-hidden transition-[width,height] duration-200"
 	>
 		<!-- Copilot Header -->
 		<div class="p-space-md bg-primary text-on-primary flex items-center justify-between shrink-0">
@@ -229,6 +247,16 @@
 			</div>
 
 			<div class="flex items-center gap-1 text-on-primary">
+				<button
+					type="button"
+					class="hidden sm:inline-flex p-1.5 rounded hover:bg-white/10 text-on-primary transition-colors cursor-pointer"
+					title={isExpanded ? 'Vista compacta' : 'Ampliar ventana de chat'}
+					onclick={() => (isExpanded = !isExpanded)}
+				>
+					<span class="material-symbols-outlined text-lg">
+						{isExpanded ? 'close_fullscreen' : 'open_in_full'}
+					</span>
+				</button>
 				<button
 					type="button"
 					class="p-1.5 rounded hover:bg-white/10 text-on-primary transition-colors cursor-pointer"
@@ -273,15 +301,15 @@
 						<span class="material-symbols-outlined text-base">smart_toy</span>
 					</div>
 
-					<div class="flex flex-col gap-1 max-w-[85%]">
+					<div class="flex flex-col gap-1 max-w-[90%] min-w-0">
 						<div
-							class="bg-surface-container-lowest p-space-md rounded-xl rounded-tl-none shadow-sm text-on-surface text-body-md leading-relaxed font-body-md"
+							class="bg-surface-container-lowest px-3.5 py-3 rounded-2xl rounded-tl-sm border border-outline-variant/25 shadow-sm text-on-surface"
 						>
-							<p class="whitespace-pre-line">{msg.text}</p>
+							<MarkdownMessage content={msg.text} />
 
 							{#if msg.alertBox}
 								<div
-									class="p-2.5 my-2 rounded bg-amber-50 text-amber-950 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-300 dark:border-amber-700/50 font-body-sm text-body-sm flex items-start gap-2"
+									class="p-2.5 my-2 rounded-lg bg-amber-50 text-amber-950 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-300 dark:border-amber-700/50 font-body-sm text-body-sm flex items-start gap-2"
 								>
 									<span class="material-symbols-outlined text-amber-800 dark:text-amber-300 text-lg shrink-0">
 										priority_high
@@ -292,7 +320,7 @@
 
 							{#if msg.actionButton}
 								<div
-									class="mt-3 pt-2.5 bg-surface-container-low p-2 rounded flex flex-wrap items-center justify-between gap-2 text-body-sm font-body-sm"
+									class="mt-3 pt-2.5 bg-surface-container-low p-2.5 rounded-lg flex flex-wrap items-center justify-between gap-2 text-body-sm font-body-sm border border-outline-variant/20"
 								>
 									<span class="text-on-surface-variant">¿Deseas probar en el simulador?</span>
 									<button
@@ -321,14 +349,27 @@
 								</div>
 							{/if}
 						</div>
-						<span class="font-code-num text-[11px] text-outline pl-1">{msg.timestamp}</span>
+						<div class="flex items-center justify-between gap-2 px-1">
+							<span class="font-code-num text-[11px] text-outline">{msg.timestamp}</span>
+							<button
+								type="button"
+								onclick={() => copyMessage(msg.id, msg.text)}
+								class="inline-flex items-center gap-1 text-[11px] font-medium text-outline hover:text-secondary transition-colors cursor-pointer"
+								title="Copiar respuesta"
+							>
+								<span class="material-symbols-outlined text-[13px]">
+									{copiedMsgId === msg.id ? 'check' : 'content_copy'}
+								</span>
+								<span>{copiedMsgId === msg.id ? 'Copiado' : 'Copiar'}</span>
+							</button>
+						</div>
 					</div>
 				</div>
 			{:else}
 				<div class="flex items-start justify-end gap-space-sm">
 					<div class="flex flex-col items-end gap-1 max-w-[85%]">
 						<div
-							class="bg-primary text-on-primary p-space-md rounded-xl rounded-tr-none shadow-sm font-body-md text-body-md leading-relaxed"
+							class="bg-primary text-on-primary px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm font-body-md text-[13.5px] leading-relaxed whitespace-pre-wrap"
 						>
 							{msg.text}
 						</div>
