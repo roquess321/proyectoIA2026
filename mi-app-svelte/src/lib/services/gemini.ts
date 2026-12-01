@@ -164,11 +164,19 @@ export async function getAvailableMLModels(): Promise<MLModelsCatalogResponse> {
 
 /**
  * Mide la latencia real de respuesta del servidor backend FastAPI mediante GET /.
+ * Incluye timeout de 6s y `cache: 'no-store'` para detectar caídas reales sin falsos positivos.
  */
-export async function pingBackendHealth(): Promise<{ online: boolean; latencyMs: number | null }> {
+export async function pingBackendHealth(
+	timeoutMs = 6000
+): Promise<{ online: boolean; latencyMs: number | null }> {
 	const start = performance.now();
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), timeoutMs);
 	try {
-		const response = await fetch(`${getApiBase()}/`);
+		const response = await fetch(`${getApiBase()}/`, {
+			cache: 'no-store',
+			signal: controller.signal
+		});
 		if (!response.ok) {
 			return { online: false, latencyMs: null };
 		}
@@ -176,6 +184,8 @@ export async function pingBackendHealth(): Promise<{ online: boolean; latencyMs:
 		return { online: true, latencyMs: elapsed };
 	} catch {
 		return { online: false, latencyMs: null };
+	} finally {
+		clearTimeout(timer);
 	}
 }
 

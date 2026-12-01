@@ -76,8 +76,10 @@
 		try {
 			mlCatalog = await getAvailableMLModels();
 			mlOnline = true;
+			academicState.backendOnline = true;
 		} catch {
 			mlOnline = false;
+			void academicState.checkBackendConnection();
 		}
 	}
 
@@ -240,6 +242,7 @@
 					mlPrediction = null;
 					mlSequential = null;
 					mlOnline = false;
+					void academicState.checkBackendConnection();
 				}
 			} finally {
 				if (seq === mlRequestSeq) {

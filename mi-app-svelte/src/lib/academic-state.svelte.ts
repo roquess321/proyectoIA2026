@@ -139,6 +139,7 @@ export class AcademicState {
   isScrapingLive = $state(false);
   latency = $state<number | null>(null);
   backendOnline = $state<boolean | null>(null);
+  isCheckingBackend = $state(false);
   playwrightReady = $state<boolean | null>(null);
   inswebReachable = $state<boolean | null>(null);
   inswebLatencyMs = $state<number | null>(null);
@@ -308,6 +309,23 @@ export class AcademicState {
         return step;
       });
       this.addLog(`Error: ${event.detail}`, "error");
+    }
+  }
+
+  /**
+   * Verificación ligera de disponibilidad del servidor backend (usada por el layout global).
+   */
+  async checkBackendConnection(): Promise<boolean> {
+    if (this.isCheckingBackend) return this.backendOnline === true;
+    this.isCheckingBackend = true;
+    try {
+      const health = await pingBackendHealth();
+      this.backendOnline = health.online;
+      this.latency = health.latencyMs;
+      this.lastCheckTime = nowTimeString();
+      return health.online;
+    } finally {
+      this.isCheckingBackend = false;
     }
   }
 

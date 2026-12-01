@@ -6,6 +6,7 @@
 	import { chat as geminiChat } from '../../services/gemini';
 	import { initialChatMessages } from '../../data/simulator-mock';
 	import { authState } from '../../auth-state.svelte';
+	import { academicState } from '../../academic-state.svelte';
 	import MarkdownMessage from '../common/MarkdownMessage.svelte';
 
 	export interface Props {
@@ -158,14 +159,18 @@
 		} catch (err) {
 			const errText = err instanceof Error ? err.message : 'Error desconocido';
 			errorMessage = errText;
+			void academicState.checkBackendConnection();
 
 			// Eliminar el último mensaje si falló
 			geminiHistory = geminiHistory.slice(0, -1);
 
+			const isOffline = academicState.backendOnline === false || /failed to fetch|network|timeout|abort/i.test(errText);
 			const errorMsg: ChatMessage = {
 				id: `error-${Date.now()}`,
 				sender: 'assistant',
-				text: `⚠️ No pude conectar con el Agente FastAPI. Detalle: ${errText}`,
+				text: isOffline
+					? `> ⚠️ **ERR_SERVER_OFFLINE — Servidor desconectado**\n> No se pudo conectar con el servidor backend. Verificá que el servidor esté en línea e intentá de nuevo.`
+					: `> ⚠️ No pude procesar tu consulta. Detalle: ${errText}`,
 				timestamp: 'Ahora • Sistema'
 			};
 
@@ -471,13 +476,20 @@
 		</form>
 
 		<div class="flex items-center justify-between px-1">
-			<span class="font-label-sm text-[10px] text-outline truncate max-w-[220px] sm:max-w-none">
+			<span class="font-label-sm text-[10px] text-outline truncate max-w-[200px] sm:max-w-none">
 				Impulsado por Gemini 3.5 Flash-Lite & ML
 			</span>
-			<span class="font-code-num text-[10px] text-secondary font-semibold flex items-center gap-0.5 shrink-0">
-				<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-				Online
-			</span>
+			{#if academicState.backendOnline === false}
+				<span class="font-code-num text-[10px] text-error font-semibold flex items-center gap-1 shrink-0">
+					<span class="inline-block w-1.5 h-1.5 rounded-full bg-error"></span>
+					ERR_SERVER_OFFLINE • Servidor desconectado
+				</span>
+			{:else}
+				<span class="font-code-num text-[10px] text-secondary font-semibold flex items-center gap-0.5 shrink-0">
+					<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+					Online
+				</span>
+			{/if}
 		</div>
 	</div>
 	</div>
