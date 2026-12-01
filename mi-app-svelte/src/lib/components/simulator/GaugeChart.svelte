@@ -96,9 +96,17 @@
 	});
 
 	let riskInfo = $derived.by(() => {
+		if (mlLoading && probability === null) {
+			return {
+				label: 'Calculando...',
+				chipClass:
+					'bg-surface-container-high text-on-surface-variant border border-outline-variant/40',
+				gaugeColor: 'text-outline'
+			};
+		}
 		if (probability === null) {
 			return {
-				label: 'Sin 1er Parcial aún',
+				label: subject?.p1 === null ? 'Sin 1er Parcial aún' : 'Sin estimación',
 				chipClass:
 					'bg-surface-container-high text-on-surface-variant border border-outline-variant/40',
 				gaugeColor: 'text-outline'
@@ -185,8 +193,10 @@
 					{probability !== null ? `${probability}%` : '--%'}
 				</span>
 				<span class="font-label-sm text-label-sm font-semibold tracking-wider uppercase text-outline mt-1">
-					{#if probability === null}
-						Sin P1
+					{#if mlLoading && probability === null}
+						Calculando
+					{:else if probability === null}
+						{subject?.p1 === null ? 'Sin P1' : '--'}
 					{:else if mlPrediction}
 						Promedio IA
 					{:else if mlSequential}

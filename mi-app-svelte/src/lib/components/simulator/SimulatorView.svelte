@@ -311,6 +311,8 @@
 
 	function handleSubjectChange(newId: string) {
 		selectedSubjectId = newId;
+		mlPrediction = null;
+		mlSequential = null;
 		const found = simData.subjects.find((s) => s.id === newId);
 		if (found) {
 			p2Value = found.defaultP2;
@@ -340,12 +342,9 @@
 	);
 
 	let probability = $derived.by(() => {
-		if (currentSubject.p1 === null) return null;
+		if (currentSubject.p1 === null || mlLoading) return null;
 		if (mlPrediction) return Math.round(mlPrediction.resumen.probabilidad_promedio);
 		if (mlSequential) return Math.round(mlSequential.probabilidad_aprobacion);
-		if (totalProcess !== null) {
-			return Math.max(10, Math.min(96, Math.round(15 + (totalProcess / 50) * 82)));
-		}
 		return null;
 	});
 </script>
