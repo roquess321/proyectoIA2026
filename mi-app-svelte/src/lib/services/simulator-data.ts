@@ -144,15 +144,14 @@ export function buildSimulatorSubjects(
         ? +Number(p2Eval.puntaje).toFixed(1)
         : null;
 
-    // Trabajo Práctico / Taller / Laboratorio / Proyecto real
+    // Trabajo Práctico / Taller / Laboratorio real (separado de Proyecto)
     const labEvals = matchParciales.filter((p) => {
       const t = cleanAcademicText(p.tipo_examen).toLowerCase();
       return (
         t.includes("laboratorio") ||
         t.includes("taller") ||
         t.includes("práctico") ||
-        t.includes("practico") ||
-        t.includes("proyecto")
+        t.includes("practico")
       );
     });
     const labEvalWithScore = labEvals.find(
@@ -165,6 +164,25 @@ export function buildSimulatorSubjects(
         ? +Number(labEval.puntaje).toFixed(1)
         : null;
     const labLabel = labEval ? cleanAcademicText(labEval.tipo_examen) : undefined;
+
+    // Proyecto real (ej. Electrónica 1, Instalaciones Eléctricas, Máquinas Eléctricas 2, etc.)
+    const projectEval = matchParciales.find((p) =>
+      cleanAcademicText(p.tipo_examen).toLowerCase().includes("proyecto"),
+    );
+    const isElectronica1 =
+      normName === "electronica1" || normName === "electronica1i" || normName === "electronicai";
+    const hasProject = Boolean(projectEval) || isElectronica1;
+    const project: number | null =
+      projectEval && projectEval.puntaje !== null && projectEval.puntaje !== undefined
+        ? +Number(projectEval.puntaje).toFixed(1)
+        : null;
+    const projectLabel = projectEval ? cleanAcademicText(projectEval.tipo_examen) : "Proyecto";
+
+    // Pesos conocidos de cátedra (Electrónica 1: 25% P1, 25% P2, 25% Laboratorio, 25% Proyecto)
+    const p1Weight: number | null = isElectronica1 ? 25 : null;
+    const p2Weight: number | null = isElectronica1 ? 25 : null;
+    const labWeight: number | null = isElectronica1 ? 25 : null;
+    const projectWeight: number | null = isElectronica1 ? 25 : null;
 
     // Promedio ponderado oficial calculado por InsWeb (para proyección con Ábaco FIUNA)
     const promPondEval = matchParciales.find((p) => {
@@ -230,6 +248,7 @@ export function buildSimulatorSubjects(
       professor: `Cátedra Oficial (${ins.carrera ? ins.carrera.split(" ")[0] : "Ingeniería"})`,
       p1,
       p1Max: 100,
+      p1Weight,
       p1Date: p1Eval?.periodo
         ? `Periodo ${p1Eval.periodo}`
         : latestPeriod
@@ -238,12 +257,19 @@ export function buildSimulatorSubjects(
       p1ClassAverage: p1HistoricalMean,
       p2,
       p2Max: 100,
+      p2Weight,
       hasLab,
       lab,
       labMax: 100,
+      labWeight,
       labLabel,
       labSessionsEvaluated: hasLab ? labEvals.length : 0,
       labPendingDeliveries: hasLab && lab === null ? 1 : 0,
+      hasProject,
+      project,
+      projectMax: 100,
+      projectWeight,
+      projectLabel,
       defaultP2,
       hasOfficialWeights: false,
       promedioPonderado,

@@ -146,6 +146,7 @@ def predecir_serie_temporal(
     primer_parcial: float = 0.0,
     tplab: Optional[float] = None,
     segundo_parcial: Optional[float] = None,
+    nota_proceso_oficial: Optional[float] = None,
 ) -> Dict[str, Any]:
     """
     Infiere la probabilidad de aprobación a lo largo de la serie temporal del semestre.
@@ -253,12 +254,20 @@ def predecir_serie_temporal(
         if tiene_tplab and tplab is not None:
             tp = max(0.0, min(100.0, float(tplab)))
             hito_nombre = "Proceso completo"
-            nota_proceso = (p1 * 0.35) + (sp * 0.35) + (tp * 0.30)
+            nota_proceso = (
+                max(0.0, min(100.0, float(nota_proceso_oficial)))
+                if nota_proceso_oficial is not None
+                else (p1 * 0.35) + (sp * 0.35) + (tp * 0.30)
+            )
         else:
             # Materia sin laboratorio/TP: valor neutro para no penalizar con 0.0
             tp = (p1 + sp) / 2.0
             hito_nombre = "1er y 2do Parcial completos"
-            nota_proceso = (p1 + sp) / 2.0
+            nota_proceso = (
+                max(0.0, min(100.0, float(nota_proceso_oficial)))
+                if nota_proceso_oficial is not None
+                else (p1 + sp) / 2.0
+            )
 
         m3 = modelos["m3"]
 

@@ -189,6 +189,12 @@ class MLPredictRequest(BaseModel):
     primer_parcial: float = Field(..., ge=0, le=100, description="Puntaje del 1er Parcial")
     segundo_parcial: float = Field(..., ge=0, le=100, description="Puntaje del 2do Parcial")
     tplab: float = Field(..., ge=0, le=100, description="Puntaje de Taller / Laboratorio / TP")
+    nota_proceso_oficial: Optional[float] = Field(
+        None,
+        ge=0,
+        le=100,
+        description="Promedio ponderado oficial de InsWeb (o ponderado con Proyecto) cuando está disponible",
+    )
 
 
 class ModeloProbabilidadItem(BaseModel):
@@ -223,6 +229,12 @@ class MLSequentialPredictRequest(BaseModel):
     primer_parcial: float = Field(..., ge=0, le=100, description="Puntaje obtenido en el 1er Parcial (0 a 100)")
     tplab: Optional[float] = Field(None, ge=0, le=100, description="Puntaje de Trabajo Práctico / Taller / Lab (opcional)")
     segundo_parcial: Optional[float] = Field(None, ge=0, le=100, description="Puntaje del 2do Parcial (opcional)")
+    nota_proceso_oficial: Optional[float] = Field(
+        None,
+        ge=0,
+        le=100,
+        description="Promedio ponderado oficial de InsWeb (o ponderado con Proyecto) cuando está disponible",
+    )
 
 
 class MLSequentialPredictResponse(BaseModel):

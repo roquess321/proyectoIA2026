@@ -102,7 +102,8 @@ export async function getMLPrediction(
 	materia: string,
 	primerParcial: number,
 	segundoParcial: number,
-	tplab: number
+	tplab: number,
+	notaProcesoOficial?: number | null
 ): Promise<MLPredictResponse> {
 	const response = await fetch(`${getApiBase()}/api/ml/predict`, {
 		method: 'POST',
@@ -111,7 +112,8 @@ export async function getMLPrediction(
 			materia,
 			primer_parcial: primerParcial,
 			segundo_parcial: segundoParcial,
-			tplab
+			tplab,
+			nota_proceso_oficial: notaProcesoOficial ?? null
 		})
 	});
 
@@ -130,7 +132,8 @@ export async function getMLSequentialPrediction(
 	materia: string,
 	primerParcial: number,
 	tplab?: number | null,
-	segundoParcial?: number | null
+	segundoParcial?: number | null,
+	notaProcesoOficial?: number | null
 ): Promise<MLSequentialPredictResponse> {
 	const response = await fetch(`${getApiBase()}/api/ml/predict-sequential`, {
 		method: 'POST',
@@ -139,7 +142,8 @@ export async function getMLSequentialPrediction(
 			materia,
 			primer_parcial: primerParcial,
 			tplab: tplab ?? null,
-			segundo_parcial: segundoParcial ?? null
+			segundo_parcial: segundoParcial ?? null,
+			nota_proceso_oficial: notaProcesoOficial ?? null
 		})
 	});
 

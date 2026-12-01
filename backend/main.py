@@ -899,7 +899,8 @@ def predecir_aprobacion_endpoint(req: MLPredictRequest):
             materia=req.materia,
             primer_parcial=req.primer_parcial,
             segundo_parcial=req.segundo_parcial,
-            tplab=req.tplab
+            tplab=req.tplab,
+            nota_proceso_oficial=req.nota_proceso_oficial,
         )
         return resultado
     except Exception as e:
@@ -924,6 +925,7 @@ def predecir_serie_temporal_endpoint(req: MLSequentialPredictRequest):
             primer_parcial=req.primer_parcial,
             tplab=req.tplab,
             segundo_parcial=req.segundo_parcial,
+            nota_proceso_oficial=req.nota_proceso_oficial,
         )
         return resultado
     except Exception as e:

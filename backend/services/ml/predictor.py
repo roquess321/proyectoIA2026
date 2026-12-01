@@ -267,6 +267,7 @@ def predecir_aprobacion(
     primer_parcial: float = 0.0,
     segundo_parcial: float = 0.0,
     tplab: float = 0.0,
+    nota_proceso_oficial: Optional[float] = None,
 ) -> Dict[str, Any]:
     """
     Ejecuta la inferencia sobre los 3 modelos desarrollados en el Primer Parcial:
@@ -327,6 +328,7 @@ def predecir_aprobacion(
             primer_parcial=float(primer_parcial),
             tplab=float(tplab),
             segundo_parcial=float(segundo_parcial),
+            nota_proceso_oficial=nota_proceso_oficial,
         )
         comp = res_temporal.get("comparativa_modelos", {})
         pct_temporal_gb = comp.get("ensamble_clasico", {}).get("probabilidad")
@@ -350,7 +352,9 @@ def predecir_aprobacion(
     p2_val = float(segundo_parcial)
     tp_val = float(tplab)
     nota_proceso = (
-        float(res_temporal["puntos_acumulados_promedio"])
+        round(float(nota_proceso_oficial), 1)
+        if nota_proceso_oficial is not None
+        else float(res_temporal["puntos_acumulados_promedio"])
         if res_temporal and res_temporal.get("puntos_acumulados_promedio") is not None
         else round((p1_val * 0.35) + (p2_val * 0.35) + (tp_val * 0.30), 1)
     )

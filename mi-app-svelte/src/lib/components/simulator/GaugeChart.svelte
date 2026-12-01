@@ -224,7 +224,13 @@
 						<span class="font-code-num text-[11px] text-secondary font-semibold">
 							1er Parcial: {subject.p1 !== null ? `${subject.p1} / ${subject.p1Max}` : 'Pendiente'} •
 							Lab/TP: {subject.hasLab ? (subject.lab !== null ? `${subject.lab} / ${subject.labMax}` : 'Pendiente') : 'No posee'} •
+							{#if subject.hasProject}
+								Proyecto: {subject.project !== null && subject.project !== undefined ? `${subject.project} / ${subject.projectMax ?? 100}` : 'Pendiente'} •
+							{/if}
 							2do Parcial: {subject.p2 !== null ? `${subject.p2} / ${subject.p2Max}` : includeP2Projection ? `Proyectado: ${p2Value} / ${subject.p2Max}` : 'Pendiente'}
+							{#if subject.procesoOficial !== null && subject.procesoOficial !== undefined}
+								• Proceso oficial: {subject.procesoOficial}%
+							{/if}
 						</span>
 					</div>
 					<span class="text-[11px] text-outline font-code-num">

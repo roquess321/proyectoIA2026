@@ -27,6 +27,15 @@
 			? Math.round((subject.lab / subject.labMax) * 100)
 			: null
 	);
+	let projectMaxVal = $derived(subject.projectMax ?? 100);
+	let projectPercentage = $derived(
+		subject.hasProject &&
+			subject.project !== null &&
+			subject.project !== undefined &&
+			projectMaxVal > 0
+			? Math.round((subject.project / projectMaxVal) * 100)
+			: null
+	);
 
 	let isP2Locked = $derived(subject.p2 !== null);
 	let displayedP2 = $derived(subject.p2 !== null ? subject.p2 : p2Value);
@@ -70,9 +79,14 @@
 		>
 			<div class="flex items-center justify-between">
 				<span
-					class="font-label-md text-label-md font-semibold text-on-surface"
+					class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5"
 				>
-					Primer Parcial (P1)
+					<span>Primer Parcial (P1)</span>
+					{#if subject.p1Weight}
+						<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-code-num text-[10px] font-bold">
+							Peso {subject.p1Weight}%
+						</span>
+					{/if}
 				</span>
 				<span
 					class="flex items-center gap-1 font-label-sm text-label-sm text-outline"
@@ -133,9 +147,14 @@
 		>
 			<div class="flex items-center justify-between gap-2">
 				<span
-					class="font-label-md text-label-md font-semibold text-on-surface truncate"
+					class="font-label-md text-label-md font-semibold text-on-surface truncate flex items-center gap-1.5"
 				>
-					{subject.labLabel ?? "Laboratorio & TP"}
+					<span class="truncate">{subject.labLabel ?? "Laboratorio & TP"}</span>
+					{#if subject.labWeight}
+						<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-code-num text-[10px] font-bold shrink-0">
+							Peso {subject.labWeight}%
+						</span>
+					{/if}
 				</span>
 				<span
 					class="flex items-center gap-1 font-label-sm text-label-sm {subject.hasLab ? 'text-secondary' : 'text-outline'} font-medium shrink-0"
@@ -210,12 +229,84 @@
 			</div>
 		</div>
 
+		{#if subject.hasProject}
+			<!-- Proyecto (Real de InsWeb con su peso) -->
+			<div
+				class="md:col-span-2 bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between border border-secondary/20"
+			>
+				<div class="flex items-center justify-between gap-2">
+					<span
+						class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5"
+					>
+						<span>{subject.projectLabel ?? "Proyecto"}</span>
+						{#if subject.projectWeight}
+							<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-code-num text-[10px] font-bold">
+								Peso {subject.projectWeight}%
+							</span>
+						{/if}
+					</span>
+					<span
+						class="flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium shrink-0"
+					>
+						<span class="material-symbols-outlined text-sm">
+							{subject.project !== null && subject.project !== undefined ? "verified" : "schedule"}
+						</span>
+						{subject.project !== null && subject.project !== undefined ? "InsWeb Sync" : "Pendiente"}
+					</span>
+				</div>
+				<div class="my-space-sm flex items-baseline justify-between gap-2">
+					{#if subject.project !== null && subject.project !== undefined && projectPercentage !== null}
+						<span
+							class="font-headline-lg text-headline-lg font-bold text-primary font-code-num"
+						>
+							{subject.project < 10
+								? `0${subject.project.toFixed(1)}`
+								: subject.project.toFixed(1)}
+							<span
+								class="text-on-surface-variant font-normal text-headline-sm"
+							>
+								/ {projectMaxVal}
+							</span>
+						</span>
+						<span
+							class="px-2 py-0.5 rounded text-[11px] font-semibold {projectPercentage <
+							60
+								? 'bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-200'
+								: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200'}"
+						>
+							{projectPercentage}% ({projectPercentage < 60 ? "Bajo" : "Óptimo"})
+						</span>
+					{:else}
+						<div class="flex flex-col">
+							<span class="font-headline-md text-headline-md font-bold text-on-surface-variant">
+								Pendiente
+							</span>
+							<span class="text-xs text-outline">Proyecto sin puntaje cargado aún en InsWeb</span>
+						</div>
+						<span
+							class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200"
+						>
+							Pendiente
+						</span>
+					{/if}
+				</div>
+				<div class="flex items-center justify-between text-outline font-body-sm text-body-sm gap-2">
+					<span>Evaluación de Proyecto incluida en el cálculo de habilitación</span>
+					{#if subject.procesoOficial !== null && subject.procesoOficial !== undefined}
+						<span class="font-code-num text-code-num text-secondary font-semibold">
+							Proceso oficial InsWeb: {subject.procesoOficial}%
+						</span>
+					{/if}
+				</div>
+			</div>
+		{/if}
+
 		<!-- Segundo Parcial (Simulador Slider - Full Width within subgrid) -->
 		<div
 			class="md:col-span-2 bg-surface-container-high/60 p-space-md rounded-lg flex flex-col gap-space-sm shadow-xs border border-outline-variant/30"
 		>
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-				<div class="flex items-center gap-space-xs">
+				<div class="flex items-center gap-space-xs flex-wrap">
 					<span
 						class="material-symbols-outlined text-secondary text-lg"
 						>{isP2Locked ? "lock" : "sliders"}</span
@@ -225,6 +316,11 @@
 					>
 						Segundo Parcial (P2) - {isP2Locked ? "Nota Oficial Registrada" : "Proyección Dinámica"}
 					</span>
+					{#if subject.p2Weight}
+						<span class="px-1.5 py-0.5 rounded bg-surface-container text-secondary font-code-num text-[10px] font-bold">
+							Peso {subject.p2Weight}%
+						</span>
+					{/if}
 				</div>
 				<div class="flex flex-wrap items-center gap-2">
 					{#if isP2Locked}

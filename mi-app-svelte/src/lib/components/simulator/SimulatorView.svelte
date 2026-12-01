@@ -198,12 +198,30 @@
 				? subj.p1
 				: Math.max(0, Math.min(100, Math.round((subj.p1 / subj.p1Max) * 100)));
 
-		const lab_100: number | null =
+		const labOnly_100: number | null =
 			subj.hasLab && subj.lab !== null
 				? subj.labMax === 100
 					? subj.lab
 					: Math.max(0, Math.min(100, Math.round((subj.lab / subj.labMax) * 100)))
 				: null;
+
+		const projMax = subj.projectMax ?? 100;
+		const project_100: number | null =
+			subj.hasProject && subj.project !== null && subj.project !== undefined
+				? projMax === 100
+					? subj.project
+					: Math.max(0, Math.min(100, Math.round((subj.project / projMax) * 100)))
+				: null;
+
+		// Si la materia tiene Laboratorio + Proyecto (ej. Electrónica 1), combinar ambos con sus pesos para el feature práctico
+		let lab_100: number | null = labOnly_100;
+		if (labOnly_100 !== null && project_100 !== null) {
+			const wLab = subj.labWeight ?? 50;
+			const wProj = subj.projectWeight ?? 50;
+			lab_100 = Math.round(((labOnly_100 * wLab + project_100 * wProj) / (wLab + wProj)) * 10) / 10;
+		} else if (labOnly_100 === null && project_100 !== null) {
+			lab_100 = project_100;
+		}
 
 		const hasP2 = p2Proj || subj.p2 !== null || subj.hasOfficialWeights;
 		const rawP2 = subj.p2 !== null ? subj.p2 : p2Val;
@@ -213,12 +231,44 @@
 				: Math.max(0, Math.min(100, Math.round((rawP2 / subj.p2Max) * 100)))
 			: null;
 
+		// Nota de proceso real: priorizar Promedio Ponderado oficial de InsWeb cuando P2 es oficial,
+		// o calcular con los pesos de cátedra (ej. Electrónica 1: 25% P1, 25% P2, 25% Lab, 25% Proyecto)
+		let effectiveProcesoOficial: number | null = null;
+		if (subj.p2 !== null && subj.procesoOficial !== null && subj.procesoOficial !== undefined) {
+			effectiveProcesoOficial = subj.procesoOficial;
+		} else if (
+			subj.p1Weight &&
+			subj.p2Weight &&
+			subj.labWeight &&
+			subj.projectWeight &&
+			p2_100 !== null &&
+			labOnly_100 !== null &&
+			project_100 !== null
+		) {
+			const totalW = subj.p1Weight + subj.p2Weight + subj.labWeight + subj.projectWeight;
+			effectiveProcesoOficial =
+				Math.round(
+					((p1_100 * subj.p1Weight +
+						p2_100 * subj.p2Weight +
+						labOnly_100 * subj.labWeight +
+						project_100 * subj.projectWeight) /
+						totalW) *
+						10
+				) / 10;
+		}
+
 		const seq = ++mlRequestSeq;
 		const timer = setTimeout(async () => {
 			mlLoading = true;
 			try {
 				if (lab_100 !== null && p2_100 !== null) {
-					const res = await getMLPrediction(subj.name, p1_100, p2_100, lab_100);
+					const res = await getMLPrediction(
+						subj.name,
+						p1_100,
+						p2_100,
+						lab_100,
+						effectiveProcesoOficial
+					);
 					if (seq === mlRequestSeq) {
 						mlPrediction = res;
 						mlSequential = null;
@@ -229,7 +279,8 @@
 						subj.name,
 						p1_100,
 						lab_100,
-						p2_100
+						p2_100,
+						effectiveProcesoOficial
 					);
 					if (seq === mlRequestSeq) {
 						mlSequential = resSeq;
