@@ -22,14 +22,18 @@
 	let loadError = $state<string | null>(null);
 	let studentData = $state<EstudianteSummary | null>(initialCached);
 	let officialSchedule = $state<OfficialScheduleResponse | null>(null);
+	let isLoadingSchedule = $state(true);
 
 	const user = $derived(authState.user);
 
 	async function loadOfficialSchedule(): Promise<void> {
+		isLoadingSchedule = true;
 		try {
 			officialSchedule = await getOfficialExamSchedule(user?.cedula);
 		} catch {
 			officialSchedule = null;
+		} finally {
+			isLoadingSchedule = false;
 		}
 	}
 
@@ -238,6 +242,7 @@
 		<div class="lg:col-span-4 flex flex-col gap-space-md">
 			<ExamCalendar
 				exams={activeExams}
+				isLoading={isLoadingSchedule}
 				isOfficialSource={hasOfficialSchedule}
 				sourceLabel={officialSchedule?.fuente ?? null}
 				periodCode={officialSchedule?.periodo ?? null}

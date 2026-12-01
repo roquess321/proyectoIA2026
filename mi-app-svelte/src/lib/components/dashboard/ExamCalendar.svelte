@@ -4,6 +4,7 @@
 
 	interface Props {
 		exams: ExamEvent[];
+		isLoading?: boolean;
 		isOfficialSource?: boolean;
 		sourceLabel?: string | null;
 		periodCode?: string | null;
@@ -11,6 +12,7 @@
 
 	let {
 		exams,
+		isLoading = false,
 		isOfficialSource = false,
 		sourceLabel = null,
 		periodCode = null
@@ -38,21 +40,30 @@
 		<p class="font-body-sm text-body-sm text-on-surface-variant">
 			Fechas de Parciales y Periodos Ordinarios de Finales según cronograma de Facultad.
 		</p>
-		<span
-			class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-code-num text-[11px] font-semibold {isOfficialSource
-				? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-				: 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}"
-			title={sourceLabel || 'data/horarios_oficiales/calendario_examenes.json'}
-		>
-			<span class="material-symbols-outlined text-xs">
-				{isOfficialSource ? 'folder_data' : 'schedule'}
+		{#if !isLoading}
+			<span
+				class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-code-num text-[11px] font-semibold {isOfficialSource
+					? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+					: 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}"
+				title={sourceLabel || 'data/horarios_oficiales/calendario_examenes.json'}
+			>
+				<span class="material-symbols-outlined text-xs">
+					{isOfficialSource ? 'folder_data' : 'schedule'}
+				</span>
+				{isOfficialSource ? 'Horario Oficial (Archivo)' : 'Referencia Simulada'}
 			</span>
-			{isOfficialSource ? 'Horario Oficial (Archivo)' : 'Referencia Simulada'}
-		</span>
+		{/if}
 	</div>
 
 	<!-- Exam Items List -->
 	<div class="mt-space-md flex flex-col gap-space-sm">
+		{#if isLoading}
+			<div class="flex flex-col gap-2 animate-pulse">
+				{#each [1, 2, 3] as _}
+					<div class="h-16 rounded-lg bg-surface-container-low border border-outline-variant/20"></div>
+				{/each}
+			</div>
+		{:else}
 		{#each exams as exam (exam.id)}
 			<div
 				class="flex items-center justify-between p-space-sm rounded-lg {exam.urgency === 'critical'
@@ -142,6 +153,7 @@
 				</div>
 			</div>
 		{/each}
+		{/if}
 	</div>
 
 	<div class="mt-space-md pt-space-sm flex items-center justify-between">
