@@ -1,7 +1,7 @@
 /**
  * Registro oficial de Mallas Curriculares FIUNA (extraídas de data/Mallas oficiales/).
  * Incluye Mallas Plan 2023: Ingeniería Mecatrónica (62), Ingeniería Civil (65),
- * Ingeniería Electromecánica (63) e Ingeniería Mecánica (66).
+ * Ingeniería Electromecánica (63), Ingeniería Mecánica (66) e Ingeniería Industrial (62).
  */
 
 import type { CurriculumCourse, SemesterCurriculumBlock } from "../types/academic-history";
@@ -394,6 +394,90 @@ const MEC_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "FEP", name: "Formulación y Evaluación de Proyectos", semester: 10, cycle: "CP", prerequisites: ["OrgEmp"], aliases: ["FORMULACION Y EVALUACION DE PROYECTOS", "FORMULACION Y GESTION DE PROYECTOS"] },
 ];
 
+const IND_2023_SUBJECTS: OfficialCurriculumSubject[] = [
+  // 1° Semestre — Cursos Básicos (6)
+  { code: "MyC", name: "Mecánica y Calor", semester: 1, cycle: "CB", prerequisites: [], aliases: ["FISICA 1", "MECANICA Y CALOR"] },
+  { code: "C1", name: "Cálculo 1", semester: 1, cycle: "CB", prerequisites: [], aliases: ["CALCULO 1"] },
+  { code: "GeoVect", name: "Geometría Vectorial", semester: 1, cycle: "CB", prerequisites: [], aliases: ["GEOMETRIA ANALITICA", "GEOMETRIA VECTORIAL", "GEOMETRIA ANALITICA Y VECTORIAL"] },
+  { code: "AM", name: "Álgebra Moderna", semester: 1, cycle: "CB", prerequisites: [], aliases: ["ALGEBRA LINEAL 1", "ALGEBRA MODERNA", "ALGEBRA 1"] },
+  { code: "GD", name: "Geometría Descriptiva", semester: 1, cycle: "CB", prerequisites: [], aliases: ["GEOMETRIA DESCRIPTIVA"] },
+  { code: "DT", name: "Dibujo Técnico", semester: 1, cycle: "CB", prerequisites: [], aliases: ["DIBUJO TECNICO"] },
+
+  // 2° Semestre — Cursos Básicos (5)
+  { code: "OyO", name: "Óptica y Ondas", semester: 2, cycle: "CB", prerequisites: ["MyC", "C1"], aliases: ["FISICA 2", "OPTICA Y ONDAS"] },
+  { code: "C2", name: "Cálculo 2", semester: 2, cycle: "CB", prerequisites: ["GeoVect", "C1"], aliases: ["CALCULO 2"] },
+  { code: "AL", name: "Álgebra Lineal", semester: 2, cycle: "CB", prerequisites: ["GeoVect", "AM"], aliases: ["ALGEBRA LINEAL 2", "ALGEBRA LINEAL"] },
+  { code: "FP", name: "Fundamentos de la Programación", semester: 2, cycle: "CB", prerequisites: ["AM"], aliases: ["COMPUTACION", "FUNDAMENTOS DE LA PROGRAMACION", "FUNDAMENTOS DE PROGRAMACION"] },
+  { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
+
+  // 3° Semestre — Cursos Básicos (6)
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD"] },
+  { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["AL", "MyC"], aliases: ["ESTATICA"] },
+  { code: "CTM", name: "Ciencia y Tecnología de los Materiales", semester: 3, cycle: "CB", prerequisites: ["Quimica"], aliases: ["CIENCIA Y TECNOLOGIA DE LOS MATERIALES", "CIENCIA Y TECNOLOGIA DE MATERIALES", "CIENCIAS Y TECNOLOGIA DE LOS MATERIALES"] },
+
+  // 4° Semestre — Cursos Básicos (5)
+  { code: "Dinamica", name: "Dinámica", semester: 4, cycle: "CB", prerequisites: ["ED", "Estatica"], aliases: ["DINAMICA"] },
+  { code: "MN", name: "Métodos Numéricos", semester: 4, cycle: "CB", prerequisites: ["FP", "ED"], aliases: ["METODOS NUMERICOS", "CALCULO NUMERICO"] },
+  { code: "Estadistica", name: "Estadística", semester: 4, cycle: "CB", prerequisites: ["FP", "Proba"], aliases: ["ESTADISTICA"] },
+  { code: "MM", name: "Mecánica de Materiales", semester: 4, cycle: "CB", prerequisites: ["ED", "Estatica"], aliases: ["MECANICA DE MATERIALES", "MECANICA DE MATERIALES 1"] },
+  { code: "IO1", name: "Investigación de Operaciones 1", semester: 4, cycle: "CB", prerequisites: ["Proba"], aliases: ["INVESTIGACION DE OPERACIONES 1"] },
+
+  // 5° Semestre — Cursos Profesionales (7)
+  { code: "Termo", name: "Termodinámica", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["TERMODINAMICA"] },
+  { code: "Electro", name: "Electrotecnia", semester: 5, cycle: "CP", prerequisites: ["EyM"], aliases: ["ELECTROTECNIA"] },
+  { code: "MF", name: "Mecánica de Fluidos", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["MECANICA DE FLUIDOS"] },
+  { code: "TM", name: "Tecnología Mecánica", semester: 5, cycle: "CP", prerequisites: ["MM"], aliases: ["TECNOLOGIA MECANICA"] },
+  { code: "IO2", name: "Investigación de Operaciones 2", semester: 5, cycle: "CP", prerequisites: ["IO1", "MN"], aliases: ["INVESTIGACION DE OPERACIONES 2"] },
+  { code: "DSM", name: "Diseño de Sistemas de Manufactura", semester: 5, cycle: "CP", prerequisites: ["IO1"], aliases: ["DISENO DE SISTEMAS DE MANUFACTURA", "DISENO DE SIST DE MANUFACTURA"] },
+  { code: "Econ", name: "Economía", semester: 5, cycle: "CP", prerequisites: ["Estadistica"], aliases: ["ECONOMIA"] },
+
+  // 6° Semestre — Cursos Profesionales (7)
+  { code: "Termotec", name: "Termotecnia", semester: 6, cycle: "CP", prerequisites: ["MF", "Termo"], aliases: ["TERMOTECNIA"] },
+  { code: "DII1", name: "Diseño de Instalaciones Industriales 1", semester: 6, cycle: "CP", prerequisites: ["TM", "Electro"], aliases: ["DISENO DE INST INDUSTRIALES 1", "DISENO DE INSTALACIONES INDUSTRIALES 1", "DISENO DE INSTALACIONES PARA INDUSTRIAS 1"] },
+  { code: "ContFin", name: "Contabilidad Financiera", semester: 6, cycle: "CP", prerequisites: ["Estadistica"], aliases: ["CONTABILIDAD FINANCIERA"] },
+  { code: "Leg", name: "Legislación", semester: 6, cycle: "CP", prerequisites: [], ruleNote: "Regular 5to", aliases: ["LEGISLACION"] },
+  { code: "IO3", name: "Investigación de Operaciones 3", semester: 6, cycle: "CP", prerequisites: ["IO2"], aliases: ["INVESTIGACION DE OPERACIONES 3"] },
+  { code: "SGC", name: "Sistemas de Gestión de Calidad", semester: 6, cycle: "CP", prerequisites: ["DSM"], aliases: ["SIST DE GESTION DE CALIDAD", "SISTEMAS DE GESTION DE CALIDAD", "SISTEMA DE GESTION DE LA CALIDAD"] },
+  { code: "GestEmp", name: "Gestión Empresarial", semester: 6, cycle: "CP", prerequisites: ["Econ"], aliases: ["GESTION EMPRESARIAL"] },
+
+  // 7° Semestre — Cursos Profesionales (7)
+  { code: "OI", name: "Operaciones Industriales", semester: 7, cycle: "CP", prerequisites: ["Termotec"], aliases: ["OPERACIONES INDUSTRIALES"] },
+  { code: "DII2", name: "Diseño de Instalaciones Industriales 2", semester: 7, cycle: "CP", prerequisites: ["DII1"], aliases: ["DISENO DE INST INDUSTRIALES 2", "DISENO DE INSTALACIONES INDUSTRIALES 2", "DISENO DE INSTALACIONES PARA INDUSTRIAS 2"] },
+  { code: "CostInd", name: "Costos Industriales", semester: 7, cycle: "CP", prerequisites: ["ContFin"], aliases: ["COSTOS INDUSTRIALES"] },
+  { code: "SegTrab", name: "Seguridad en el Trabajo e Higiene Industrial", semester: 7, cycle: "CP", prerequisites: ["Leg"], aliases: ["SEGURIDAD EN EL TRAB Y HIGIENE IND", "SEGURIDAD EN EL TRABAJO E HIGIENE INDUSTRIAL", "SEGURIDAD EN EL TRABAJO E HIGIENE INDUSTRIA"] },
+  { code: "IAI", name: "Informática Aplicada a la Industria", semester: 7, cycle: "CP", prerequisites: ["IO3"], aliases: ["INFORMATICA APLIC A LA INDUSTRIA", "INFORMATICA APLICADA A LA INDUSTRIA"] },
+  { code: "PCP", name: "Planificación y Control de Producción", semester: 7, cycle: "CP", prerequisites: ["SGC"], aliases: ["PLANIFICACION Y CONTROL DE PROD", "PLANIFICACION Y CONTROL DE PRODUCCION", "PLANIFICACION Y CONTROL DE LA PRODUCCION"] },
+  { code: "Comerc", name: "Comercialización", semester: 7, cycle: "CP", prerequisites: ["GestEmp"], aliases: ["COMERCIALIZACION"] },
+
+  // 8° Semestre — Cursos Profesionales (6)
+  { code: "PI", name: "Procesos Industriales", semester: 8, cycle: "CP", prerequisites: ["OI"], aliases: ["PROCESOS INDUSTRIALES"] },
+  { code: "LCS", name: "Logística y Cadena de Suministros", semester: 8, cycle: "CP", prerequisites: ["Comerc"], aliases: ["LOGIST Y CADENA DE SUMINISTROS", "LOGISTICA Y CADENA DE SUMINISTROS", "LOGISTICA Y CADENA DE SUMINISTRO"] },
+  { code: "IngEco", name: "Ingeniería Económica", semester: 8, cycle: "CP", prerequisites: ["CostInd"], aliases: ["INGENIERIA ECONOMICA"] },
+  { code: "GAyDS", name: "Gestión Ambiental y Desarrollo Sostenible", semester: 8, cycle: "CP", prerequisites: ["SegTrab"], aliases: ["GESTION AMBIENTAL Y DESARROLLO SOST", "GESTION AMBIENTAL Y DESARROLLO SOSTENIBLE"] },
+  { code: "TecInf", name: "Tecnología de la Información", semester: 8, cycle: "CP", prerequisites: ["IAI"], aliases: ["TECNOLOGIA DE LA INFORMACION"] },
+  { code: "GPyS", name: "Gestión de la Producción y los Servicios", semester: 8, cycle: "CP", prerequisites: ["PCP"], aliases: ["GESTION DE LA PRODUCCION Y LOS SERVICIOS"] },
+
+  // 9° Semestre — Cursos Profesionales (7)
+  { code: "IyA", name: "Instrumentación y Automatización", semester: 9, cycle: "CP", prerequisites: ["PI"], aliases: ["INSTRUMENTACION Y AUTOMATIZACION"] },
+  { code: "PyDE", name: "Planificación y Dirección Estratégica", semester: 9, cycle: "CP", prerequisites: ["LCS"], aliases: ["PLANIF Y DIRECCION ESTRATEGICA", "PLANIFICACION Y DIRECCION ESTRATEGICA"] },
+  { code: "EyEP", name: "Elaboración y Evaluación de Proyectos", semester: 9, cycle: "CP", prerequisites: ["IngEco", "GAyDS"], aliases: ["ELAB Y EVALUACION DE PROYECTOS", "ELABORACION Y EVALUACION DE PROYECTOS"] },
+  { code: "OPT1", name: "Optativa 1", semester: 9, cycle: "CP", prerequisites: [], ruleNote: "Según Asignatura", aliases: ["OPTATIVA 1"] },
+  { code: "ADTD", name: "Análisis de Datos en Toma de Decisión", semester: 9, cycle: "CP", prerequisites: ["TecInf"], aliases: ["ANALISIS DE DAT EN TOMA DE DECISION", "ANALISIS DE DATOS EN TOMA DE DECISION"] },
+  { code: "GTH", name: "Gestión del Talento Humano", semester: 9, cycle: "CP", prerequisites: ["GPyS"], aliases: ["GESTION DEL TALENTO HUMANO"] },
+  { code: "PTFG", name: "Proyecto TFG", semester: 9, cycle: "CP", prerequisites: [], ruleNote: "Regular 9no", aliases: ["PROYECTO TFG", "PROYECTO DE TFG"] },
+
+  // 10° Semestre — Cursos Profesionales (6)
+  { code: "SSP", name: "Simulación de Sistemas Productivos", semester: 10, cycle: "CP", prerequisites: ["ADTD"], aliases: ["SIMULACRO DE SIST PRODUCTIVOS", "SIMULACION DE SISTEMAS PRODUCTIVOS", "SIMULACION DE SIST PRODUCTIVOS"] },
+  { code: "GIyE", name: "Gestión de la Innovación y Emprendedurismo", semester: 10, cycle: "CP", prerequisites: ["PyDE"], aliases: ["GESTION DE LA INNOV Y EMPRENDEDURISMO", "GESTION DE LA INNOVACION Y EMPRENDEDURISMO"] },
+  { code: "GestProy", name: "Gestión de Proyectos", semester: 10, cycle: "CP", prerequisites: ["EyEP"], aliases: ["GESTION DE PROYECTOS"] },
+  { code: "OPT2", name: "Optativa 2", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Según Asignatura", aliases: ["OPTATIVA 2"] },
+  { code: "OPT3", name: "Optativa 3", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Según Asignatura", aliases: ["OPTATIVA 3"] },
+  { code: "OPT4", name: "Optativa 4", semester: 10, cycle: "CP", prerequisites: [], ruleNote: "Según Asignatura", aliases: ["OPTATIVA 4"] },
+];
+
 export const OFFICIAL_CURRICULA: ReadonlyArray<OfficialCurriculum> = [
   {
     careerKey: "MCT_2023",
@@ -426,6 +510,14 @@ export const OFFICIAL_CURRICULA: ReadonlyArray<OfficialCurriculum> = [
     keywords: ["INGENIERIA MECANICA", "MECANICA", "MEC"],
     totalSubjects: MEC_2023_SUBJECTS.length,
     subjects: MEC_2023_SUBJECTS,
+  },
+  {
+    careerKey: "IND_2023",
+    careerName: "Ingeniería Industrial",
+    plan: "Malla 2023",
+    keywords: ["INDUSTRIAL", "IND"],
+    totalSubjects: IND_2023_SUBJECTS.length,
+    subjects: IND_2023_SUBJECTS,
   },
 ];
 

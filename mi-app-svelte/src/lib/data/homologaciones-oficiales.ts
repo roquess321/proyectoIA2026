@@ -83,6 +83,13 @@ export const PLAN_2013_SIGNATURE_SUBJECTS: ReadonlyArray<string> = [
   "MATERIALES 1",
   "MATERIALES 2",
   "MECANICA DE MATERIALES 1",
+  "ELECTROTECNIA 1",
+  "ELECTROTECNIA 2",
+  "SISTEMA AMBIENTAL",
+  "SISTEMA DE CALIDAD",
+  "PROCESOS INDUSTRIALES 1",
+  "SISTEMA DE PLANIFICACION ESTRATEGICA",
+  "ADMINISTRACION DE RR HH",
 ];
 
 /**
@@ -436,5 +443,84 @@ export const OFFICIAL_HOMOLOGATIONS_BY_CAREER: Readonly<
     { fromOld: ["Gestión de Calidad y del Medio Ambiente"], toNewCodes: ["GCMA"] },
     { fromOld: ["Gestión de la Calidad y Medio Ambiente"], toNewCodes: ["GCMA"] },
     { fromOld: ["Seguridad en el Trabajo"], toNewCodes: ["SegTrab"] },
+  ],
+
+  // =========================================================================
+  // INGENIERÍA INDUSTRIAL (Equivalencia de Asignaturas de Ingeniería Industrial.pdf)
+  // =========================================================================
+  IND_2023: [
+    // 1° Semestre
+    { fromOld: ["Física 1"], toNewCodes: ["MyC"] },
+    { fromOld: ["Cálculo 1"], toNewCodes: ["C1"] },
+    { fromOld: ["Geometría Analítica"], toNewCodes: ["GeoVect"] },
+    { fromOld: ["Álgebra Lineal 1"], toNewCodes: ["AM"] },
+    { fromOld: ["Dibujo Técnico"], toNewCodes: ["DT"] },
+    { fromOld: ["Geometría Descriptiva"], toNewCodes: ["GD"] },
+
+    // 2° Semestre
+    { fromOld: ["Física 2"], toNewCodes: ["OyO"] },
+    { fromOld: ["Cálculo 2"], toNewCodes: ["C2", "AV"], requiresPlan2013: true },
+    { fromOld: ["Química General"], toNewCodes: ["Quimica"] },
+    { fromOld: ["Álgebra Lineal 2"], toNewCodes: ["AL"] },
+    { fromOld: ["Computación"], toNewCodes: ["FP"] },
+
+    // 3° Semestre
+    { fromOld: ["Cálculo 3"], toNewCodes: ["ED"] },
+    { fromOld: ["Probabilidad y Estadística"], toNewCodes: ["Proba", "Estadistica"] },
+    { fromOld: ["Estática"], toNewCodes: ["Estatica"] },
+    { fromOld: ["Ciencia y Tecnología de Materiales"], toNewCodes: ["CTM"] },
+    { fromOld: ["Ciencia y Tecnología de los Materiales"], toNewCodes: ["CTM"] },
+    // Física 3 -> ----
+
+    // 4° Semestre
+    { fromOld: ["Dinámica"], toNewCodes: ["Dinamica"] },
+    { fromOld: ["Mecánica de Materiales 1"], toNewCodes: ["MM"] },
+    { fromOld: ["Cálculo 4"], toNewCodes: ["MN"] },
+    { fromOld: ["Física 4"], toNewCodes: ["EyM"] },
+    // Ciencias Sociales -> ----
+
+    // 5° Semestre
+    { fromOld: ["Electrotecnia 1", "Electrotecnia 2"], toNewCodes: ["Electro"] },
+    { fromOld: ["Mecánica de Fluidos"], toNewCodes: ["MF"] },
+    { fromOld: ["Tecnología Mecánica"], toNewCodes: ["TM"] },
+    { fromOld: ["Investigación de Operaciones 1"], toNewCodes: ["IO1"] },
+    { fromOld: ["Diseño de Sistemas de Manufactura"], toNewCodes: ["DSM"] },
+    { fromOld: ["Economía"], toNewCodes: ["Econ"] },
+    { fromOld: ["Termodinámica"], toNewCodes: ["Termo"] },
+
+    // 6° Semestre
+    { fromOld: ["Termotecnia"], toNewCodes: ["Termotec"] },
+    { fromOld: ["Investigación de Operaciones 2"], toNewCodes: ["IO2"] },
+    { fromOld: ["Legislación"], toNewCodes: ["Leg"] },
+    { fromOld: ["Diseño de Instalaciones para Industrias 1"], toNewCodes: ["DII1"] },
+    { fromOld: ["Contabilidad y Finanzas"], toNewCodes: ["ContFin"] },
+
+    // 7° Semestre
+    { fromOld: ["Operaciones Industriales"], toNewCodes: ["OI"] },
+    { fromOld: ["Diseño de Instalaciones para Industrias 2"], toNewCodes: ["DII2"] },
+    { fromOld: ["Planificación y Control de la Producción"], toNewCodes: ["PCP"] },
+    { fromOld: ["Gestión Empresarial"], toNewCodes: ["GestEmp"] },
+    { fromOld: ["Sistema Ambiental"], toNewCodes: ["GAyDS"] },
+    { fromOld: ["Investigación de Operaciones 3"], toNewCodes: ["IO3"] },
+
+    // 8° Semestre
+    { fromOld: ["Procesos Industriales 1"], toNewCodes: ["PI"] },
+    { fromOld: ["Sistema de Planificación Estratégica"], toNewCodes: ["PyDE"] },
+    { fromOld: ["Sistema de Calidad"], toNewCodes: ["SGC"] },
+    { fromOld: ["Tecnología de la Información"], toNewCodes: ["TecInf"] },
+    { fromOld: ["Seguridad en el Trabajo"], toNewCodes: ["SegTrab"] },
+    { fromOld: ["Ingeniería Económica"], toNewCodes: ["IngEco"] },
+
+    // 9° Semestre
+    { fromOld: ["Instrumentación y Automatización"], toNewCodes: ["IyA"] },
+    { fromOld: ["Informática"], toNewCodes: ["IAI"] },
+    { fromOld: ["Comercialización"], toNewCodes: ["Comerc"] },
+    { fromOld: ["Introducción a la Investigación"], toNewCodes: ["PTFG"] },
+    { fromOld: ["Costos Industriales"], toNewCodes: ["CostInd"] },
+
+    // 10° Semestre
+    { fromOld: ["Administración de RR.HH."], toNewCodes: ["GTH"] },
+    { fromOld: ["Logística"], toNewCodes: ["LCS"] },
+    { fromOld: ["Formulación y Evaluación de Proyectos"], toNewCodes: ["EyEP"] },
   ],
 };

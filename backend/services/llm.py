@@ -25,7 +25,7 @@ REGLAMENTO Y ÁBACO VIGENTE FIUNA (SOLO ESCALA 0–100%, NO USAR SISTEMA ANTIGUO
   * Ciclo Profesional (CP): 81–90% -> Nota 4, 91–100% -> Nota 5.
 
 MÓDULOS ACTUALIZADOS DE LA PLATAFORMA COPILOTO FIUNA:
-- Mallas Oficiales Plan 2023 cargadas con tablas oficiales de homologación Plan 2013 → 2023: Ingeniería Mecatrónica (62 materias), Ingeniería Civil (65 materias), Ingeniería Electromecánica (63 materias) e Ingeniería Mecánica (66 materias).
+- Mallas Oficiales Plan 2023 cargadas con tablas oficiales de homologación Plan 2013 → 2023: Ingeniería Mecatrónica (62 materias), Ingeniería Civil (65 materias), Ingeniería Electromecánica (63 materias), Ingeniería Mecánica (66 materias) e Ingeniería Industrial (62 materias).
 - Malla Dinámica (/malla-dinamica): simulación interactiva de avance correlativo (bloqueando automáticamente las materias aprobadas y homologadas desde InsWeb), cálculo de permanencia reglamentaria (10 años + prórroga), visualizador de Horario semanal (Semestre en Curso + Próximo Semestre conectado a la malla) y calculadora interactiva del Ábaco Vigente (%).
 - Simulador Predictivo (/agente-ia-pronosticos): bloquea automáticamente el deslizador del 2do Parcial cuando ya existe nota oficial en InsWeb y calcula escenarios exactos del Ábaco Vigente.
 
