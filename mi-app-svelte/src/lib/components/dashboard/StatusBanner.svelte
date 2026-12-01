@@ -11,9 +11,6 @@
 
 	let { profile, onSimulate }: Props = $props();
 
-	let isDownloading = $state(false);
-	let downloadSuccess = $state(false);
-
 	let displayName = $derived(
 		authState.isLoggedIn && authState.user
 			? authState.user.nombre
@@ -37,20 +34,6 @@
 			? (authState.user.isSynced ? "InsWeb Conectado" : "Activo")
 			: "Modo Invitado"
 	);
-
-	function handleDownload() {
-		if (isDownloading) return;
-		isDownloading = true;
-		downloadSuccess = false;
-
-		setTimeout(() => {
-			isDownloading = false;
-			downloadSuccess = true;
-			setTimeout(() => {
-				downloadSuccess = false;
-			}, 3000);
-		}, 1200);
-	}
 </script>
 
 <div
@@ -159,29 +142,6 @@
 				>
 				Simulador Predictivo IA
 			</button>
-
-			<button
-				type="button"
-				class="relative flex items-center justify-center p-2.5 sm:p-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
-				title="Descargar Constancia Académica"
-				onclick={handleDownload}
-			>
-				<span
-					class="material-symbols-outlined text-xl {isDownloading
-						? 'animate-bounce'
-						: ''}"
-				>
-					{downloadSuccess ? "check_circle" : "file_download"}
-				</span>
-			</button>
-
-			{#if downloadSuccess}
-				<span
-					class="text-xs text-emerald-700 bg-emerald-100 px-2 py-1 rounded font-medium animate-fade-in"
-				>
-					Constancia generada
-				</span>
-			{/if}
 		</div>
 	</div>
 </div>
