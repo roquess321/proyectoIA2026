@@ -99,10 +99,6 @@
 					>
 						Simulador Académico FIUNA
 					</span>
-					<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span>
-					<span class="font-code-num text-code-num text-outline">
-						Reglamento Académico Art. 47
-					</span>
 				</div>
 				<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
 					Pronóstico Cuantitativo de Habilitación &amp; Rendimiento
