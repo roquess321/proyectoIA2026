@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { academicState } from '../../academic-state.svelte';
 	import { authState } from '../../auth-state.svelte';
 	import {
@@ -1015,17 +1016,17 @@
 					</div>
 
 					<div class="flex items-center gap-2 flex-wrap">
-						{#if user?.cedula}
-							<button
-								type="button"
-								disabled={isLoadingStudent}
-								onclick={() => (studentData ? applyInswebApproved(studentData) : loadFromInsweb())}
-								class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-60"
-							>
-								<span class="material-symbols-outlined text-sm {isLoadingStudent ? 'animate-spin' : ''}">sync</span>
-								<span>Cargar desde InsWeb</span>
-							</button>
-						{/if}
+						<button
+							type="button"
+							onclick={() => {
+								academicState.activeNav = 'acceso-insweb';
+								goto('/');
+							}}
+							class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+						>
+							<span class="material-symbols-outlined text-sm">sync</span>
+							<span>Cargar desde InsWeb</span>
+						</button>
 						<button
 							type="button"
 							onclick={clearSimulation}
