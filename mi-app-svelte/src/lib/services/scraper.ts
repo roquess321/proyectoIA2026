@@ -1,4 +1,5 @@
 import { getApiBase } from "./api-base";
+import bundledClassSchedule2027_1 from "../data/horarios-clases-2027_1.json";
 
 export interface ScraperSyncRequest {
   cedula: string;
@@ -287,8 +288,58 @@ export interface OfficialClassScheduleResponse {
   clases: OfficialClassBlock[];
 }
 
+function normalizeCareerTokens(text: string): Set<string> {
+  const stop = new Set(["INGENIERIA", "ING", "PLAN", "MALLA", "EN", "DE", "Y", "LA", "EL", "2013", "2023"]);
+  const clean = text
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Z0-9]+/g, " ")
+    .trim();
+  return new Set(clean.split(" ").filter((t) => t.length > 1 && !stop.has(t)));
+}
+
+function buildBundledClassScheduleFallback(
+  carrera?: string | null,
+): OfficialClassScheduleResponse {
+  const raw = bundledClassSchedule2027_1 as {
+    periodo: string;
+    fuente: string;
+    archivo_pdf: string;
+    clases: OfficialClassBlock[];
+  };
+  const targetTokens = carrera ? normalizeCareerTokens(carrera) : new Set<string>();
+  const filtered =
+    targetTokens.size === 0
+      ? raw.clases
+      : raw.clases.filter((blk) => {
+          const blkNorm = (blk.carrera || "")
+            .toUpperCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+          if (blkNorm.includes("BASICO")) return true;
+          const blkTokens = normalizeCareerTokens(blk.carrera || "");
+          for (const t of targetTokens) {
+            if (blkTokens.has(t)) return true;
+          }
+          return false;
+        });
+
+  return {
+    source: "bundled-fallback",
+    periodo: raw.periodo,
+    fuente: raw.fuente,
+    archivo: raw.archivo_pdf,
+    periodos_disponibles: [raw.periodo],
+    total_clases: filtered.length,
+    clases: filtered,
+  };
+}
+
 /**
  * Obtiene los horarios oficiales de clases del próximo semestre desde data/Horarios de clases/<periodo>/.
+ * Si el backend aún no expone el endpoint o hay una caída temporal, utiliza la resolución oficial
+ * empaquetada localmente (`2027-1`) para evitar errores de conexión en la pestaña Horarios.
  */
 export async function getOfficialClassSchedule(
   carrera?: string | null,
@@ -307,9 +358,21 @@ export async function getOfficialClassSchedule(
     ? `${apiBase}/api/horarios/clases?${query}`
     : `${apiBase}/api/horarios/clases`;
 
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Error al consultar horarios oficiales de clases (${res.status})`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (res.ok) {
+      const data = (await res.json()) as OfficialClassScheduleResponse;
+      if (Array.isArray(data.clases) && data.clases.length > 0) {
+        return data;
+      }
+    }
+  } catch {
+    // Fallback transparente a la resolución oficial empaquetada
+  } finally {
+    clearTimeout(timer);
   }
-  return (await res.json()) as OfficialClassScheduleResponse;
+
+  return buildBundledClassScheduleFallback(carrera);
 }

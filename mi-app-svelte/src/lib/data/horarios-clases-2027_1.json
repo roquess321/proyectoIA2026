@@ -1,0 +1,5258 @@
+{
+  "periodo": "2027-1",
+  "fuente": "Resolución CD Nº 1635/2026/006 — Horarios de Clases 1ºC 2027 (Sede San Lorenzo)",
+  "archivo_pdf": "1635_2026_006__Horario_de_Clases_SL_1ºC_2027.pdf",
+  "total_clases": 525,
+  "clases": [
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "CALCULO 2",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "18:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:30",
+      "fin": "18:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "12:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "A",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "10:30",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "CALCULO 2",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "08:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "08:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "B",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "10:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "CALCULO 2",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "JACIONAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "11:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "C",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "18:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:30",
+      "fin": "18:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "CALCULO 2",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "10:30",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "D",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "CALCULO 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "CALCULO 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "10:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "11:30",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "E",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "10:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "F",
+      "asignatura": "OPTICA Y ONDAS",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "12:00",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "G",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "G",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "G",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "G",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "H",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "H",
+      "asignatura": "FUNDAMENTOS DE PROGRAMACION",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "H",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "H",
+      "asignatura": "ALGEBRA LINEAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "07:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "MCT",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "08:00",
+      "fin": "08:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "08:30",
+      "fin": "08:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "MCT",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "09:00",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "MCT",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "10:00",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "QUIMICA GENERAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "10:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "2",
+      "seccion": "ECA",
+      "asignatura": "MCT",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "11:00",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Martes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "DINAMICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "12:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "A",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Laboratorio",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "09:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Laboratorio",
+      "dia": "Miércoles",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "DINAMICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "12:30",
+      "fin": "13:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "13:30",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "14:30",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "B",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "08:00",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "09:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "12:00",
+      "fin": "13:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "C",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Laboratorio",
+      "dia": "Sábado",
+      "inicio": "14:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "12:30",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "DINAMICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "12:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "09:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "13:30",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:30",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "D",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Laboratorio",
+      "dia": "Sábado",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Miércoles",
+      "inicio": "10:30",
+      "fin": "12:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "ESTADISTICA",
+      "tipo": "Laboratorio",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "DINAMICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "10:00",
+      "fin": "12:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "13:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "E",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "08:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "DINAMICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "12:30",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "DINAMICA",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "14:30",
+      "fin": "17:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "12:30",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "08:00",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "F",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "08:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "09:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "08:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "08:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Viernes",
+      "inicio": "10:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "08:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "G",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "10:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "H",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "07:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "H",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "13:00",
+      "fin": "13:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "H",
+      "asignatura": "MECANICA DE MATERIALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "H",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "H",
+      "asignatura": "METODOS NUMERICOS",
+      "tipo": "Laboratorio",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "17:00",
+      "fin": "17:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "INTRODUCCIONA LA HIDRAULICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "12:30",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "17:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "INTRODUCCIONA LA HIDRAULICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "13:00",
+      "fin": "13:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "INTRODUCCIONA LA HIDRAULICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "INTRODUCCIONA LA HIDRAULICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "11:00",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "CIV",
+      "asignatura": "ANALISIS ESTRUCTURA L 1",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "09:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:00",
+      "fin": "08:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-A",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:30",
+      "fin": "08:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "09:00",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-A",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "09:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-A",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "10:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "11:00",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-B",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:30",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-B",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:30",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-B",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "15:30",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "CALCULO AVANZADO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ELE",
+      "asignatura": "MEC-ECA-B",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "16:30",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "ANALISIS DE CIRCUITOS 1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "ANALISIS DE CIRCUITOS 1",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "PROGRAMACION ORIENTADAA OBJETOS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "PROGRAMACION ORIENTADAA OBJETOS",
+      "tipo": "Laboratorio",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "NAC",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "ONA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "ANALISIS DE CIRCUITOS 1",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "08:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "ECA",
+      "asignatura": "ANALISIS DE CIRCUITOS 1",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "09:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "TEORIA DE CIRCUITOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "08:00",
+      "fin": "08:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPO B",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "08:30",
+      "fin": "08:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "TEORIA DE CIRCUITOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "09:00",
+      "fin": "09:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPO B",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "09:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "TEORIA DE CIRCUITOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "10:00",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPOA",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "10:30",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "TEORIA DE CIRCUITOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "11:00",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPOA",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "11:30",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "PROGRAMACION ORIENTADAA OBJETOS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "11:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "13:00",
+      "fin": "13:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPOA",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "13:30",
+      "fin": "14:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPOA",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "14:30",
+      "fin": "15:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "15:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPO B",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "15:30",
+      "fin": "16:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "A/GRUPO B",
+      "tipo": "Laboratorio",
+      "dia": "Jueves",
+      "inicio": "16:30",
+      "fin": "17:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "18:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "TEORIA DE CIRCUITOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "13:30",
+      "fin": "17:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE ELECTRONICA ANALOGICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "18:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "ACITEO/MCT-A",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "19:00",
+      "fin": "19:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "MCT",
+      "asignatura": "FUNDAMENTOSDE",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "19:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "IND",
+      "asignatura": "INVESTIGACIONDEOPERACIONES1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "IND",
+      "asignatura": "INVESTIGACIONDEOPERACIONES1",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "15:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "FOTOGRAME TRIA 1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "08:30",
+      "fin": "11:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "GEOLOGIA DEL PARAGUAY",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "14:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "GEOLOGIA DEL PARAGUAY",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "15:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "FOTOGRAME TRIA 1",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "10:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "GEOFISICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "GEOFISICA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "17:00",
+      "fin": "18:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "TOPOGRAFIA1",
+      "tipo": "Laboratorio",
+      "dia": "Viernes",
+      "inicio": "07:30",
+      "fin": "09:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "TOPOGRAFIA1",
+      "tipo": "Laboratorio",
+      "dia": "Viernes",
+      "inicio": "09:30",
+      "fin": "10:29"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "TOPOGRAFIA1",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "16:59"
+    },
+    {
+      "carrera": "CURSOS BASICOS",
+      "semestre": "4",
+      "seccion": "GYA",
+      "asignatura": "TOPOGRAFIA1",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "17:00",
+      "fin": "18:29"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "HIDRAULICA DE CANALES",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "HIDRAULICA DE CANALES",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ESTRUCTURAS DE MADERA Y METAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ESTRUCTURAS DE MADERA Y METAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GEOTECNIA APLICADA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GEOTECNIA APLICADA",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HORMIGON",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HORMIGON",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "CONSTRUCCIONES 1",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ANALISIS ESTRUCTURAL 3",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ANALISIS ESTRUCTURAL 3",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "17:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "GEOTECNIA APLICADA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "GEOTECNIA APLICADA",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "ESTRUCTURAS DE MADERA Y METAL",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "CONSTRUCCIONES 1",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "TECNOLOGIA DEL HORMIGON",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "TECNOLOGIA DEL HORMIGON",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "ESTRUCTURAS DE MADERA Y METAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "HIDRAULICA DE CANALES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "HIDRAULICA DE CANALES",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "HORMIGON ARMADO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "HORMIGON ARMADO 2",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "OBRAS HIDRAULICAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "OBRAS HIDRAULICAS",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES HIDROSANITARIAS Y PCI",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "VIASDE COMUNICACION 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "VIASDE COMUNICACION 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INFRAESTRUCTURA SANITARIA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INFRAESTRUCTURA SANITARIA",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "OBRAS HIDRAULICAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "OBRAS HIDRAULICAS",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "HORMIGON ARMADO 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "HORMIGON ARMADO 2",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "INSTALACIONES HIDROSANITARIAS Y PCI",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "12:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "VIASDE COMUNICACION 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "VIASDE COMUNICACION 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "INFRAESTRUCTURA SANITARIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "INFRAESTRUCTURA SANITARIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "CONSTRUCCIONES 3",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "17:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "OBRAS FLUVIALES",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PUENTES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PUENTES",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PUERTOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "19:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "CONSTRUCCIONES 3",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "17:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "OBRAS FLUVIALES",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "PUENTES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "PUENTES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "PUERTOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "19:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DISENO ESTRUCTURAL DE PAVIMENTOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DISENO ESTRUCTURAL DE PAVIMENTOS",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "LABORATORIO VIAL",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "10:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "LABORATORIO VIAL",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "12:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INGENIERIA DEL TRAFICO",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INGENIERIA DEL TRAFICO",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "AERODINAMICA DE LAS CONSTRUCCIONES",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "AERODINAMICA DE LAS CONSTRUCCIONES",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "PATOLOGIAY TERAPIA DE LAS CONSTRUCCIONE S",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "09:50"
+    },
+    {
+      "carrera": "INGENIERIA CIVIL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "PATOLOGIAY TERAPIA DE LAS CONSTRUCCIONE S",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TERMOTECNIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE GESTION DE LA CALIDAD",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE GESTION DE LA CALIDAD",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GESTION EMPRESARIAL",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "DISENODE INSTALACIONES INDUSTRIALES 1",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "DISENODE INSTALACIONES INDUSTRIALES 1",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "INVESTIGACION DE OPERACIONES3",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "12:00"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE LA CALIDAD",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROCESOS INDUSTRIALES",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE PLANIFICACION ESTRATEGICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE PLANIFICACION ESTRATEGICA",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMA DE LA CALIDAD",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DE LA INFORMACION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DE LA INFORMACION",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROCESOS INDUSTRIALES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ACIONA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INGENIERIA ECONOMICA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "14:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GESTION DE LA PRODUCCIONY LOS SERVICIOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GESTION AMBIENTAL Y DESARROLLO SOSTENIBLE",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "LOGISTICA Y CADENA DE SUMINISTROS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "ADMINISTRACION DE RRHH",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "FORMULACION YEVALUACION DEPROYECTOS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "LOGISTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "GESTION DE PROYECTOS/ LEAN PRODUCTION",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SIMULACION DE SISTEMAS PRODUCTIVOS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCIONA LA INGENIERIA DE PROTECCION CONTRA INCENDIOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "FINANZAS CORPORATIVAS YRIESGO FINANCIERO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA INDUSTRIAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "ANALISISDE NEGOCIOS",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "12:00"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MAQUINAS ELECTRICAS1",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "CIRCUITOS ELECTRICOS 2",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA MECANICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TRANSFERENCIA DE CALOR",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "CIRCUITOS ELECTRICOS 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "11:00",
+      "fin": "12:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA BASICA INDUSTRIAL",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA MECANICA",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA BASICA INDUSTRIAL",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TRANSFERENCIA DE CALOR",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MAQUINAS ELECTRICAS1",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "MAQUINAS TERMICAS 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TRANSMISION DE ENERGIA ELECTRICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "AUTOMATIZACIONY CONTROL INDUSTRIAL",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "AUTOMATIZACIONY CONTROL INDUSTRIAL",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TRANSMISION DE ENERGIA ELECTRICA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SUBESTACIONES ELECTRICAS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SUBESTACIONES ELECTRICAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "MAQUINAS TERMICAS 2",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CENTRALES ELECTRICAS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "NCENTRALES STRICAS EEE",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "9",
+      "seccion": "A",
+      "asignatura": "ECONOMIAY EVALUACION DE PROYECTOS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "9",
+      "seccion": "A",
+      "asignatura": "ECONOMIAY EVALUACION DE PROYECTOS",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "12:00",
+      "fin": "13:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "9",
+      "seccion": "A",
+      "asignatura": "AIRE ACONDICIONADO Y REFRIGERACION",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "9",
+      "seccion": "A",
+      "asignatura": "AIRE ACONDICIONADO Y REFRIGERACION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL AUTOMATICO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS ESPECIALES",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS ESPECIALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "ENERGIA SOLAR Y BIOMASA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "EFICIENCIA ENERGETICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "EFICIENCIA ENERGETICA",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "ENERGIA SOLAR Y BIOMASA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "MECANICA DE FLUIDOS AVANZADA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "09:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "MECANICA DE FLUIDOS AVANZADA",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA INSPECCION DE SOLDADURA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA INSPECCION DE SOLDADURA",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA PROGRAMACION EN CNC",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA PROGRAMACION EN CNC",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "RECUBRIMIENTO METALICO PARA GALVANIZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "RECUBRIMIENTO METALICO PARA GALVANIZADO",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HIDROGENO",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HIDROGENO",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DIBUJO MECANICO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "COMBUSTION",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DIBUJO MECANICO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "COMBUSTION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2/LABORATORIO",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ANALISIS DE SISTEMAS/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ANALISIS DE SISTEMAS/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION AL EMPRENDEDURISMO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ANALISIS DE SISTEMAS/ LABORATORIO",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MICROCONTROLADORES YSISTEMASEMBEBIDOS/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MICROCONTROLADORES YSISTEMASEMBEBIDOS/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "17:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL DIGITAL/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMASDE CONTROL DIGITAL/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CALIDAD DE RED YEFICIENCIA ENERGETICA/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA INDUSTRIAL/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CONVERSION ELECTRONICA DE LA ENERGIA/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES 2/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CALIDAD DERED YEFICIENCIA ENERGETICA/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ACCIONAMIENTOS ELECTRICOS/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES 2/ LABORATORIO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ACCIONAMIENTOS ELECTRICOSL PRAETICAIONA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CONVERSION ELECTRONICA DE LA ENERGIA/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA INDUSTRIAL/ FLABORATORIO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "APLICACIONESDE CIENCIASDE DATOS/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INTELIGENCIA ARTIFICIAL/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INTELIGENCIA ARTIFICIAL/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CLOUD COMPUTING/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "CLOUD COMPUTING/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "IOT&EDGE COMPUTING/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "IOT&EDGE COMPUTING/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "MACHINE LEARNING 2/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "MACHINE LEARNING 2/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "APLICACIONESDE CIENCIAS DE DATOS/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROPAGACION Y ANTENAS/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROPAGACION Y ANTENAS/ LABORATORIO",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMASDE TELEFONIA2/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROCESAMIENTO DIGITAL DE SENALES/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA INDUSTRIAL/ TEORIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMASDE TELEFONIA 2/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMASDE TELEFONIA2/ LABORATORTO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROCESAMIENTO DIGITAL DE SENALES/ PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA INDUSTRIAL/ LABORATORIO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PROYECTOY DISENO/TEORIA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PROYECTOY DISENO/PRACTICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTRONICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "FUNDAMENTOS DE PLANTA EXTERNA",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GEODESIA GEOMETRICA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "HIDROLOGIA GRAL. E HIDRAULICA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "HIDROLOGIA GRAL. E HIDRAULICA",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GEODESIA GEOMETRICA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "SIG ANALISIS ESPACIAL",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "19:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "EDAFOLOGIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "EDAFOLOGIA",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "SIG ANALISIS ESPACIAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "GEOGRAFIA HUMANA",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA CIENCIA AMBIENTAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GESTIONY CONSERVACION DE RECURSOS NATURALES",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GESTIONY CONSERVACION DE RECURSOS NATURALES",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GEOMORFOLOGIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "13:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "GEOMORFOLOGIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "METEOROLOGIA Y CLIMATOLOGIA",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "17:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "METEOROLOGIA Y CLIMATOLOGIA",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "DESARROLLO TERRITORIAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "DESARROLLO TERRITORIAL",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SENSORES REMOTOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SENSORES REMOTOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "LEVANTAMIENTO REGIONAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "12:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "LEVANTAMIENTO REGIONAL",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA CIENCIA AMBIENTAL",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "EVALUACIONY GESTION AMBIENTAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "EVALUACIONY GESTION AMBIENTAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "MONITOREO AMBIENTAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "MONITOREO AMBIENTAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "AVALUOY TASACION",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "AVALUOY TASACION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "TOPOGRAFIA DE OBRA",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "12:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "TOPOGRAFIA DE OBRA",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SIG APLICADO AL AMBIENTE",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "21:20"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "APLICACION SIG AL ORD. RURAL YURBANO",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "21:20"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "PROCEDIMIENTO DE EV. DE IMPACTO AMBIENTAL",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "21:20"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DISENOY DESARROLLO DE PROYECTOS URBANOS2",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "DISENOY DESARRQLLO DERROYECIU51",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "21:00",
+      "fin": "21:20"
+    },
+    {
+      "carrera": "INGENIERIA GEOGRAFICA Y AMBIENTAL",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "PRESUPUESTODE PRODUCTOS Y SERVICIOS",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "07:30",
+      "fin": "11:20"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA BASICA INDUSTRIAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA BASICA INDUSTRIAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MATERIALES DE INGENIERIA 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "MATERIALES DE INGENIERIA 2",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESOS DE FABRICACION 1",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "11:00",
+      "fin": "12:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "LABORATORIO MECANICO 1",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "METROLOGIA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "METROLOGIA",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "LABORATORIO MECANICO 1",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESOS DE FABRICACION 1",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TRANSFERENCIA DE CALOR",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "11:00",
+      "fin": "12:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "TRANSFERENCIA DE CALOR",
+      "tipo": "Práctica",
+      "dia": "Sábado",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA ENERGIAS ALTERNATIVAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PLASTICOS SUSTENTABLES",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INVESTIGACION OPERATIVA",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA ENERGIAS ALTERNATIVAS",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES MECANICAS INDUSTRIALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES MECANICAS INDUSTRIALES",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "DIBUJO MECANICO",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "DIBUJO MECANICO",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PLASTICOS SUSTENTABLES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS INDUSTRIALES",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS INDUSTRIALES",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "MAQUINAS TERMICAS 2",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "12:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "ACONDICIONAMIENTO DEL AIRE Y REFRIGERACION",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "ACONDICIONAMIENTO DEL AIRE Y REFRIGERACION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PROYECTO INTEGRADO",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "PROYECTO INTEGRADO",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA INSPECCION DE SOLDADURAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA PROGRAMACION EN CNC",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INTRODUCCION A LA PROGRAMACION EN CNC",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "RECUBRIMIENTO METALICO P/ GALVANIZADO",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HIDROGENO",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "TECNOLOGIA DEL HIDROGENO",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "COMBUSTION",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA MECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "COMBUSTION",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL AUTOMATICO 2",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "INSTALACIONES ELECTRICAS ESPECIALES ENERGIA SOLARY BIOMASA",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL AUTOMATICO 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "20:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA ELECTROMECANICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "EFICIENCIA ENERGETICA",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2",
+      "tipo": "Laboratorio",
+      "dia": "Lunes",
+      "inicio": "12:00",
+      "fin": "13:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ACTUADORESY MAQUINAS ELECTRICAS",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESAMIENTO DIGITAL DE SENALES",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESAMIENTO DIGITAL DE SENALES",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "CONTROLADORES LOGICOS",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELECTRONICA 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "ELECTRONICA 2",
+      "tipo": "Laboratorio",
+      "dia": "Miércoles",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "FENOMENOS DE TRANSPORTE",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "08:00",
+      "fin": "09:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ACTUADORESY MAQUINAS ELECTRICAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "ELEMENTOS DE MAQUINAS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "FENOMENOS DE TRANSPORTE",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESOS DE FABRICACION",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "13:00",
+      "fin": "14:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "PROCESOS DE FABRICACION",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "15:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "B",
+      "asignatura": "CONTROLADORES LOGICOS",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "17:00",
+      "fin": "18:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "6",
+      "seccion": "A",
+      "asignatura": "CONTROLADORES LOGICOS",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "19:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "FUNDAMENTOS DE ELECTRONICA INDUSTRIAL",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "FUNDAMENTOS DE ELECTRONICA INDUSTRIAL",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROYECTO 2",
+      "tipo": "Práctica",
+      "dia": "Lunes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "ROBOTICA 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROYECTO 2",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "08:00",
+      "fin": "10:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "11:00",
+      "fin": "13:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "B",
+      "asignatura": "PROYECTO 2",
+      "tipo": "Práctica",
+      "dia": "Miércoles",
+      "inicio": "20:00",
+      "fin": "20:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS HIDRAULICOS Y NEUMATICOS",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL DIGITAL",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "14:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL DIGITAL",
+      "tipo": "Laboratorio",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTRUMENTOS PARA EL CONTROL Y AUTOMATIZACION",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "INSTRUMENTOS PARA EL CONTROL Y AUTOMATIZACION",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROYECTO3",
+      "tipo": "Práctica",
+      "dia": "Martes",
+      "inicio": "18:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL AUTOMATICO 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DE CONTROL AUTOMATICO 2",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES 2",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "16:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "SISTEMAS DIGITALES 2",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "17:00",
+      "fin": "19:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "8",
+      "seccion": "A",
+      "asignatura": "PROYECTO3",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "10",
+      "seccion": "B",
+      "asignatura": "REDES INDUSTRIALES",
+      "tipo": "Práctica",
+      "dia": "Jueves",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "REDES INDUSTRIALES",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "10",
+      "seccion": "A",
+      "asignatura": "REDES INDUSTRIALES",
+      "tipo": "Práctica",
+      "dia": "Viernes",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "CNC",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "INGENIERIA MECATRONICA",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "LPV",
+      "tipo": "Teoría",
+      "dia": "Viernes",
+      "inicio": "18:00",
+      "fin": "21:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "FORMULACION YGESTION DE PROYECTOS 2013/ECA,GYA 2023",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "08:00",
+      "fin": "08:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "F",
+      "asignatura": "SEGURIDAD EN EL TRABAJO",
+      "tipo": "Teoría",
+      "dia": "Lunes",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "F",
+      "asignatura": "GESTION DE CALIDADYMEDIO AMBIENTE",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "08:00",
+      "fin": "08:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "A",
+      "asignatura": "CONTABILIDADY FINANZAS/SECCIO N F/ ECA,CIV,ELE,GYA, MEC2023",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "10:00",
+      "fin": "11:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C2013",
+      "asignatura": "INTRODUCCIONA LA INVESTIGACION",
+      "tipo": "Teoría",
+      "dia": "Martes",
+      "inicio": "14:00",
+      "fin": "15:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "GESTION DE CALIDADY MEDIO AMBIENTE 2013",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "10:00",
+      "fin": "12:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "SEGURIDAD EN EL TRABAJO",
+      "tipo": "Teoría",
+      "dia": "Miércoles",
+      "inicio": "15:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "LEGISLACION 2013/ECA,CIV,E LE,IND,GYA,ME C2023",
+      "tipo": "Teoría",
+      "dia": "Jueves",
+      "inicio": "16:00",
+      "fin": "17:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "ORGANIZA CION DE EMPRESAS 2013/ECA, CIV,GYA 2023",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "10:50"
+    },
+    {
+      "carrera": "ASIGNATURAS COMPLEMENTARIAS",
+      "semestre": "",
+      "seccion": "C",
+      "asignatura": "CONTABILIDAD YFINANZAS 2013",
+      "tipo": "Teoría",
+      "dia": "Sábado",
+      "inicio": "08:00",
+      "fin": "12:50"
+    }
+  ]
+}
