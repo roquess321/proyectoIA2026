@@ -303,7 +303,7 @@
 
 					<div class="flex flex-col gap-1 max-w-[90%] min-w-0">
 						<div
-							class="bg-surface-container-lowest px-3.5 py-3 rounded-2xl rounded-tl-sm border border-outline-variant/25 shadow-sm text-on-surface"
+							class="bg-surface-container-lowest px-3.5 py-3 rounded-2xl rounded-tl-sm border border-outline-variant/30 shadow-sm text-on-surface"
 						>
 							<MarkdownMessage content={msg.text} />
 

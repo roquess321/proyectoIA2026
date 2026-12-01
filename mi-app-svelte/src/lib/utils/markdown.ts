@@ -12,6 +12,7 @@ export type InlineToken =
   | { type: "bold"; value: string }
   | { type: "italic"; value: string }
   | { type: "code"; value: string }
+  | { type: "math"; value: string }
   | { type: "link"; label: string; href: string };
 
 export type MarkdownBlock =
@@ -21,10 +22,114 @@ export type MarkdownBlock =
   | { type: "table"; headers: InlineToken[][]; rows: InlineToken[][][] }
   | { type: "blockquote"; tone: "info" | "warning" | "success"; lines: InlineToken[][] }
   | { type: "code"; language: string; content: string }
+  | { type: "math"; content: string }
   | { type: "hr" };
 
+const LATEX_SYMBOLS: ReadonlyArray<[RegExp, string]> = [
+  [/\\%/g, "%"],
+  [/\\\$/g, "$"],
+  [/\\(?:leq|le)\b/g, "≤"],
+  [/\\(?:geq|ge)\b/g, "≥"],
+  [/\\(?:neq|ne)\b/g, "≠"],
+  [/\\approx\b/g, "≈"],
+  [/\\equiv\b/g, "≡"],
+  [/\\times\b/g, "×"],
+  [/\\cdot\b/g, "·"],
+  [/\\pm\b/g, "±"],
+  [/\\div\b/g, "÷"],
+  [/\\infty\b/g, "∞"],
+  [/\\Rightarrow\b/g, "⇒"],
+  [/\\(?:rightarrow|to)\b/g, "→"],
+  [/\\leftarrow\b/g, "←"],
+  [/\\leftrightarrow\b/g, "↔"],
+  [/\\alpha\b/g, "α"],
+  [/\\beta\b/g, "β"],
+  [/\\gamma\b/g, "γ"],
+  [/\\delta\b/g, "δ"],
+  [/\\Delta\b/g, "Δ"],
+  [/\\theta\b/g, "θ"],
+  [/\\lambda\b/g, "λ"],
+  [/\\mu\b/g, "μ"],
+  [/\\pi\b/g, "π"],
+  [/\\sigma\b/g, "σ"],
+  [/\\Sigma\b/g, "Σ"],
+  [/\\omega\b/g, "ω"],
+  [/\\Omega\b/g, "Ω"],
+  [/\\phi\b/g, "φ"],
+  [/\\(max|min|sin|cos|tan|log|ln|lim|exp)\b/g, "$1"],
+  [/\\left\s*([([{|<])/g, "$1"],
+  [/\\right\s*([)\]}|>])/g, "$1"],
+  [/\\(?:quad|qquad|,|;|:|\s)/g, " "],
+];
+
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+  "+": "⁺",
+  "-": "⁻",
+  n: "ⁿ",
+};
+
+/**
+ * Convierte expresiones LaTeX comunes emitidas por LLMs (ej. `60\% \le C < 71\%`,
+ * `\max(F, 0.30 \cdot F + 0.70 \cdot P)`, `\frac{a}{b}`) a tipografía matemática Unicode limpia.
+ */
+export function formatLatexToUnicode(raw: string): string {
+  let out = raw.trim();
+
+  // Desenvolver \text{...}, \mathrm{...}, \mathbf{...}, \textbf{...}
+  out = out.replace(/\\(?:text|mathrm|mathbf|textbf|mathit|operatorname)\{([^{}]*)\}/g, "$1");
+
+  // Convertir \frac{a}{b} (incluye 1 nivel anidado básico)
+  for (let pass = 0; pass < 3; pass++) {
+    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_m, num: string, den: string) => {
+      const n = num.trim();
+      const d = den.trim();
+      const nWrap = n.includes(" ") || n.includes("+") || n.includes("-") ? `(${n})` : n;
+      const dWrap = d.includes(" ") || d.includes("+") || d.includes("-") ? `(${d})` : d;
+      return `${nWrap} / ${dWrap}`;
+    });
+  }
+
+  // Convertir \sqrt{x}
+  out = out.replace(/\\sqrt\{([^{}]+)\}/g, (_m, inner: string) => {
+    const t = inner.trim();
+    return t.length === 1 ? `√${t}` : `√(${t})`;
+  });
+
+  // Símbolos y operadores LaTeX
+  for (const [pattern, replacement] of LATEX_SYMBOLS) {
+    out = out.replace(pattern, replacement);
+  }
+
+  // Superíndices simples (^2, ^{2}, ^{-1})
+  out = out.replace(/\^\{([0-9+\-n]+)\}/g, (_m, exp: string) =>
+    exp
+      .split("")
+      .map((ch) => SUPERSCRIPT_MAP[ch] ?? ch)
+      .join(""),
+  );
+  out = out.replace(/\^([0-9n])\b/g, (_m, ch: string) => SUPERSCRIPT_MAP[ch] ?? `^${ch}`);
+
+  // Subíndices simples (_{1} -> _1 o limpio)
+  out = out.replace(/_\{([^{}]+)\}/g, "$1");
+
+  // Eliminar llaves de agrupación sobrantes
+  out = out.replace(/[{}]/g, "");
+
+  return out.replace(/\s+/g, " ").trim();
+}
+
 const INLINE_REGEX =
-  /(`[^`\n]+`|\*\*[^*\n]+?\*\*|__[^_\n]+?__|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*[^*\n]+?\*|_[^_\n]+?_)/g;
+  /(`[^`\n]+`|\\\(.+?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$|\*\*[^*\n]+?\*\*|__[^_\n]+?__|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*[^*\n]+?\*|_[^_\n]+?_)/g;
 
 export function parseInlineTokens(text: string): InlineToken[] {
   const tokens: InlineToken[] = [];
@@ -39,6 +144,10 @@ export function parseInlineTokens(text: string): InlineToken[] {
     const raw = match[0];
     if (raw.startsWith("`") && raw.endsWith("`")) {
       tokens.push({ type: "code", value: raw.slice(1, -1) });
+    } else if (raw.startsWith("\\(") && raw.endsWith("\\)")) {
+      tokens.push({ type: "math", value: formatLatexToUnicode(raw.slice(2, -2)) });
+    } else if (raw.startsWith("$") && raw.endsWith("$") && raw.length > 2) {
+      tokens.push({ type: "math", value: formatLatexToUnicode(raw.slice(1, -1)) });
     } else if (
       (raw.startsWith("**") && raw.endsWith("**")) ||
       (raw.startsWith("__") && raw.endsWith("__"))
@@ -138,6 +247,39 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       continue;
     }
 
+    // 1b. Display math block ($$...$$ or \[...\])
+    if (trimmed.startsWith("$$") || trimmed.startsWith("\\[")) {
+      const isBracket = trimmed.startsWith("\\[");
+      const endToken = isBracket ? "\\]" : "$$";
+      const startLen = 2;
+      if (trimmed.length > 4 && trimmed.endsWith(endToken)) {
+        blocks.push({
+          type: "math",
+          content: formatLatexToUnicode(trimmed.slice(startLen, -endToken.length)),
+        });
+        i++;
+        continue;
+      }
+      const mathLines: string[] = [];
+      const firstRest = trimmed.slice(startLen).trim();
+      if (firstRest) mathLines.push(firstRest);
+      i++;
+      while (i < lines.length && !lines[i].trim().endsWith(endToken)) {
+        mathLines.push(lines[i].trim());
+        i++;
+      }
+      if (i < lines.length) {
+        const lastPart = lines[i].trim().slice(0, -endToken.length).trim();
+        if (lastPart) mathLines.push(lastPart);
+        i++;
+      }
+      blocks.push({
+        type: "math",
+        content: formatLatexToUnicode(mathLines.join(" ")),
+      });
+      continue;
+    }
+
     // 2. Horizontal rule (---, ***, ___)
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
       blocks.push({ type: "hr" });
@@ -232,6 +374,8 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       if (
         !nextTrimmed ||
         nextTrimmed.startsWith("```") ||
+        nextTrimmed.startsWith("$$") ||
+        nextTrimmed.startsWith("\\[") ||
         /^#{1,4}\s+/.test(nextTrimmed) ||
         /^(-{3,}|\*{3,}|_{3,})$/.test(nextTrimmed) ||
         nextTrimmed.startsWith(">") ||
