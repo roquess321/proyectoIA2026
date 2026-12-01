@@ -42,6 +42,59 @@
 
 	let deltaHabilitacion = $derived(totalProcess !== null ? totalProcess - 30.0 : 0);
 
+	// Promedio de proceso más visible (prioriza el Promedio Ponderado oficial de InsWeb)
+	let displayedProceso = $derived.by((): { value: number; isOfficial: boolean; label: string } | null => {
+		if (!subject) return null;
+		if (subject.procesoOficial !== null && subject.procesoOficial !== undefined) {
+			return {
+				value: subject.procesoOficial,
+				isOfficial: true,
+				label: 'Promedio de proceso oficial (InsWeb)'
+			};
+		}
+		if (
+			subject.p1 !== null &&
+			subject.p1Weight &&
+			subject.p2Weight &&
+			subject.labWeight &&
+			subject.projectWeight &&
+			subject.lab !== null &&
+			subject.project !== null &&
+			subject.project !== undefined
+		) {
+			const effectiveP2 = subject.p2 !== null ? subject.p2 : includeP2Projection ? p2Value : null;
+			if (effectiveP2 !== null) {
+				const totalW = subject.p1Weight + subject.p2Weight + subject.labWeight + subject.projectWeight;
+				const val =
+					Math.round(
+						((subject.p1 * subject.p1Weight +
+							effectiveP2 * subject.p2Weight +
+							subject.lab * subject.labWeight +
+							subject.project * subject.projectWeight) /
+							totalW) *
+							10
+					) / 10;
+				return {
+					value: val,
+					isOfficial: subject.p2 !== null,
+					label: subject.p2 !== null ? 'Promedio de proceso ponderado' : 'Promedio de proceso proyectado'
+				};
+			}
+		}
+		const mlAvg =
+			mlPrediction?.resumen?.analisis_serie_temporal?.puntos_acumulados_promedio ??
+			mlSequential?.puntos_acumulados_promedio ??
+			null;
+		if (typeof mlAvg === 'number' && !Number.isNaN(mlAvg)) {
+			return {
+				value: Math.round(mlAvg * 10) / 10,
+				isOfficial: false,
+				label: 'Promedio de proceso estimado'
+			};
+		}
+		return null;
+	});
+
 	let riskInfo = $derived.by(() => {
 		if (probability === null) {
 			return {
@@ -216,26 +269,90 @@
 					</div>
 				</div>
 			{:else if subject}
-				<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-1.5 mt-space-xs">
-					<div class="flex flex-wrap items-center justify-between gap-2 text-on-surface font-label-sm text-label-sm">
-						<span class="font-medium text-on-surface-variant">
-							Evaluaciones Reales en BD (Escala 0–100)
+				<div class="bg-surface-container-low p-3.5 rounded-xl border border-outline-variant/30 flex flex-col gap-2.5 mt-space-xs">
+					{#if displayedProceso !== null}
+						{@const proc = displayedProceso.value}
+						<div class="flex flex-wrap items-center justify-between gap-2">
+							<div class="flex flex-col">
+								<span class="font-label-sm text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+									{displayedProceso.label}
+								</span>
+								<div class="flex items-baseline gap-2 mt-0.5">
+									<span
+										class="font-code-num text-2xl sm:text-3xl font-extrabold leading-none {proc >= 50
+											? 'text-emerald-600 dark:text-emerald-400'
+											: 'text-rose-600 dark:text-rose-400'}"
+									>
+										{proc.toFixed(1)}%
+									</span>
+									<span class="font-code-num text-xs text-outline">/ 100%</span>
+								</div>
+							</div>
+							<span
+								class="px-2.5 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1 {proc >= 81
+									? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700/60'
+									: proc >= 71
+										? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700/60'
+										: proc >= 50
+											? 'bg-sky-100 text-sky-900 dark:bg-sky-950/80 dark:text-sky-200 border border-sky-300 dark:border-sky-700/60'
+											: 'bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 dark:border-rose-700/60'}"
+							>
+								<span class="material-symbols-outlined text-sm">
+									{proc >= 71 ? 'workspace_premium' : proc >= 50 ? 'check_circle' : 'warning'}
+								</span>
+								{#if proc >= 81}
+									Exonera (CB y CP)
+								{:else if proc >= 71}
+									Habilitado · Exonera CB
+								{:else if proc >= 50}
+									Habilitado para Final (≥ 50%)
+								{:else}
+									Por debajo del 50% mínimo
+								{/if}
+							</span>
+						</div>
+
+						<!-- Barra visual 0–100% con marca de habilitación en 50% -->
+						<div class="relative w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+							<div
+								class="h-full rounded-full transition-all duration-500 {proc >= 71
+									? 'bg-emerald-500'
+									: proc >= 50
+										? 'bg-sky-500'
+										: 'bg-rose-500'}"
+								style="width: {Math.min(100, Math.max(0, proc))}%"
+							></div>
+							<div
+								class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-on-surface/50"
+								title="Mínimo para habilitar examen final: 50%"
+							></div>
+						</div>
+						<div class="flex items-center justify-between text-[11px] font-code-num text-outline -mt-1">
+							<span>0%</span>
+							<span class="font-semibold text-on-surface-variant">Mín. habilitación: 50%</span>
+							<span>100%</span>
+						</div>
+					{/if}
+
+					<!-- Desglose compacto de evaluaciones -->
+					<div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-outline-variant/20 text-[11px] font-code-num">
+						<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">
+							1er Parcial: <strong>{subject.p1 !== null ? `${subject.p1}%` : 'Pendiente'}</strong>
 						</span>
-						<span class="font-code-num text-[11px] text-secondary font-semibold">
-							1er Parcial: {subject.p1 !== null ? `${subject.p1} / ${subject.p1Max}` : 'Pendiente'} •
-							Lab/TP: {subject.hasLab ? (subject.lab !== null ? `${subject.lab} / ${subject.labMax}` : 'Pendiente') : 'No posee'} •
-							{#if subject.hasProject}
-								Proyecto: {subject.project !== null && subject.project !== undefined ? `${subject.project} / ${subject.projectMax ?? 100}` : 'Pendiente'} •
-							{/if}
-							2do Parcial: {subject.p2 !== null ? `${subject.p2} / ${subject.p2Max}` : includeP2Projection ? `Proyectado: ${p2Value} / ${subject.p2Max}` : 'Pendiente'}
-							{#if subject.procesoOficial !== null && subject.procesoOficial !== undefined}
-								• Proceso oficial: {subject.procesoOficial}%
-							{/if}
+						<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">
+							2do Parcial: <strong>{subject.p2 !== null ? `${subject.p2}%` : includeP2Projection ? `${p2Value}% (proy.)` : 'Pendiente'}</strong>
 						</span>
+						{#if subject.hasLab}
+							<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">
+								{subject.labLabel ?? 'Lab/TP'}: <strong>{subject.lab !== null ? `${subject.lab}%` : 'Pendiente'}</strong>
+							</span>
+						{/if}
+						{#if subject.hasProject}
+							<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">
+								{subject.projectLabel ?? 'Proyecto'}: <strong>{subject.project !== null && subject.project !== undefined ? `${subject.project}%` : 'Pendiente'}</strong>
+							</span>
+						{/if}
 					</div>
-					<span class="text-[11px] text-outline font-code-num">
-						Sin ponderación oficial 50/50 en InsWeb — valores mostrados tal cual en BD
-					</span>
 				</div>
 			{/if}
 		</div>
