@@ -345,7 +345,7 @@ def predecir_aprobacion(
     pct_temporal_avg = res_temporal.get("probabilidad_aprobacion") if res_temporal else None
 
     # Veredicto cualitativo parametrizado por probabilidad, nota de proceso y evaluación más baja (Ábaco Vigente FIUNA)
-    tendencia_str = f" con tendencia {res_temporal['tendencia'].lower()}" if res_temporal and "tendencia" in res_temporal else ""
+    tendencia_str = f", con tendencia {res_temporal['tendencia']}" if res_temporal and "tendencia" in res_temporal else ""
     p1_val = float(primer_parcial)
     p2_val = float(segundo_parcial)
     tp_val = float(tplab)
@@ -357,44 +357,44 @@ def predecir_aprobacion(
     min_eval = min(p1_val, p2_val, tp_val)
 
     if nota_proceso < 50.0:
-        diagnostico = f"Proceso por debajo de habilitación ({nota_proceso:.1f}% < 50%){tendencia_str}"
+        diagnostico = f"Tu proceso ({nota_proceso:.1f}%) está por debajo del 50% mínimo para habilitar el final{tendencia_str}."
         recomendacion = (
-            f"Con proceso estimado en {nota_proceso:.1f}% (por debajo del mínimo reglamentario del 50%), "
-            "es indispensable mejorar en evaluaciones pendientes o recurrir al recuperatorio para habilitar el examen final."
+            f"Con un proceso estimado de {nota_proceso:.1f}% (menor al 50% mínimo), "
+            "vas a necesitar mejorar las evaluaciones pendientes o rendir recuperatorio para habilitar el final."
         )
     elif nota_proceso >= 81.0 and min_eval >= 70.0 and pct_promedio >= 70.0:
-        diagnostico = f"Alta probabilidad de aprobar{tendencia_str}"
+        diagnostico = f"Vas muy bien encaminado para aprobar la materia{tendencia_str}."
         recomendacion = (
-            f"Rendimiento sobresaliente en proceso ({nota_proceso:.1f}%): habilitado con opción a exoneración directa "
+            f"Excelente proceso ({nota_proceso:.1f}%): habilitás con comodidad y calificás para exoneración directa "
             "(Ciclo Básico y Profesional) según el Ábaco Vigente FIUNA."
         )
     elif nota_proceso >= 71.0 and pct_promedio >= 65.0:
-        diagnostico = f"Alta probabilidad de aprobar{tendencia_str}"
+        diagnostico = f"Vas muy bien encaminado para aprobar la materia{tendencia_str}."
         recomendacion = (
-            f"Buen rendimiento de proceso ({nota_proceso:.1f}%): habilitado con margen favorable para el examen final "
-            "y opción a exoneración en Ciclo Básico según el Ábaco Vigente."
+            f"Buen proceso ({nota_proceso:.1f}%): llegás con buen margen al examen final "
+            "y con opción a exonerar en Ciclo Básico según el Ábaco Vigente."
         )
     elif pct_promedio >= 50.0:
         diagnostico = (
-            f"Probabilidad favorable de aprobar (habilitación ajustada){tendencia_str}"
+            f"Tenés buenas chances de aprobar, aunque con margen ajustado{tendencia_str}."
             if pct_promedio >= 70.0
-            else f"Probabilidad moderada de aprobar{tendencia_str}"
+            else f"Tus chances de aprobar están parejas; el examen final va a ser clave{tendencia_str}."
         )
         if min_eval < 50.0:
             recomendacion = (
-                f"Proceso habilitado ({nota_proceso:.1f}% ≥ 50%), aunque con margen ajustado por una evaluación en {min_eval:.0f}%. "
-                "Reforzá esos temas y apuntá al menos a 60% en el examen final para asegurar la aprobación según el Ábaco Vigente."
+                f"Habilitás el final ({nota_proceso:.1f}% ≥ 50%), pero una evaluación en {min_eval:.0f}% te deja con margen ajustado. "
+                "Reforzá esos temas y apuntá al menos a 60% en el examen final para asegurar la aprobación."
             )
         else:
             recomendacion = (
-                f"Proceso habilitado ({nota_proceso:.1f}% ≥ 50%). Consolidá los temas clave para rendir un examen final "
-                "sólido (≥60% en el final asegura Nota 2 o superior en el Ábaco Vigente)."
+                f"Habilitás el final ({nota_proceso:.1f}% ≥ 50%). Repasá los temas clave para rendir un buen examen final "
+                "(con 60% o más asegurás Nota 2 o superior en el Ábaco Vigente)."
             )
     else:
-        diagnostico = f"Riesgo de no aprobación{tendencia_str}"
+        diagnostico = f"La materia está cuesta arriba y conviene reforzar los temas más flojos{tendencia_str}."
         recomendacion = (
-            f"Aunque el proceso estimado es {nota_proceso:.1f}%, el consenso de los modelos ({pct_promedio:.1f}%) "
-            "sitúa el pronóstico en zona de riesgo. Conviene reforzar los temas débiles y preparar a fondo el examen final."
+            f"Aunque tu proceso estimado es {nota_proceso:.1f}%, los modelos estiman un {pct_promedio:.1f}% de chances de aprobar. "
+            "Conviene repasar a fondo los temas débiles antes del examen final."
         )
 
     probabilidades_dict: Dict[str, Any] = {

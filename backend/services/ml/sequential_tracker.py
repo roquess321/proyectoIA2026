@@ -164,35 +164,33 @@ def predecir_serie_temporal(
     if not tiene_tplab and not tiene_sp:
         # --- HITO 1: Solo Primer Parcial ---
         etapa = 1
-        hito_nombre = "Hito 1: Post 1er Parcial"
+        hito_nombre = "Después del 1er Parcial"
         m1 = modelos["m1"]
         X1 = pd.DataFrame([{"Primer.Par": p1}])
         prob_aprueba = float(m1.predict_proba(X1)[0, 1]) * 100.0
 
-        # En FIUNA la firma requiere al menos 60 puntos de proceso acumulado promedio
-        # Si PP tiene un peso estimado del 40%, calculamos lo que necesita
         # Proyección de puntos requeridos para asegurar firma y aprobación
         if p1 >= 60:
-            diagnostico = "Excelente arranque. Tu probabilidad de aprobación es alta desde el inicio del semestre."
-            recomendacion = f"Con {p1:.1f} en el 1er Parcial tienes gran holgura. Mantén un rendimiento promedio de al menos 40 puntos en TP y 2do Parcial para asegurar la firma."
+            diagnostico = "Arrancaste muy bien: ya tenés altas chances de aprobar desde el inicio."
+            recomendacion = f"Con {p1:.1f}% en el 1er Parcial vas con buen margen. Manteniendo al menos 40% en TP y 2do Parcial asegurás la habilitación."
             tplab_proy = 45.0
             sp_proy = 40.0
-            estado_trayectoria = "Alta probabilidad inicial"
+            estado_trayectoria = "Buen arranque"
         elif p1 >= 35:
-            diagnostico = "Rendimiento intermedio en zona competitiva. El resultado final dependerá fuertemente de tus siguientes evaluaciones."
-            puntos_restantes_aprox = max(20.0, 110.0 - p1)  # Meta de proceso para asegurar firma
+            diagnostico = "Arranque intermedio: todavía tenés buen margen para levantar en el TP y el 2do Parcial."
+            puntos_restantes_aprox = max(20.0, 110.0 - p1)
             tplab_proy = min(100.0, max(50.0, puntos_restantes_aprox * 0.45))
             sp_proy = min(100.0, max(45.0, puntos_restantes_aprox * 0.55))
-            recomendacion = f"Con {p1:.1f} en el 1er Parcial, necesitas asegurar un buen puntaje en el TP/Laboratorio (aprox. ≥ {tplab_proy:.0f} pts) y un 2do Parcial de al menos {sp_proy:.0f} pts para consolidar la firma."
-            estado_trayectoria = "Zona media competitiva"
+            recomendacion = f"Con {p1:.1f}% en el 1er Parcial, apuntá a sacar cerca de {tplab_proy:.0f}% en el TP/Lab y al menos {sp_proy:.0f}% en el 2do Parcial para habilitar tranquilo."
+            estado_trayectoria = "En carrera"
         else:
-            diagnostico = "Alerta temprana: Comienzo por debajo de la media histórica de aprobación."
+            diagnostico = "Arranque bajo frente al promedio: conviene reforzar fuerte para el TP y el 2do Parcial."
             tplab_proy = 70.0
             sp_proy = 65.0
-            recomendacion = f"Con {p1:.1f} en el 1er Parcial estás en zona de riesgo. Es indispensable maximizar los puntos del TP/Taller (apuntar a ≥ {tplab_proy:.0f} pts) y lograr una remontada en el 2do Parcial (≥ {sp_proy:.0f} pts)."
-            estado_trayectoria = "Zona de riesgo temprano"
+            recomendacion = f"Con {p1:.1f}% en el 1er Parcial la materia queda cuesta arriba. Apuntá a sumar fuerte en el TP/Lab (≥ {tplab_proy:.0f}%) y remontar en el 2do Parcial (≥ {sp_proy:.0f}%)."
+            estado_trayectoria = "Necesita remontar"
 
-        tendencia = "Punto de partida (sin evolución previa aún)"
+        tendencia = "punto de partida (aún sin otras notas)"
         puntos_acumulados = p1
         proyeccion = {
             "tplab_objetivo": round(tplab_proy, 1),
@@ -204,7 +202,7 @@ def predecir_serie_temporal(
         # --- HITO 2: Primer Parcial + Trabajo Práctico / Taller ---
         etapa = 2
         tp = max(0.0, min(100.0, float(tplab)))
-        hito_nombre = "Hito 2: Post Trabajo Práctico / Laboratorio"
+        hito_nombre = "Después de 1er Parcial + TP/Lab"
         m2 = modelos["m2"]
 
         delta_tp = tp - p1
@@ -218,28 +216,28 @@ def predecir_serie_temporal(
         prob_aprueba = float(m2.predict_proba(X2)[0, 1]) * 100.0
 
         if delta_tp >= 10:
-            tendencia = f"Ascendente / Fuerte mejora (+{delta_tp:.1f} pts respecto al 1er Parcial)"
+            tendencia = f"en alza (+{delta_tp:.1f}% frente al 1er Parcial)"
         elif delta_tp <= -10:
-            tendencia = f"Descendente / Desaceleración ({delta_tp:.1f} pts respecto al 1er Parcial)"
+            tendencia = f"a la baja ({delta_tp:.1f}% frente al 1er Parcial)"
         else:
-            tendencia = f"Estable / Rendimiento consistente (variación de {delta_tp:+.1f} pts)"
+            tendencia = f"estable (variación de {delta_tp:+.1f}%)"
 
         # Estimar exactamente lo que necesita en el 2do Parcial para alcanzar la habilitación (50% en Ábaco Vigente FIUNA)
         puntos_actuales_proceso = (p1 * 0.35) + (tp * 0.30)
         sp_necesario_firma = max(0.0, min(100.0, (50.0 - puntos_actuales_proceso) / 0.35))
 
         if prob_aprueba >= 65:
-            diagnostico = f"Trayectoria favorable ({tendencia}). Tu probabilidad de aprobación aumentó a {prob_aprueba:.1f}%."
-            recomendacion = f"Con 1er Parcial de {p1:.1f}% y TP de {tp:.1f}%, necesitas un 2do Parcial de al menos {sp_necesario_firma:.1f}% para habilitar (≥50%)."
-            estado_trayectoria = "Favorable / En camino a habilitación"
+            diagnostico = f"Venís en buen ritmo ({tendencia}), con {prob_aprueba:.1f}% de probabilidad de aprobar."
+            recomendacion = f"Con {p1:.1f}% en el 1er Parcial y {tp:.1f}% en TP/Lab, necesitás al menos {sp_necesario_firma:.1f}% en el 2do Parcial para habilitar (≥50%)."
+            estado_trayectoria = "En buen camino"
         elif prob_aprueba >= 40:
-            diagnostico = f"Trayectoria en disputa ({tendencia}). La definición de la materia queda en el 2do Parcial."
-            recomendacion = f"Necesitas asegurar al menos {max(sp_necesario_firma, 45.0):.1f}% en el 2do Parcial para asegurar la habilitación (≥50%)."
-            estado_trayectoria = "Disputa crítica"
+            diagnostico = f"Vas parejo ({tendencia}); la materia se define en el 2do Parcial."
+            recomendacion = f"Necesitás sacar al menos {max(sp_necesario_firma, 45.0):.1f}% en el 2do Parcial para asegurar la habilitación (≥50%)."
+            estado_trayectoria = "Se define en P2"
         else:
-            diagnostico = f"Trayectoria comprometida ({tendencia}). Probabilidad de aprobación reducida ({prob_aprueba:.1f}%)."
-            recomendacion = f"Necesitas un 2do Parcial fuerte (mínimo {max(sp_necesario_firma, 55.0):.1f}%) para alcanzar el derecho a examen final."
-            estado_trayectoria = "Riesgo alto de recursamiento"
+            diagnostico = f"Situación ajustada ({tendencia}), con {prob_aprueba:.1f}% de probabilidad por ahora."
+            recomendacion = f"Necesitás un 2do Parcial fuerte (mínimo {max(sp_necesario_firma, 55.0):.1f}%) para llegar al examen final."
+            estado_trayectoria = "Necesita refuerzo"
 
         puntos_acumulados = round(avg_tp, 1)
         proyeccion = {
@@ -254,12 +252,12 @@ def predecir_serie_temporal(
         sp = max(0.0, min(100.0, float(segundo_parcial))) if segundo_parcial is not None else 0.0
         if tiene_tplab and tplab is not None:
             tp = max(0.0, min(100.0, float(tplab)))
-            hito_nombre = "Hito 3: Serie Temporal Completa (Fin de Proceso)"
+            hito_nombre = "Proceso completo"
             nota_proceso = (p1 * 0.35) + (sp * 0.35) + (tp * 0.30)
         else:
             # Materia sin laboratorio/TP: valor neutro para no penalizar con 0.0
             tp = (p1 + sp) / 2.0
-            hito_nombre = "Hito 3: Parciales Completos (Sin Lab/TP)"
+            hito_nombre = "1er y 2do Parcial completos"
             nota_proceso = (p1 + sp) / 2.0
 
         m3 = modelos["m3"]
@@ -278,33 +276,33 @@ def predecir_serie_temporal(
         prob_aprueba = float(m3.predict_proba(X3)[0, 1]) * 100.0
 
         if delta_sp >= 10:
-            tendencia = f"Ascendente / Remontada en 2do Parcial (+{delta_sp:.1f} pts)"
+            tendencia = f"en alza (+{delta_sp:.1f}% en el 2do Parcial)"
         elif delta_sp <= -10:
-            tendencia = f"Descendente / Caída en 2do Parcial ({delta_sp:.1f} pts)"
+            tendencia = f"a la baja ({delta_sp:.1f}% en el 2do Parcial)"
         else:
-            tendencia = f"Rendimiento regular continuo (variación de {delta_sp:+.1f} pts)"
+            tendencia = f"estable (variación de {delta_sp:+.1f}%)"
 
         firma = nota_proceso >= 50.0
         etiqueta_firma = (
-            "Habilitación holgada"
+            "habilitación holgada"
             if nota_proceso >= 71.0
-            else "Habilitación ajustada"
+            else "habilitación justa"
             if firma
-            else "Por debajo del mínimo de habilitación (50%)"
+            else "por debajo del 50% mínimo"
         )
 
         if firma and prob_aprueba >= 60.0:
-            diagnostico = f"Serie temporal consolidada ({etiqueta_firma}). Probabilidad temporal de aprobación: {prob_aprueba:.1f}%."
-            recomendacion = f"Nota de proceso estimada en {nota_proceso:.1f}% ({etiqueta_firma}). Enfócate en preparar el examen final con ejercicios de exámenes anteriores."
-            estado_trayectoria = "Habilitado / Preparación de Final"
+            diagnostico = f"Cerrás el proceso bien parado ({etiqueta_firma}), con {prob_aprueba:.1f}% de probabilidad de aprobar."
+            recomendacion = f"Tu proceso quedó en {nota_proceso:.1f}% ({etiqueta_firma}). Enfocate en practicar con exámenes finales anteriores."
+            estado_trayectoria = "Listo para el final"
         elif firma:
-            diagnostico = f"Proceso habilitado con riesgo moderado. Probabilidad temporal: {prob_aprueba:.1f}%."
-            recomendacion = f"Nota de proceso estimada en {nota_proceso:.1f}% ({etiqueta_firma}). Reforzá los temas débiles para asegurar ≥60% en el examen final."
-            estado_trayectoria = "Habilitación ajustada / Preparación de Final"
+            diagnostico = f"Habilitás el final, pero conviene prepararlo bien (probabilidad estimada: {prob_aprueba:.1f}%)."
+            recomendacion = f"Tu proceso quedó en {nota_proceso:.1f}% ({etiqueta_firma}). Reforzá los temas débiles para apuntar al menos a 60% en el final."
+            estado_trayectoria = "Habilitación justa"
         else:
-            diagnostico = f"Serie temporal deficitaria. Probabilidad de aprobación: {prob_aprueba:.1f}%."
-            recomendacion = f"Nota de proceso estimada en {nota_proceso:.1f}% (<50%). Si tienes derecho a recuperatorio, repasa los temas débiles del 1er y 2do parcial."
-            estado_trayectoria = "Habilitación en riesgo / Recuperatorio"
+            diagnostico = f"Tu proceso quedó por debajo del 50% mínimo para habilitar (probabilidad estimada: {prob_aprueba:.1f}%)."
+            recomendacion = f"Tu proceso quedó en {nota_proceso:.1f}% (<50%). Si podés rendir recuperatorio, enfocate en los temas flojos del 1er y 2do Parcial."
+            estado_trayectoria = "En riesgo · Recuperatorio"
 
         puntos_acumulados = round(nota_proceso, 1)
         proyeccion = {
@@ -338,14 +336,14 @@ def predecir_serie_temporal(
     prob_consenso = round((prob_aprueba + prob_lstm) / 2.0, 1)
 
     if dif_modelos <= 8.0:
-        acuerdo = "Alto consenso (convergencia sólida entre ambos modelos)"
-        diag_comp = f"Tanto el Ensamble Clásico ({prob_aprueba:.1f}%) como la Red LSTM ({prob_lstm:.1f}%) coinciden de forma consistente en el pronóstico."
+        acuerdo = "Ambos modelos coinciden"
+        diag_comp = f"Los dos modelos de evolución coinciden bastante ({prob_aprueba:.1f}% y {prob_lstm:.1f}%)."
     elif prob_lstm > prob_aprueba:
-        acuerdo = "LSTM optimista / Detecta inercia positiva de recuperación"
-        diag_comp = f"La Red LSTM ({prob_lstm:.1f}%) proyecta mayor probabilidad que el Ensamble Clásico ({prob_aprueba:.1f}%) debido a la memoria temporal de las compuertas recurrentes."
+        acuerdo = "LSTM más optimista"
+        diag_comp = f"El modelo LSTM es más optimista ({prob_lstm:.1f}% vs. {prob_aprueba:.1f}%) porque valora tu mejora reciente."
     else:
-        acuerdo = "LSTM precavida / Detecta desaceleración en la serie de notas"
-        diag_comp = f"La Red LSTM ({prob_lstm:.1f}%) ajusta a la baja frente al Ensamble Clásico ({prob_aprueba:.1f}%), detectando fatiga o riesgo en la secuencia evaluativa."
+        acuerdo = "LSTM más cauteloso"
+        diag_comp = f"El modelo LSTM es más cauteloso ({prob_lstm:.1f}% vs. {prob_aprueba:.1f}%) por la baja en tus últimas notas."
 
     return {
         "materia": materia.upper(),

@@ -45,28 +45,28 @@
 	let riskInfo = $derived.by(() => {
 		if (probability === null) {
 			return {
-				label: 'Sin 1er Parcial Registrado',
+				label: 'Sin 1er Parcial aún',
 				chipClass:
 					'bg-surface-container-high text-on-surface-variant border border-outline-variant/40',
 				gaugeColor: 'text-outline'
 			};
 		} else if (probability >= 75) {
 			return {
-				label: 'Alta Probabilidad / Favorable',
+				label: 'Muy buen camino',
 				chipClass:
 					'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/50',
 				gaugeColor: 'text-emerald-500'
 			};
 		} else if (probability >= 50) {
 			return {
-				label: 'Riesgo Moderado / Recuperable',
+				label: 'Atención · Recuperable',
 				chipClass:
 					'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-300 dark:border-amber-700/50',
 				gaugeColor: 'text-amber-500'
 			};
 		} else {
 			return {
-				label: 'Riesgo Crítico / Refuerzo Urgente',
+				label: 'Necesita refuerzo',
 				chipClass:
 					'bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-300 dark:border-rose-700/50',
 				gaugeColor: 'text-rose-500'
@@ -135,11 +135,11 @@
 					{#if probability === null}
 						Sin P1
 					{:else if mlPrediction}
-						Consenso 5 Mod.
+						Promedio IA
 					{:else if mlSequential}
-						Serie Temporal
+						Según avance
 					{:else}
-						Est. Local
+						Estimación
 					{/if}
 				</span>
 			</div>
@@ -158,28 +158,28 @@
 						{mlLoading ? 'sync' : mlPrediction || mlSequential ? 'psychology' : 'info'}
 					</span>
 					{#if mlLoading}
-						Calculando predicción IA...
+						Calculando estimación...
 					{:else if mlPrediction}
-						Predicción IA (5 modelos históricos)
+						Estimación basada en 5 modelos de IA
 					{:else if mlSequential}
-						Proyección Temporal IA ({mlSequential.hito})
+						Proyección según tu avance ({mlSequential.hito})
 					{:else if probability === null}
-						Esperando nota de 1er Parcial
+						Esperando nota del 1er Parcial
 					{:else}
-						Estimación aritmética local (servidor desconectado)
+						Cálculo rápido local (sin conexión al servidor)
 					{/if}
 				</span>
 			</div>
 
 			<p class="font-body-md text-body-md text-on-surface leading-relaxed mt-1">
 				{#if probability === null}
-					Aún no se registra nota de 1er Parcial en InsWeb para ejecutar la predicción automática.
+					Todavía no hay nota del 1er Parcial en InsWeb para estimar tus chances de aprobar.
 				{:else if mlPrediction}
 					{mlPrediction.resumen.diagnostico}
 				{:else if mlSequential}
 					{mlSequential.diagnostico}
 				{:else}
-					Tu trayectoria actual exige calibrar el puntaje del Segundo Parcial para superar los 30.0 pts de habilitación reglamentaria.
+					Ajustá la nota del 2do Parcial para ver cuánto necesitás para habilitar el examen final.
 				{/if}
 			</p>
 
@@ -240,11 +240,11 @@
 		<div class="pt-space-sm border-t border-outline-variant/20">
 			<div class="flex items-center justify-between mb-2 flex-wrap gap-1">
 				<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-					Desglose en Vivo por Modelo (POST /api/ml/predict)
+					Qué estima cada modelo de IA
 				</span>
 				{#if mlPrediction?.resumen.probabilidad_modelos_clasicos != null && mlPrediction?.resumen.probabilidad_modelos_temporales != null}
 					<span class="font-code-num text-[11px] text-secondary font-semibold">
-						Clásicos: {mlPrediction.resumen.probabilidad_modelos_clasicos}% • Temporales: {mlPrediction.resumen.probabilidad_modelos_temporales}%
+						Históricos: {mlPrediction.resumen.probabilidad_modelos_clasicos}% • Evolución: {mlPrediction.resumen.probabilidad_modelos_temporales}%
 					</span>
 				{/if}
 			</div>
@@ -257,7 +257,7 @@
 					>
 						<div class="flex items-center justify-between gap-1">
 							<span class="text-[10px] font-bold uppercase tracking-wide {entry.isTemporal ? 'text-secondary' : 'text-outline'}">
-								{entry.isTemporal ? 'Temporal' : 'Clásico'}
+								{entry.isTemporal ? 'Evolución' : 'Histórico'}
 							</span>
 							<span class="font-code-num text-xs font-bold {entry.item.probabilidad >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
 								{entry.item.probabilidad.toFixed(1)}%
@@ -274,7 +274,7 @@
 		<div class="pt-space-sm border-t border-outline-variant/20">
 			<div class="flex items-center justify-between mb-2 flex-wrap gap-1">
 				<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-					Inferencia Secuencial Temporal (POST /api/ml/predict-sequential)
+					Estimación según tu evolución en el semestre
 				</span>
 				<span class="font-code-num text-[11px] text-secondary font-semibold">
 					Etapa {mlSequential.etapa_temporal} • {mlSequential.estado_trayectoria}
@@ -284,7 +284,7 @@
 				<div class="p-2.5 rounded-lg border bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20 flex items-center justify-between gap-2">
 					<div class="flex flex-col min-w-0">
 						<span class="text-[10px] font-bold uppercase tracking-wide text-secondary">
-							Temporal Clásico
+							Evolución de notas
 						</span>
 						<span class="text-xs font-semibold text-on-surface truncate">
 							{mlSequential.comparativa_modelos.ensamble_clasico.modelo}
@@ -298,7 +298,7 @@
 				<div class="p-2.5 rounded-lg border bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20 flex items-center justify-between gap-2">
 					<div class="flex flex-col min-w-0">
 						<span class="text-[10px] font-bold uppercase tracking-wide text-secondary">
-							Deep Learning (PyTorch)
+							Red neuronal (LSTM)
 						</span>
 						<span class="text-xs font-semibold text-on-surface truncate">
 							{mlSequential.comparativa_modelos.red_neuronal_lstm.modelo}
