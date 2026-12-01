@@ -6,6 +6,14 @@
 
 import type { CurriculumCourse, SemesterCurriculumBlock } from "../types/academic-history";
 import type { InscripcionData, NotaFinalData } from "../services/scraper";
+import {
+  OFFICIAL_HOMOLOGATIONS_BY_CAREER,
+  PLAN_2013_SIGNATURE_SUBJECTS,
+  PLAN_2023_CB_SIGNATURE_SUBJECTS,
+  type HomologationRule,
+} from "./homologaciones-oficiales";
+
+export { OFFICIAL_HOMOLOGATIONS_BY_CAREER, type HomologationRule };
 
 export interface OfficialCurriculumSubject {
   code: string;
@@ -58,10 +66,10 @@ const MCT_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
 
   // 3° Semestre — Cursos Básicos
-  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["FISICA 3", "ELECTRICIDAD Y MAGNETISMO"] },
-  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES", "CALCULO 4"] },
-  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL", "CALCULO 3"] },
-  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD", "PROBABILIDAD Y ESTADISTICA"] },
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD"] },
   { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["C2", "MyC"], aliases: ["ESTATICA"] },
   { code: "EDyA", name: "Estructura de Datos y Algoritmos", semester: 3, cycle: "CB", prerequisites: ["FP"], aliases: ["ESTRUCTURA DE DATOS Y ALGORITMOS", "ESTRUCTURA DE DATOS"] },
 
@@ -78,7 +86,7 @@ const MCT_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "E1", name: "Electrónica 1", semester: 5, cycle: "CP", prerequisites: ["TC", "FdEA"], aliases: ["ELECTRONICA 1"] },
   { code: "DLD", name: "Diseño Lógico y Digital", semester: 5, cycle: "CP", prerequisites: ["TC", "FdEA"], aliases: ["DISEÑO LOGICO DIGITAL", "DISENO LOGICO DIGITAL", "DISEÑO LOGICO Y DIGITAL"] },
   { code: "SyS", name: "Señales y Sistemas", semester: 5, cycle: "CP", prerequisites: ["MN", "Estadistica"], aliases: ["SEÑALES Y SISTEMAS", "SENALES Y SISTEMAS"] },
-  { code: "MecSol", name: "Mecánica de Sólidos", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["MECANICA DE SOLIDOS", "MECANICA DE MATERIALES 1"] },
+  { code: "MecSol", name: "Mecánica de Sólidos", semester: 5, cycle: "CP", prerequisites: ["Dinamica"], aliases: ["MECANICA DE SOLIDOS"] },
   { code: "Materiales", name: "Materiales", semester: 5, cycle: "CP", prerequisites: ["Quimica"], aliases: ["MATERIALES", "CIENCIA DE LOS MATERIALES"] },
   { code: "DM", name: "Dibujo Mecánico", semester: 5, cycle: "CP", prerequisites: ["DT"], aliases: ["DIBUJO MECANICO"] },
 
@@ -143,10 +151,10 @@ const CIV_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
 
   // 3° Semestre — Cursos Básicos
-  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["FISICA 3", "ELECTRICIDAD Y MAGNETISMO"] },
-  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES", "CALCULO 4"] },
-  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL", "CALCULO 3"] },
-  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD", "PROBABILIDAD Y ESTADISTICA"] },
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD"] },
   { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["AL", "MyC"], aliases: ["ESTATICA"] },
   { code: "MOC1", name: "Materiales de Obras Civiles 1", semester: 3, cycle: "CB", prerequisites: ["DT", "Quimica"], aliases: ["MATERIALES DE OBRAS CIVILES 1"] },
   { code: "GeologiaA", name: "Geología Aplicada", semester: 3, cycle: "CB", prerequisites: ["Quimica"], aliases: ["GEOLOGIA APLICADA", "GEOLOGIA"] },
@@ -230,10 +238,10 @@ const EMCA_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
 
   // 3° Semestre — Cursos Básicos
-  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["FISICA 3", "ELECTRICIDAD Y MAGNETISMO"] },
-  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES", "CALCULO 4"] },
-  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL", "CALCULO 3"] },
-  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD", "PROBABILIDAD Y ESTADISTICA"] },
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD"] },
   { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["AL", "MyC"], aliases: ["ESTATICA"] },
   { code: "CTM", name: "Ciencia y Tecnología de los Materiales", semester: 3, cycle: "CB", prerequisites: ["Quimica"], aliases: ["CIENCIA Y TECNOLOGIA DE LOS MATERIALES"] },
 
@@ -258,7 +266,7 @@ const EMCA_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "CE2", name: "Circuitos Eléctricos 2", semester: 6, cycle: "CP", prerequisites: ["CE1"], aliases: ["CIRCUITOS ELECTRICOS 2"] },
   { code: "ElemMaq", name: "Elementos de Máquinas", semester: 6, cycle: "CP", prerequisites: ["ResMat"], aliases: ["ELEMENTOS DE MAQUINAS"] },
   { code: "EBI", name: "Electrónica Básica Industrial", semester: 6, cycle: "CP", prerequisites: ["CE1"], aliases: ["ELECTRONICA BASICA INDUSTRIAL"] },
-  { code: "TecMec", name: "Tecnología Mecánica", semester: 6, cycle: "CP", prerequisites: ["MatIng"], aliases: ["TECNOLOGIA MECANICA", "TECNOLOGIA MECANICA 1"] },
+  { code: "TecMec", name: "Tecnología Mecánica", semester: 6, cycle: "CP", prerequisites: ["MatIng"], aliases: ["TECNOLOGIA MECANICA"] },
 
   // 7° Semestre — Cursos Profesionales
   { code: "MT1", name: "Máquinas Térmicas 1", semester: 7, cycle: "CP", prerequisites: ["TransfCalor"], aliases: ["MAQUINAS TERMICAS 1", "MAQUINAS TERMICAS I"] },
@@ -315,10 +323,10 @@ const MEC_2023_SUBJECTS: OfficialCurriculumSubject[] = [
   { code: "Quimica", name: "Química General", semester: 2, cycle: "CB", prerequisites: [], aliases: ["QUIMICA GENERAL", "QUIMICA"] },
 
   // 3° Semestre — Cursos Básicos (6)
-  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["FISICA 3", "ELECTRICIDAD Y MAGNETISMO"] },
-  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES", "CALCULO 4"] },
-  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL", "CALCULO 3"] },
-  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD", "PROBABILIDAD Y ESTADISTICA"] },
+  { code: "EyM", name: "Electricidad y Magnetismo", semester: 3, cycle: "CB", prerequisites: ["OyO", "C2"], aliases: ["ELECTRICIDAD Y MAGNETISMO"] },
+  { code: "ED", name: "Ecuaciones Diferenciales", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ECUACIONES DIFERENCIALES"] },
+  { code: "AV", name: "Análisis Vectorial", semester: 3, cycle: "CB", prerequisites: ["AL", "C2"], aliases: ["ANALISIS VECTORIAL"] },
+  { code: "Proba", name: "Probabilidad", semester: 3, cycle: "CB", prerequisites: ["C2"], aliases: ["PROBABILIDAD"] },
   { code: "Estatica", name: "Estática", semester: 3, cycle: "CB", prerequisites: ["AL", "MyC"], aliases: ["ESTATICA"] },
   { code: "CTM", name: "Ciencia y Tecnología de los Materiales", semester: 3, cycle: "CB", prerequisites: ["Quimica"], aliases: ["CIENCIA Y TECNOLOGIA DE LOS MATERIALES", "CIENCIAS Y TECNOLOGIA DE LOS MATERIALES"] },
 
@@ -437,10 +445,253 @@ export function resolveOfficialCurriculum(
   return null;
 }
 
+export interface StudentCurriculumMatchResult {
+  approvedCodes: Set<string>;
+  approvedGradeByCode: Record<string, number>;
+  /** Mapa code -> descripción de la(s) materia(s) de Plan 2013 que homologaron esta materia Plan 2023 */
+  homologatedByCode: Record<string, string>;
+  inProgressCodes: Set<string>;
+  isPlan2013: boolean;
+}
+
+const HOMOLOG_STOPWORDS = new Set(["DE", "DEL", "LA", "LAS", "EL", "LOS", "Y", "E", "EN", "A", "AL", "PARA"]);
+
+function normalizeForHomologation(text: string): string {
+  const tokens = normalizeSubjectName(text)
+    .split(" ")
+    .filter((tok) => tok && !HOMOLOG_STOPWORDS.has(tok))
+    .map((tok) => (tok.length > 4 && tok.endsWith("S") ? tok.slice(0, -1) : tok));
+  return tokens.join(" ");
+}
+
+function extractActaYear(fecha?: string | null): number | null {
+  if (!fecha) return null;
+  const m = fecha.match(/(20\d{2})/);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+/**
+ * Determina si el estudiante proviene del Plan 2013 a partir de sus asignaturas
+ * (presencia de materias exclusivas de Plan 2013 o actas anteriores a 2023).
+ */
+export function isPlan2013Student(
+  notas: NotaFinalData[] = [],
+  inscripciones: InscripcionData[] = [],
+): boolean {
+  const oldSig = new Set(PLAN_2013_SIGNATURE_SUBJECTS.map((s) => normalizeSubjectName(s)));
+  const newCbSig = new Set(PLAN_2023_CB_SIGNATURE_SUBJECTS.map((s) => normalizeSubjectName(s)));
+
+  const matchedOld = new Set<string>();
+  const matchedNewCb = new Set<string>();
+  let hasPre2023Acta = false;
+
+  for (const n of notas) {
+    const norm = normalizeSubjectName(n.asignatura || "");
+    if (oldSig.has(norm)) matchedOld.add(norm);
+    if (newCbSig.has(norm)) matchedNewCb.add(norm);
+    const yr = extractActaYear(n.fecha);
+    if (yr !== null && yr <= 2022) hasPre2023Acta = true;
+  }
+
+  for (const ins of inscripciones) {
+    const norm = normalizeSubjectName(ins.asignatura || "");
+    if (oldSig.has(norm)) matchedOld.add(norm);
+    if (newCbSig.has(norm)) matchedNewCb.add(norm);
+  }
+
+  if (matchedOld.size >= 2 && matchedOld.size >= matchedNewCb.size) return true;
+  if (hasPre2023Acta && matchedNewCb.size === 0) return true;
+  return false;
+}
+
+/**
+ * Cruza las notas finales e inscripciones reales de InsWeb con la malla oficial Plan 2023,
+ * aplicando tanto coincidencias directas como las tablas oficiales de homologación Plan 2013 → 2023
+ * (1 → 1, 1 → N y N → 1).
+ */
+export function resolveStudentCurriculumMatches(
+  curriculum: OfficialCurriculum,
+  notas: NotaFinalData[] = [],
+  inscripciones: InscripcionData[] = [],
+): StudentCurriculumMatchResult {
+  const approvedCodes = new Set<string>();
+  const directApprovedCodes = new Set<string>();
+  const approvedGradeByCode: Record<string, number> = {};
+  const homologatedByCode: Record<string, string> = {};
+  const inProgressCodes = new Set<string>();
+
+  const isPlan2013 = isPlan2013Student(notas, inscripciones);
+  const rules = OFFICIAL_HOMOLOGATIONS_BY_CAREER[curriculum.careerKey] ?? [];
+  const validCodes = new Set(curriculum.subjects.map((s) => s.code));
+
+  // Códigos que en Plan 2013 requieren N → 1 (ej. Proyecto 1 + Proyecto 2 → P1)
+  // para evitar que una sola materia de Plan 2013 con igual nombre apruebe por match directo.
+  const multiOldGuardByCode = new Map<string, Set<string>>();
+  if (isPlan2013) {
+    for (const rule of rules) {
+      if (rule.fromOld.length > 1) {
+        const oldKeys = rule.fromOld.map((o) => normalizeForHomologation(o));
+        for (const code of rule.toNewCodes) {
+          const existing = multiOldGuardByCode.get(code) ?? new Set<string>();
+          for (const k of oldKeys) existing.add(k);
+          multiOldGuardByCode.set(code, existing);
+        }
+      }
+    }
+  }
+
+  interface ApprovedRecord {
+    rawName: string;
+    grade: number;
+    minYear: number | null;
+  }
+
+  const approvedByExact = new Map<string, ApprovedRecord>();
+  const approvedByFlex = new Map<string, ApprovedRecord>();
+
+  for (const nota of notas) {
+    const esAprobada = Boolean(nota.aprobado && typeof nota.nota === "number" && nota.nota >= 2);
+    if (!esAprobada || !nota.asignatura) continue;
+
+    const exactKey = normalizeSubjectName(nota.asignatura);
+    const flexKey = normalizeForHomologation(nota.asignatura);
+    const yr = extractActaYear(nota.fecha);
+    const grade = nota.nota as number;
+
+    const updateRec = (map: Map<string, ApprovedRecord>, key: string) => {
+      if (!key) return;
+      const prev = map.get(key);
+      if (!prev) {
+        map.set(key, { rawName: nota.asignatura, grade, minYear: yr });
+      } else {
+        map.set(key, {
+          rawName: prev.rawName,
+          grade: Math.max(prev.grade, grade),
+          minYear:
+            prev.minYear !== null && yr !== null
+              ? Math.min(prev.minYear, yr)
+              : (prev.minYear ?? yr),
+        });
+      }
+    };
+
+    updateRec(approvedByExact, exactKey);
+    updateRec(approvedByFlex, flexKey);
+
+    // 1) Match directo contra asignaturas Plan 2023
+    const direct = findCurriculumSubject(curriculum, nota.asignatura);
+    if (direct) {
+      const guardedOldKeys = multiOldGuardByCode.get(direct.code);
+      if (!guardedOldKeys || !guardedOldKeys.has(flexKey)) {
+        approvedCodes.add(direct.code);
+        directApprovedCodes.add(direct.code);
+        approvedGradeByCode[direct.code] = Math.max(approvedGradeByCode[direct.code] ?? 0, grade);
+      }
+    }
+  }
+
+  const enrolledByExact = new Map<string, string>();
+  const enrolledByFlex = new Map<string, string>();
+
+  for (const ins of inscripciones) {
+    if (!ins.asignatura) continue;
+    const exactKey = normalizeSubjectName(ins.asignatura);
+    const flexKey = normalizeForHomologation(ins.asignatura);
+    if (exactKey) enrolledByExact.set(exactKey, ins.asignatura);
+    if (flexKey) enrolledByFlex.set(flexKey, ins.asignatura);
+
+    const direct = findCurriculumSubject(curriculum, ins.asignatura);
+    if (direct && !approvedCodes.has(direct.code)) {
+      const guardedOldKeys = multiOldGuardByCode.get(direct.code);
+      if (!guardedOldKeys || !guardedOldKeys.has(flexKey)) {
+        inProgressCodes.add(direct.code);
+      }
+    }
+  }
+
+  const lookupApproved = (oldName: string): ApprovedRecord | null => {
+    const exact = approvedByExact.get(normalizeSubjectName(oldName));
+    if (exact) return exact;
+    return approvedByFlex.get(normalizeForHomologation(oldName)) ?? null;
+  };
+
+  const hasEnrolled = (oldName: string): boolean => {
+    return (
+      enrolledByExact.has(normalizeSubjectName(oldName)) ||
+      enrolledByFlex.has(normalizeForHomologation(oldName))
+    );
+  };
+
+  // 2) Evaluar tablas oficiales de homologación Plan 2013 → Plan 2023
+  for (const rule of rules) {
+    const matchedApproved: ApprovedRecord[] = [];
+    for (const oldName of rule.fromOld) {
+      const rec = lookupApproved(oldName);
+      if (rec) matchedApproved.push(rec);
+    }
+
+    const allOldApproved = matchedApproved.length === rule.fromOld.length;
+    const minMatchedYear = matchedApproved.reduce<number | null>(
+      (acc, r) =>
+        r.minYear !== null ? (acc === null ? r.minYear : Math.min(acc, r.minYear)) : acc,
+      null,
+    );
+    const passesPlanGuard =
+      !rule.requiresPlan2013 || isPlan2013 || (minMatchedYear !== null && minMatchedYear <= 2023);
+
+    if (allOldApproved && passesPlanGuard) {
+      const bestGrade = matchedApproved.reduce((acc, r) => Math.max(acc, r.grade), 0);
+      const sourceLabel = rule.fromOld.join(" + ");
+      const isMultiRule = rule.fromOld.length > 1 || rule.toNewCodes.length > 1;
+
+      for (const code of rule.toNewCodes) {
+        if (!validCodes.has(code)) continue;
+        const alreadyDirect = directApprovedCodes.has(code);
+        approvedCodes.add(code);
+        if (bestGrade > 0) {
+          approvedGradeByCode[code] = Math.max(approvedGradeByCode[code] ?? 0, bestGrade);
+        }
+        // Registrar trazabilidad de homologación si no era un match idéntico Plan 2023 o si es regla 1→N / N→1
+        const targetSubj = curriculum.subjects.find((s) => s.code === code);
+        const sameNameAsNew =
+          rule.fromOld.length === 1 &&
+          targetSubj &&
+          normalizeForHomologation(rule.fromOld[0]) === normalizeForHomologation(targetSubj.name);
+
+        if (!alreadyDirect || (isMultiRule && !sameNameAsNew) || !sameNameAsNew) {
+          homologatedByCode[code] = sourceLabel;
+        }
+        inProgressCodes.delete(code);
+      }
+    } else if (!rule.requiresPlan2013 || isPlan2013) {
+      // Si alguna materia requerida está en curso y el resto ya aprobadas, marcar destino(s) en curso
+      const allApprovedOrEnrolled = rule.fromOld.every(
+        (oldName) => lookupApproved(oldName) !== null || hasEnrolled(oldName),
+      );
+      const anyEnrolled = rule.fromOld.some((oldName) => hasEnrolled(oldName));
+      if (allApprovedOrEnrolled && anyEnrolled) {
+        for (const code of rule.toNewCodes) {
+          if (validCodes.has(code) && !approvedCodes.has(code)) {
+            inProgressCodes.add(code);
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    approvedCodes,
+    approvedGradeByCode,
+    homologatedByCode,
+    inProgressCodes,
+    isPlan2013,
+  };
+}
+
 /**
  * Selecciona la malla oficial que mayor cantidad de asignaturas del estudiante contiene
- * (cruzando notas e inscripciones reales). En caso de empate (ej. materias de Ciclo Básico),
- * desempata priorizando la carrera declarada del alumno.
+ * (cruzando notas, inscripciones reales y tablas oficiales de homologación Plan 2013 → 2023).
+ * En caso de empate (ej. materias de Ciclo Básico), desempata priorizando la carrera declarada.
  */
 export function resolveBestCurriculumForStudent(
   notas: NotaFinalData[] = [],
@@ -448,12 +699,9 @@ export function resolveBestCurriculumForStudent(
   careerText?: string | null,
 ): OfficialCurriculum {
   const declared = resolveOfficialCurriculum(careerText);
-  const subjectNames = [
-    ...notas.map((n) => n.asignatura),
-    ...inscripciones.map((i) => i.asignatura),
-  ].filter((name): name is string => Boolean(name && name.trim()));
+  const hasRecords = notas.length > 0 || inscripciones.length > 0;
 
-  if (subjectNames.length === 0) {
+  if (!hasRecords) {
     return declared ?? OFFICIAL_CURRICULA[0];
   }
 
@@ -461,11 +709,11 @@ export function resolveBestCurriculumForStudent(
   let bestScore = -1;
 
   for (const cur of OFFICIAL_CURRICULA) {
-    const matchedCodes = new Set<string>();
-    for (const rawName of subjectNames) {
-      const match = findCurriculumSubject(cur, rawName);
-      if (match) matchedCodes.add(match.code);
-    }
+    const resolved = resolveStudentCurriculumMatches(cur, notas, inscripciones);
+    const matchedCodes = new Set<string>([
+      ...resolved.approvedCodes,
+      ...resolved.inProgressCodes,
+    ]);
     const tieBreaker = declared && cur.careerKey === declared.careerKey ? 0.5 : 0;
     const score = matchedCodes.size + tieBreaker;
     if (score > bestScore) {
@@ -571,29 +819,8 @@ export function buildOfficialCurriculumBlocks(
   notas: NotaFinalData[],
   inscripciones: InscripcionData[],
 ): SemesterCurriculumBlock[] {
-  const approvedCodes = new Set<string>();
-  const approvedGradeByCode = new Map<string, number>();
-  const inProgressCodes = new Set<string>();
-
-  for (const nota of notas) {
-    const esAprobada = Boolean(nota.aprobado && nota.nota && nota.nota >= 2);
-    if (!esAprobada) continue;
-    const match = findCurriculumSubject(curriculum, nota.asignatura);
-    if (match) {
-      approvedCodes.add(match.code);
-      if (typeof nota.nota === "number") {
-        const prev = approvedGradeByCode.get(match.code) ?? 0;
-        approvedGradeByCode.set(match.code, Math.max(prev, nota.nota));
-      }
-    }
-  }
-
-  for (const ins of inscripciones) {
-    const match = findCurriculumSubject(curriculum, ins.asignatura);
-    if (match && !approvedCodes.has(match.code)) {
-      inProgressCodes.add(match.code);
-    }
-  }
+  const { approvedCodes, approvedGradeByCode, homologatedByCode, inProgressCodes } =
+    resolveStudentCurriculumMatches(curriculum, notas, inscripciones);
 
   const byCode = new Map(curriculum.subjects.map((s) => [s.code, s]));
   const maxSem = Math.max(...curriculum.subjects.map((s) => s.semester));
@@ -605,12 +832,17 @@ export function buildOfficialCurriculumBlocks(
 
     const courses: CurriculumCourse[] = semSubjects.map((subj) => {
       if (approvedCodes.has(subj.code)) {
-        const grade = approvedGradeByCode.get(subj.code);
+        const grade = approvedGradeByCode[subj.code];
+        const homolFrom = homologatedByCode[subj.code];
         return {
           code: subj.code,
           name: subj.name,
           status: "APROBADA",
-          gradeText: grade ? `Aprobada • Nota ${grade}` : "Aprobada",
+          gradeText: homolFrom
+            ? `Homologada (${homolFrom})${grade ? ` • Nota ${grade}` : ""}`
+            : grade
+              ? `Aprobada • Nota ${grade}`
+              : "Aprobada",
           credits: 4,
         };
       }

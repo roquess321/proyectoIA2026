@@ -17,6 +17,7 @@
 		normalizeSubjectName,
 		resolveBestCurriculumForStudent,
 		resolveOfficialCurriculum,
+		resolveStudentCurriculumMatches,
 		type OfficialCurriculum,
 		type OfficialCurriculumSubject
 	} from '../../data/mallas-oficiales';
@@ -76,6 +77,8 @@
 	// === TAB 1: MALLA DINÁMICA & PERMANENCIA (10 AÑOS + PRÓRROGA) ===
 	let officialApprovedCodes = $state<string[]>([]);
 	let officialGradeByCode = $state<Record<string, number>>({});
+	let homologatedByCode = $state<Record<string, string>>({});
+	let isPlan2013Detected = $state(false);
 	let simulatedApprovedCodes = $state<string[]>([]);
 	let inProgressCodes = $state<string[]>([]);
 	let cicloInicio = $state('2020-01');
@@ -85,31 +88,23 @@
 	let filterCycle = $state<'todos' | 'CB' | 'CP' | 'habilitadas'>('todos');
 
 	const user = $derived(authState.user);
+	const homologatedCount = $derived(Object.keys(homologatedByCode).length);
 
 	function applyInswebApproved(
 		summary: EstudianteSummary,
 		targetCurriculum: OfficialCurriculum = curriculum
 	): void {
-		const app = new Set<string>();
-		const gradesMap: Record<string, number> = {};
-		const cur = new Set<string>();
-		for (const nota of summary.notas || []) {
-			if (nota.aprobado && typeof nota.nota === 'number' && nota.nota >= 2) {
-				const match = findCurriculumSubject(targetCurriculum, nota.asignatura);
-				if (match) {
-					app.add(match.code);
-					gradesMap[match.code] = Math.max(gradesMap[match.code] ?? 0, nota.nota);
-				}
-			}
-		}
-		for (const ins of summary.inscripciones || []) {
-			const match = findCurriculumSubject(targetCurriculum, ins.asignatura);
-			if (match && !app.has(match.code)) cur.add(match.code);
-		}
-		officialApprovedCodes = Array.from(app);
-		officialGradeByCode = gradesMap;
-		simulatedApprovedCodes = simulatedApprovedCodes.filter((c) => !app.has(c));
-		inProgressCodes = Array.from(cur);
+		const matched = resolveStudentCurriculumMatches(
+			targetCurriculum,
+			summary.notas || [],
+			summary.inscripciones || []
+		);
+		officialApprovedCodes = Array.from(matched.approvedCodes);
+		officialGradeByCode = matched.approvedGradeByCode;
+		homologatedByCode = matched.homologatedByCode;
+		isPlan2013Detected = matched.isPlan2013;
+		simulatedApprovedCodes = simulatedApprovedCodes.filter((c) => !matched.approvedCodes.has(c));
+		inProgressCodes = Array.from(matched.inProgressCodes);
 
 		// Inferir año de inicio aproximado a partir del acta más antigua si existe
 		const years = (summary.notas || [])
@@ -134,6 +129,8 @@
 		} else {
 			officialApprovedCodes = [];
 			officialGradeByCode = {};
+			homologatedByCode = {};
+			isPlan2013Detected = false;
 			inProgressCodes = [];
 		}
 	}
@@ -805,6 +802,8 @@
 			loadSavedScheduleForUser(currentCedula);
 			officialApprovedCodes = [];
 			officialGradeByCode = {};
+			homologatedByCode = {};
+			isPlan2013Detected = false;
 			simulatedApprovedCodes = [];
 			inProgressCodes = [];
 
@@ -1002,6 +1001,17 @@
 						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Habilitada</span>
 						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Req. Especial</span>
 						<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Bloqueada</span>
+						{#if homologatedCount > 0}
+							<span
+								class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold text-[11px]"
+								title={isPlan2013Detected
+									? 'Plan 2013 detectado: materias cruzadas con la tabla oficial de equivalencias FIUNA (Plan 2013 → 2023)'
+									: 'Materias equivalentes cruzadas con la tabla oficial FIUNA (Plan 2013 → 2023)'}
+							>
+								<span class="material-symbols-outlined text-[13px]">swap_horiz</span>
+								{homologatedCount} homologada{homologatedCount === 1 ? '' : 's'} (2013→2023)
+							</span>
+						{/if}
 					</div>
 
 					<div class="flex items-center gap-2 flex-wrap">
@@ -1075,12 +1085,15 @@
 								{@const dyn = getSubjectDynamicStatus(subj)}
 								{@const isOfficialApproved = officialApprovedSet.has(subj.code)}
 								{@const officialGrade = officialGradeByCode[subj.code]}
+								{@const homolSource = homologatedByCode[subj.code]}
 								<button
 									type="button"
 									disabled={isOfficialApproved}
 									onclick={() => toggleSubjectApproved(subj.code)}
 									title={isOfficialApproved
-										? `Aprobada oficialmente en InsWeb${officialGrade ? ` (Nota ${officialGrade})` : ''} — bloqueada para evitar desmarcado accidental`
+										? homolSource
+											? `Homologada por ${homolSource} (Plan 2013 → 2023)${officialGrade ? ` • Nota ${officialGrade}` : ''} — bloqueada para evitar desmarcado accidental`
+											: `Aprobada oficialmente en InsWeb${officialGrade ? ` (Nota ${officialGrade})` : ''} — bloqueada para evitar desmarcado accidental`
 										: 'Clic para simular aprobación / desmarcar'}
 									class="w-full text-left p-2.5 rounded-lg border transition-all flex items-start gap-2 shadow-2xs {isOfficialApproved
 										? 'bg-emerald-600 border-emerald-700 text-white cursor-default'
@@ -1128,7 +1141,11 @@
 												: 'text-white/85'}"
 										>
 											{#if isOfficialApproved}
-												Oficial{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
+												{#if homolSource}
+													Homol.{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
+												{:else}
+													Oficial{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
+												{/if}
 											{:else if dyn.status === 'aprobada'}
 												Simulada ({subj.code})
 											{:else if dyn.status === 'habilitada'}
