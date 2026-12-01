@@ -15,7 +15,7 @@ import {
   curriculumBlocks as mockCurriculumBlocks,
 } from "../data/academic-history-mock";
 import {
-  resolveOfficialCurriculum,
+  resolveBestCurriculumForStudent,
   getOfficialPrerequisitesAndUnlocks,
   buildOfficialCurriculumBlocks,
 } from "../data/mallas-oficiales";
@@ -160,7 +160,9 @@ export function buildHistoryData(
   const notas = studentData.notas || [];
   const inscripciones = studentData.inscripciones || [];
   const careerLabel = user?.carrera || inscripciones[0]?.carrera || "Ingeniería";
-  const officialCurriculum = resolveOfficialCurriculum(
+  const officialCurriculum = resolveBestCurriculumForStudent(
+    notas,
+    inscripciones,
     `${user?.carrera || ""} ${inscripciones.map((i) => i.carrera || "").join(" ")}`,
   );
 

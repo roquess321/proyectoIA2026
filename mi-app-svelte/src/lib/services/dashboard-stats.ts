@@ -12,7 +12,10 @@ import type {
   NotaFinalData,
 } from "./scraper";
 import type { UserSession } from "../auth-state.svelte";
-import { resolveOfficialCurriculum } from "../data/mallas-oficiales";
+import {
+  resolveBestCurriculumForStudent,
+  resolveStudentCurriculumMatches,
+} from "../data/mallas-oficiales";
 import {
   studentProfile as mockProfile,
   metricCards as mockMetrics,
@@ -140,18 +143,31 @@ export function buildDashboardData(
   const sumaNotas = notasNumericas.reduce((acc, val) => acc + val, 0);
   const promedioPPG = totalNotas > 0 ? +(sumaNotas / totalNotas).toFixed(2) : 0;
 
-  // 2. MATERIAS APROBADAS Y AVANCE DE MALLA
-  const materiasAprobadas = notas.filter(
+  // 2. MATERIAS APROBADAS Y AVANCE DE MALLA (filtradas por la carrera principal del alumno)
+  // Selecciona la malla oficial que mayor cantidad de materias del alumno contiene
+  // (discriminando materias de otras carreras en estudiantes que cursan doble titulación)
+  const careerHint = `${user.carrera || ""} ${inscripciones.map((i) => i.carrera || "").join(" ")}`;
+  const primaryCurriculum = resolveBestCurriculumForStudent(
+    notas,
+    inscripciones,
+    careerHint,
+  );
+  const curriculumMatches = resolveStudentCurriculumMatches(
+    primaryCurriculum,
+    notas,
+    inscripciones,
+  );
+
+  const materiasAprobadasTotales = notas.filter(
     (n) =>
       n.aprobado || (n.nota !== undefined && n.nota !== null && n.nota >= 2),
-  );
-  const totalAprobadas = materiasAprobadas.length;
+  ).length;
+  const totalAprobadas =
+    curriculumMatches.approvedCodes.size > 0
+      ? curriculumMatches.approvedCodes.size
+      : materiasAprobadasTotales;
 
-  // Malla oficial de la carrera si está disponible (ej. Mecatrónica Plan 2023 = 62 asignaturas)
-  const officialCurriculum = resolveOfficialCurriculum(
-    `${user.carrera || ""} ${inscripciones.map((i) => i.carrera || "").join(" ")}`,
-  );
-  const totalMateriasMalla = officialCurriculum?.totalSubjects ?? 54;
+  const totalMateriasMalla = primaryCurriculum.totalSubjects;
   const faltantes = Math.max(0, totalMateriasMalla - totalAprobadas);
   const progressPercent = Math.min(
     100,
@@ -159,6 +175,10 @@ export function buildDashboardData(
   );
   const creditosEstimados = totalAprobadas * 4;
   const totalCreditos = totalMateriasMalla * 4;
+  const primaryCareerShort = primaryCurriculum.careerName.replace(
+    /^Ingenier[íi]a\s+/i,
+    "Ing. ",
+  );
 
   // 3. SEMESTRE ACTUAL OFICIAL (semestre de la asignatura inscrita más baja)
   let minSemestre: number | null = null;
@@ -430,11 +450,11 @@ export function buildDashboardData(
       id: "malla",
       title: "Malla Curricular",
       value: `${totalAprobadas}`,
-      unit: "aprobadas",
+      unit: `de ${totalMateriasMalla}`,
       icon: "fact_check",
       footerType: "split",
       leftLabel: `Faltantes: ${faltantes} materias`,
-      rightLabel: planInfo,
+      rightLabel: primaryCareerShort,
     },
     {
       id: "carga",
