@@ -57,15 +57,15 @@
 	<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 		<div class="flex flex-col">
 			<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
-				Escenarios en Examen Final &amp; Diagnóstico Temporal
+				Qué necesitás en el Examen Final
 			</h2>
 			<span class="font-body-sm text-body-sm text-on-surface-variant">
 				{#if abacoProjection}
-					Cálculo exacto según Ábaco Oficial FIUNA con tu Promedio de Proceso de InsWeb ({abacoProjection.processPercent}%)
+					Según el Ábaco FIUNA con tu promedio de proceso ({abacoProjection.processPercent}%)
 				{:else if subject.hasOfficialWeights && totalProcess !== null}
-					Requerimientos sobre el examen de 50 puntos acumulativos según ponderación FIUNA
+					Puntaje necesario en el final según tu proceso actual
 				{:else}
-					El motor IA predice tu probabilidad de aprobación; el Ábaco de Examen Final se activa al completarse el Promedio Ponderado en InsWeb
+					Cuando InsWeb publique tu promedio de proceso, acá vas a ver qué nota necesitás en el final
 				{/if}
 			</span>
 		</div>
@@ -73,11 +73,11 @@
 			class="font-label-sm text-label-sm bg-surface-container-high text-on-surface font-semibold px-2.5 py-1 rounded self-start sm:self-center"
 		>
 			{#if abacoProjection}
-				Ábaco FIUNA • Proceso {abacoProjection.processPercent}%
+				Proceso: {abacoProjection.processPercent}%
 			{:else if subject.hasOfficialWeights && totalProcess !== null}
-				Ponderación 50% Proceso / 50% Final
+				50% Proceso / 50% Final
 			{:else}
-				Esperando Promedio Ponderado InsWeb
+				Esperando nota de proceso
 			{/if}
 		</span>
 	</div>
@@ -87,14 +87,14 @@
 			<div class="p-space-md rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-500/30 flex items-start gap-3">
 				<span class="material-symbols-outlined text-rose-500 text-xl shrink-0 mt-0.5">warning</span>
 				<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
-					Tu promedio de proceso oficial en InsWeb es <strong>{abacoProjection.processPercent}%</strong>, por debajo del mínimo de <strong>50%</strong> requerido en el Ábaco Oficial FIUNA para habilitar el examen final. Necesitás rendir recuperatorio para alcanzar el derecho a examen.
+					Tu promedio de proceso es <strong>{abacoProjection.processPercent}%</strong>, todavía por debajo del <strong>50%</strong> mínimo para habilitar el examen final. Vas a necesitar rendir recuperatorio para tener derecho a examen.
 				</p>
 			</div>
 		{:else if abacoProjection.exoneration.cicloBasico || abacoProjection.exoneration.cicloProfesional}
 			<div class="p-space-md rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/30 flex items-start gap-3">
 				<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-xl shrink-0 mt-0.5">workspace_premium</span>
 				<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
-					<strong>¡Calificás para Exoneración según el Ábaco FIUNA!</strong> Con <strong>{abacoProjection.processPercent}%</strong> de proceso:
+					<strong>¡Podés exonerar la materia!</strong> Con <strong>{abacoProjection.processPercent}%</strong> de proceso obtenés:
 					{#if abacoProjection.exoneration.cicloBasico}
 						<span><strong>Ciclo Básico (CB): Nota {abacoProjection.exoneration.cicloBasico}</strong></span>
 					{/if}
@@ -104,9 +104,9 @@
 					{#if abacoProjection.exoneration.cicloProfesional}
 						<span><strong>Ciclo Profesional (CP): Nota {abacoProjection.exoneration.cicloProfesional}</strong></span>
 					{:else}
-						<span> (en Ciclo Profesional la exoneración inicia desde 81%).</span>
+						<span> (en Ciclo Profesional se exonera desde 81%).</span>
 					{/if}
-					Si decidís rendir el final para mejorar calificación, estos son los puntajes mínimos exactos:
+					Si igual querés rendir el final para subir tu nota, esto es lo que necesitás:
 				</p>
 			</div>
 		{/if}
@@ -134,16 +134,16 @@
 						<span class="font-label-sm text-label-sm text-on-surface-variant">
 							{#if sc.reachable && sc.minFinalPercent !== null}
 								{#if sc.minFinalPercent <= 40}
-									Mínimo reglamentario (40%)
+									Con el mínimo (40%) ya alcanzás
 								{:else if sc.minFinalPercent <= 65}
-									Exigencia moderada
+									Meta accesible
 								{:else if sc.minFinalPercent <= 80}
-									Exigencia alta
+									Exige buen repaso
 								{:else}
-									Exigencia máxima ({sc.threshold}%)
+									Exige un final casi perfecto
 								{/if}
 							{:else}
-								Requiere ≥ 50% en proceso
+								Necesitás 50% en proceso
 							{/if}
 						</span>
 					</div>
@@ -154,7 +154,7 @@
 						></div>
 					</div>
 					<span class="font-code-num text-code-num text-on-surface-variant text-right mt-1.5 font-medium">
-						Ábaco FIUNA • Umbral {sc.threshold}%
+						Desde {sc.threshold}% total
 					</span>
 				</div>
 			{/each}
@@ -190,7 +190,7 @@
 					></div>
 				</div>
 				<span class="font-code-num text-code-num text-secondary text-right mt-1.5 font-medium">
-					Ref. aritmética: {factibilidadN2}%
+					Posibilidad estimada: {factibilidadN2}%
 				</span>
 			</div>
 
@@ -212,7 +212,7 @@
 							Inalcanzable
 						{/if}
 					</span>
-					<span class="font-label-sm text-label-sm text-on-surface-variant">Exigencia media</span>
+					<span class="font-label-sm text-label-sm text-on-surface-variant">Meta intermedia</span>
 				</div>
 				<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
 					<div
@@ -221,7 +221,7 @@
 					></div>
 				</div>
 				<span class="font-code-num text-code-num text-on-surface-variant text-right mt-1.5 font-medium">
-					Ref. aritmética: {factibilidadN3}%
+					Posibilidad estimada: {factibilidadN3}%
 				</span>
 			</div>
 
@@ -243,7 +243,7 @@
 							Inalcanzable
 						{/if}
 					</span>
-					<span class="font-label-sm text-label-sm text-on-surface-variant">Alta concentración</span>
+					<span class="font-label-sm text-label-sm text-on-surface-variant">Requiere buen repaso</span>
 				</div>
 				<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
 					<div
@@ -252,7 +252,7 @@
 					></div>
 				</div>
 				<span class="font-code-num text-code-num text-outline text-right mt-1.5 font-medium">
-					Ref. aritmética: {factibilidadN4}%
+					Posibilidad estimada: {factibilidadN4}%
 				</span>
 			</div>
 
@@ -278,7 +278,7 @@
 					</span>
 					<span class="font-label-sm text-label-sm text-rose-500 font-semibold">
 						{#if isN5Reachable}
-							Alta exigencia (95%)
+							Meta muy alta (95%)
 						{:else}
 							No alcanzable
 						{/if}
@@ -291,7 +291,7 @@
 					></div>
 				</div>
 				<span class="font-code-num text-code-num text-rose-500 text-right mt-1.5 font-medium">
-					Límite por P1: {subject.p1 !== null ? (subject.p1 < 10 ? `0${subject.p1}` : subject.p1) : '--'}/{subject.p1Max}
+					Según tu 1er Parcial: {subject.p1 !== null ? (subject.p1 < 10 ? `0${subject.p1}` : subject.p1) : '--'}/{subject.p1Max}
 				</span>
 			</div>
 		</div>
@@ -299,12 +299,12 @@
 		<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
 			<span class="material-symbols-outlined text-secondary text-xl shrink-0 mt-0.5">info</span>
 			<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-				El cálculo exacto de nota en examen final mediante el <strong>Ábaco Oficial FIUNA</strong> se habilitará automáticamente cuando InsWeb publique tu <strong>Promedio Ponderado</strong> de proceso (al completarse todas las evaluaciones parciales). Mientras tanto, el motor IA sigue proyectando tu probabilidad de aprobación arriba.
+				Apenas InsWeb publique tu <strong>promedio de proceso</strong> (al terminar los parciales), acá te vamos a mostrar exactamente cuánto necesitás en el final para sacar 2, 3, 4 o 5. Mientras tanto, arriba podés seguir simulando tus chances de aprobar.
 			</p>
 		</div>
 	{/if}
 
-	<!-- Diagnóstico ML + Serie Temporal Real o Guía Local -->
+	<!-- Recomendación según tu avance -->
 	<div
 		class="bg-surface-container-high/50 p-space-md rounded-lg flex items-center gap-space-md mt-space-xs"
 	>
@@ -318,16 +318,16 @@
 		<div class="flex flex-col gap-1">
 			{#if mlPrediction}
 				<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-secondary">
-					Diagnóstico &amp; Serie Temporal (Backend ML + LSTM)
+					Recomendación para tu proceso
 				</span>
 				<p class="font-body-md text-body-md text-on-surface">
-					<strong class="font-semibold text-primary">Recomendación del Motor IA:</strong>
+					<strong class="font-semibold text-primary">Sugerencia:</strong>
 					{mlPrediction.resumen.recomendacion}
 				</p>
 				{#if mlPrediction.resumen.analisis_serie_temporal}
 					<p class="font-body-sm text-body-sm text-on-surface-variant">
 						{#if mlPrediction.resumen.analisis_serie_temporal.tendencia}
-							<strong class="text-on-surface">Tendencia:</strong>
+							<strong class="text-on-surface">Cómo venís:</strong>
 							{mlPrediction.resumen.analisis_serie_temporal.tendencia}.
 						{/if}
 						{#if mlPrediction.resumen.analisis_serie_temporal.comparativa?.analisis_comparativo}
@@ -337,25 +337,25 @@
 				{/if}
 			{:else if mlSequential}
 				<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-secondary">
-					Diagnóstico Secuencial Real ({mlSequential.hito})
+					Resumen según tu avance ({mlSequential.hito})
 				</span>
 				<p class="font-body-md text-body-md text-on-surface">
-					<strong class="font-semibold text-primary">Recomendación Temporal:</strong>
+					<strong class="font-semibold text-primary">Sugerencia:</strong>
 					{mlSequential.recomendacion}
 				</p>
 				<p class="font-body-sm text-body-sm text-on-surface-variant">
-					<strong class="text-on-surface">Tendencia:</strong> {mlSequential.tendencia}.
+					<strong class="text-on-surface">Cómo venís:</strong> {mlSequential.tendencia}.
 					{#if mlSequential.comparativa_modelos?.consenso?.analisis_comparativo}
 						{mlSequential.comparativa_modelos.consenso.analisis_comparativo}
 					{/if}
 				</p>
 			{:else}
 				<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-secondary">
-					Guía Orientativa Local (conecta el backend FastAPI para inferencia real)
+					Orientación general
 				</span>
 				<p class="font-body-md text-body-md text-on-surface">
 					<strong class="font-semibold text-primary">
-						{subject.p1 !== null ? `Base P1 (${subject.p1}/${subject.p1Max}) / P2 (${p2Value}/${subject.p2Max}):` : 'Estado:'}
+						{subject.p1 !== null ? 'Con tus notas actuales:' : 'Estado:'}
 					</strong>
 					{subject.historicalInsight}
 				</p>
