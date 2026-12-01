@@ -101,7 +101,7 @@
 					</span>
 				</div>
 				<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
-					Pronóstico Cuantitativo de Habilitación &amp; Rendimiento
+					Simulador de Notas y Aprobación
 				</h1>
 			</div>
 		</div>
