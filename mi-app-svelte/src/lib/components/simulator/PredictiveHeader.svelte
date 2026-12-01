@@ -97,7 +97,7 @@
 					<span
 						class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold"
 					>
-						Simulador Neural FIUNA
+						Simulador Académico FIUNA
 					</span>
 					<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span>
 					<span class="font-code-num text-code-num text-outline">
