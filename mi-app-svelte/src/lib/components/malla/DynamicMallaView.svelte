@@ -909,7 +909,133 @@
 
 	<!-- ==================== TAB 1: MALLA DINÁMICA ==================== -->
 	{#if activeTab === 'malla'}
-		<!-- Panel Superior: Permanencia + KPIs de Avance -->
+		<!-- Filtro rápido -->
+		<div class="flex items-center gap-2 flex-wrap">
+			{#each [
+				{ id: 'todos', label: 'Todos los semestres (1°–10°)' },
+				{ id: 'CB', label: 'Cursos Básicos (1°–4°)' },
+				{ id: 'CP', label: 'Cursos Profesionales (5°–10°)' },
+				{ id: 'habilitadas', label: 'Solo Habilitadas ahora' }
+			] as const as f}
+				<button
+					type="button"
+					onclick={() => (filterCycle = f.id)}
+					class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer {filterCycle === f.id
+						? 'bg-primary-container text-white'
+						: 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface border border-outline-variant/30'}"
+				>
+					{f.label}
+				</button>
+			{/each}
+		</div>
+
+		<!-- Carril Horizontal de los 10 Semestres lado a lado con scrollbar nativo -->
+		<div class="malla-scroll-x flex gap-space-sm overflow-x-auto pb-3">
+			{#each semesters as sem}
+				{@const semSubjects = curriculum.subjects.filter((s) => {
+					if (s.semester !== sem) return false;
+					if (filterCycle === 'CB') return s.cycle === 'CB';
+					if (filterCycle === 'CP') return s.cycle === 'CP';
+					if (filterCycle === 'habilitadas') return getSubjectDynamicStatus(s).status === 'habilitada';
+					return true;
+				})}
+				{#if semSubjects.length > 0}
+					<div class="w-56 sm:w-60 shrink-0 bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-2">
+						<div class="flex items-center justify-between pb-1.5 border-b border-outline-variant/20">
+							<span class="font-label-md text-sm font-bold text-on-surface">
+								{sem}° Semestre
+							</span>
+							<span class="font-code-num text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
+								{sem <= 4 ? 'CB' : 'CP'}
+							</span>
+						</div>
+
+						<div class="flex flex-col gap-1.5">
+							{#each semSubjects as subj (subj.code)}
+								{@const dyn = getSubjectDynamicStatus(subj)}
+								{@const isOfficialApproved = officialApprovedSet.has(subj.code)}
+								{@const officialGrade = officialGradeByCode[subj.code]}
+								{@const homolSource = homologatedByCode[subj.code]}
+								<button
+									type="button"
+									disabled={isOfficialApproved}
+									onclick={() => toggleSubjectApproved(subj.code)}
+									title={isOfficialApproved
+										? homolSource
+											? `Homologada por ${homolSource} (Plan 2013 → 2023)${officialGrade ? ` • Nota ${officialGrade}` : ''} — bloqueada para evitar desmarcado accidental`
+											: `Aprobada oficialmente en InsWeb${officialGrade ? ` (Nota ${officialGrade})` : ''} — bloqueada para evitar desmarcado accidental`
+										: 'Clic para simular aprobación / desmarcar'}
+									class="w-full text-left p-2.5 rounded-lg border transition-all flex items-start gap-2 shadow-2xs {isOfficialApproved
+										? 'bg-emerald-600 border-emerald-700 text-white cursor-default'
+										: dyn.status === 'aprobada'
+											? 'bg-emerald-500 border-emerald-600 text-white cursor-pointer hover:bg-emerald-600'
+											: dyn.status === 'habilitada'
+												? 'bg-sky-500 border-sky-600 text-white cursor-pointer hover:bg-sky-600'
+												: dyn.status === 'especial'
+													? 'bg-amber-500 border-amber-600 text-white cursor-pointer hover:bg-amber-600'
+													: 'bg-slate-200 border-slate-300 text-slate-700 dark:bg-slate-700/80 dark:border-slate-600 dark:text-slate-200 cursor-pointer hover:bg-slate-300/80 dark:hover:bg-slate-700'}"
+								>
+									<span
+										class="material-symbols-outlined text-base mt-0.5 shrink-0 {dyn.status === 'bloqueada'
+											? 'text-slate-500 dark:text-slate-400'
+											: 'text-white'}"
+									>
+										{isOfficialApproved
+											? 'verified'
+											: dyn.status === 'aprobada'
+												? 'check_box'
+												: dyn.status === 'habilitada'
+													? 'check_box_outline_blank'
+													: dyn.status === 'especial'
+														? 'gavel'
+														: 'lock'}
+									</span>
+									<div class="flex flex-col min-w-0 flex-1">
+										<div class="flex items-center justify-between gap-1">
+											<span class="font-label-sm text-xs font-semibold leading-snug">
+												{subj.name}
+											</span>
+											{#if isOfficialApproved}
+												<span class="material-symbols-outlined text-[13px] text-white/85 shrink-0" title="Bloqueada (Acta oficial)">
+													lock
+												</span>
+											{:else if inProgressSet.has(subj.code) && dyn.status !== 'aprobada'}
+												<span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-black/25 text-white shrink-0">
+													Cursando
+												</span>
+											{/if}
+										</div>
+										<span
+											class="font-code-num text-[10px] mt-0.5 truncate {dyn.status === 'bloqueada'
+												? 'text-slate-500 dark:text-slate-300/80'
+												: 'text-white/85'}"
+										>
+											{#if isOfficialApproved}
+												{#if homolSource}
+													Homol.{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
+												{:else}
+													Oficial{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
+												{/if}
+											{:else if dyn.status === 'aprobada'}
+												Simulada ({subj.code})
+											{:else if dyn.status === 'habilitada'}
+												Habilitada • {subj.code}
+											{:else if dyn.status === 'especial'}
+												{subj.ruleNote}
+											{:else}
+												Falta: {dyn.missing.map((c) => byCode.get(c)?.code ?? c).join(', ')}
+											{/if}
+										</span>
+									</div>
+								</button>
+							{/each}
+						</div>
+					</div>
+				{/if}
+			{/each}
+		</div>
+
+		<!-- Panel Inferior: Permanencia + KPIs de Avance -->
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
 			<!-- Control de Permanencia (Regla 10 años + Prórroga) -->
 			<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
@@ -1038,132 +1164,6 @@
 					</div>
 				</div>
 			</div>
-		</div>
-
-		<!-- Filtro rápido -->
-		<div class="flex items-center gap-2 flex-wrap">
-			{#each [
-				{ id: 'todos', label: 'Todos los semestres (1°–10°)' },
-				{ id: 'CB', label: 'Cursos Básicos (1°–4°)' },
-				{ id: 'CP', label: 'Cursos Profesionales (5°–10°)' },
-				{ id: 'habilitadas', label: 'Solo Habilitadas ahora' }
-			] as const as f}
-				<button
-					type="button"
-					onclick={() => (filterCycle = f.id)}
-					class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer {filterCycle === f.id
-						? 'bg-primary-container text-white'
-						: 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface border border-outline-variant/30'}"
-				>
-					{f.label}
-				</button>
-			{/each}
-		</div>
-
-		<!-- Carril Horizontal de los 10 Semestres lado a lado con scrollbar nativo -->
-		<div class="malla-scroll-x flex gap-space-sm overflow-x-auto pb-3">
-			{#each semesters as sem}
-				{@const semSubjects = curriculum.subjects.filter((s) => {
-					if (s.semester !== sem) return false;
-					if (filterCycle === 'CB') return s.cycle === 'CB';
-					if (filterCycle === 'CP') return s.cycle === 'CP';
-					if (filterCycle === 'habilitadas') return getSubjectDynamicStatus(s).status === 'habilitada';
-					return true;
-				})}
-				{#if semSubjects.length > 0}
-					<div class="w-56 sm:w-60 shrink-0 bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-2">
-						<div class="flex items-center justify-between pb-1.5 border-b border-outline-variant/20">
-							<span class="font-label-md text-sm font-bold text-on-surface">
-								{sem}° Semestre
-							</span>
-							<span class="font-code-num text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
-								{sem <= 4 ? 'CB' : 'CP'}
-							</span>
-						</div>
-
-						<div class="flex flex-col gap-1.5">
-							{#each semSubjects as subj (subj.code)}
-								{@const dyn = getSubjectDynamicStatus(subj)}
-								{@const isOfficialApproved = officialApprovedSet.has(subj.code)}
-								{@const officialGrade = officialGradeByCode[subj.code]}
-								{@const homolSource = homologatedByCode[subj.code]}
-								<button
-									type="button"
-									disabled={isOfficialApproved}
-									onclick={() => toggleSubjectApproved(subj.code)}
-									title={isOfficialApproved
-										? homolSource
-											? `Homologada por ${homolSource} (Plan 2013 → 2023)${officialGrade ? ` • Nota ${officialGrade}` : ''} — bloqueada para evitar desmarcado accidental`
-											: `Aprobada oficialmente en InsWeb${officialGrade ? ` (Nota ${officialGrade})` : ''} — bloqueada para evitar desmarcado accidental`
-										: 'Clic para simular aprobación / desmarcar'}
-									class="w-full text-left p-2.5 rounded-lg border transition-all flex items-start gap-2 shadow-2xs {isOfficialApproved
-										? 'bg-emerald-600 border-emerald-700 text-white cursor-default'
-										: dyn.status === 'aprobada'
-											? 'bg-emerald-500 border-emerald-600 text-white cursor-pointer hover:bg-emerald-600'
-											: dyn.status === 'habilitada'
-												? 'bg-sky-500 border-sky-600 text-white cursor-pointer hover:bg-sky-600'
-												: dyn.status === 'especial'
-													? 'bg-amber-500 border-amber-600 text-white cursor-pointer hover:bg-amber-600'
-													: 'bg-slate-200 border-slate-300 text-slate-700 dark:bg-slate-700/80 dark:border-slate-600 dark:text-slate-200 cursor-pointer hover:bg-slate-300/80 dark:hover:bg-slate-700'}"
-								>
-									<span
-										class="material-symbols-outlined text-base mt-0.5 shrink-0 {dyn.status === 'bloqueada'
-											? 'text-slate-500 dark:text-slate-400'
-											: 'text-white'}"
-									>
-										{isOfficialApproved
-											? 'verified'
-											: dyn.status === 'aprobada'
-												? 'check_box'
-												: dyn.status === 'habilitada'
-													? 'check_box_outline_blank'
-													: dyn.status === 'especial'
-														? 'gavel'
-														: 'lock'}
-									</span>
-									<div class="flex flex-col min-w-0 flex-1">
-										<div class="flex items-center justify-between gap-1">
-											<span class="font-label-sm text-xs font-semibold leading-snug">
-												{subj.name}
-											</span>
-											{#if isOfficialApproved}
-												<span class="material-symbols-outlined text-[13px] text-white/85 shrink-0" title="Bloqueada (Acta oficial)">
-													lock
-												</span>
-											{:else if inProgressSet.has(subj.code) && dyn.status !== 'aprobada'}
-												<span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-black/25 text-white shrink-0">
-													Cursando
-												</span>
-											{/if}
-										</div>
-										<span
-											class="font-code-num text-[10px] mt-0.5 truncate {dyn.status === 'bloqueada'
-												? 'text-slate-500 dark:text-slate-300/80'
-												: 'text-white/85'}"
-										>
-											{#if isOfficialApproved}
-												{#if homolSource}
-													Homol.{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
-												{:else}
-													Oficial{officialGrade ? ` • Nota ${officialGrade}` : ''} ({subj.code})
-												{/if}
-											{:else if dyn.status === 'aprobada'}
-												Simulada ({subj.code})
-											{:else if dyn.status === 'habilitada'}
-												Habilitada • {subj.code}
-											{:else if dyn.status === 'especial'}
-												{subj.ruleNote}
-											{:else}
-												Falta: {dyn.missing.map((c) => byCode.get(c)?.code ?? c).join(', ')}
-											{/if}
-										</span>
-									</div>
-								</button>
-							{/each}
-						</div>
-					</div>
-				{/if}
-			{/each}
 		</div>
 
 	<!-- ==================== TAB 2: PLANIFICADOR DE HORARIO ==================== -->
