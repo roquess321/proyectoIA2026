@@ -65,6 +65,8 @@ class ScraperStatusResponse(BaseModel):
     sqlite_ready: bool
     estudiantes_count: int = 0
     active_jobs: int = 0
+    queued_jobs: int = 0
+    max_concurrent_jobs: int = 1
     student_synced: Optional[bool] = None
     student_last_sync: Optional[datetime] = None
     student_inscripciones_count: Optional[int] = None

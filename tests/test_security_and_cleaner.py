@@ -212,5 +212,116 @@ class TestScheduleCareerFiltering(unittest.TestCase):
             )
 
 
+class TestScraperQueueManager(unittest.TestCase):
+    def test_fifo_serialization_and_queue_updates(self) -> None:
+        import threading
+        import time
+        from backend.services.scraper.queue_manager import ScraperQueueManager
+
+        qm = ScraperQueueManager(max_concurrent=1, max_queued=4, wait_timeout_seconds=5.0)
+        order: list[str] = []
+        queue_events: list[tuple[str, int, int]] = []
+        first_entered = threading.Event()
+        release_first = threading.Event()
+
+        def run_job(ci: str, hold: bool = False) -> None:
+            def on_upd(pos: int, total: int) -> None:
+                queue_events.append((ci, pos, total))
+
+            with qm.acquire(ci, on_queue_update=on_upd):
+                order.append(f"start:{ci}")
+                if hold:
+                    first_entered.set()
+                    release_first.wait(timeout=3.0)
+                else:
+                    time.sleep(0.05)
+                order.append(f"end:{ci}")
+
+        t1 = threading.Thread(target=run_job, args=("1001", True))
+        t1.start()
+        self.assertTrue(first_entered.wait(timeout=2.0))
+
+        t2 = threading.Thread(target=run_job, args=("1002", False))
+        t3 = threading.Thread(target=run_job, args=("1003", False))
+        t2.start()
+        time.sleep(0.05)
+        t3.start()
+        time.sleep(0.05)
+
+        st = qm.get_status()
+        self.assertEqual(st["active_jobs"], 1)
+        self.assertEqual(st["queued_jobs"], 2)
+
+        release_first.set()
+        t1.join(timeout=3.0)
+        t2.join(timeout=3.0)
+        t3.join(timeout=3.0)
+
+        self.assertEqual(
+            order,
+            ["start:1001", "end:1001", "start:1002", "end:1002", "start:1003", "end:1003"],
+        )
+        self.assertTrue(any(ev[0] == "1002" and ev[1] == 1 for ev in queue_events))
+        self.assertTrue(any(ev[0] == "1003" and ev[1] == 2 for ev in queue_events))
+        self.assertEqual(qm.get_status()["active_jobs"], 0)
+        self.assertEqual(qm.get_status()["queued_jobs"], 0)
+
+    def test_duplicate_cedula_and_queue_full_and_timeout(self) -> None:
+        import threading
+        from backend.services.scraper.queue_manager import (
+            ScraperDuplicateJobError,
+            ScraperQueueFullError,
+            ScraperQueueManager,
+            ScraperQueueTimeoutError,
+        )
+
+        qm = ScraperQueueManager(max_concurrent=1, max_queued=1, wait_timeout_seconds=0.15)
+        entered = threading.Event()
+        release = threading.Event()
+
+        def hold_slot() -> None:
+            with qm.acquire("5555"):
+                entered.set()
+                release.wait(timeout=2.0)
+
+        t1 = threading.Thread(target=hold_slot)
+        t1.start()
+        self.assertTrue(entered.wait(timeout=2.0))
+
+        # 1. Duplicado de cédula activa
+        with self.assertRaises(ScraperDuplicateJobError):
+            with qm.acquire("5555"):
+                pass
+
+        # 2. Encolar segundo trabajo (llena max_queued=1) y verificar timeout
+        t2_error: list[BaseException] = []
+        t2_queued = threading.Event()
+
+        def waiter() -> None:
+            try:
+                with qm.acquire("6666", on_queue_update=lambda _p, _t: t2_queued.set()):
+                    pass
+            except BaseException as exc:
+                t2_error.append(exc)
+
+        t2 = threading.Thread(target=waiter)
+        t2.start()
+        self.assertTrue(t2_queued.wait(timeout=1.0))
+
+        # 3. Cola llena rechaza a un tercer usuario
+        with self.assertRaises(ScraperQueueFullError):
+            with qm.acquire("7777"):
+                pass
+
+        t2.join(timeout=2.0)
+        self.assertEqual(len(t2_error), 1)
+        self.assertIsInstance(t2_error[0], ScraperQueueTimeoutError)
+
+        release.set()
+        t1.join(timeout=2.0)
+        self.assertEqual(qm.get_status()["active_jobs"], 0)
+        self.assertEqual(qm.get_status()["queued_jobs"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -948,8 +948,25 @@ class INSWEBScraper:
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=self.headless)
+            browser = p.chromium.launch(
+                headless=self.headless,
+                args=[
+                    "--disable-dev-shm-usage",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                ],
+            )
             context = browser.new_context()
+            # Bloquear recursos pesados innecesarios (imágenes/fuentes/media) para reducir RAM y acelerar scraping
+            try:
+                context.route(
+                    "**/*",
+                    lambda route: route.abort()
+                    if route.request.resource_type in ("image", "font", "media")
+                    else route.continue_(),
+                )
+            except Exception:
+                pass
             page = context.new_page()
 
             try:

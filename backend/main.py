@@ -67,7 +67,13 @@ from backend.schemas import (
 from backend.services.llm import call_gemini
 from backend.services.schedule import cargar_calendario_oficial
 from backend.services.class_schedule import cargar_horarios_clases_oficiales
-from backend.services.scraper import ejecutar_pipeline_estudiante
+from backend.services.scraper import (
+    ScraperDuplicateJobError,
+    ScraperQueueFullError,
+    ScraperQueueTimeoutError,
+    ejecutar_pipeline_estudiante,
+    scraper_queue,
+)
 from backend.services.security import hash_password, verify_password
 from backend.services.ml import (
     predecir_aprobacion,
@@ -429,6 +435,7 @@ async def scraper_status(
             insweb_latency_ms = None
             insweb_status_code = None
 
+    queue_status = scraper_queue.get_status()
     return ScraperStatusResponse(
         api_online=True,
         playwright_ready=playwright_ready,
@@ -438,7 +445,9 @@ async def scraper_status(
         insweb_status_code=insweb_status_code,
         sqlite_ready=sqlite_ready,
         estudiantes_count=estudiantes_count,
-        active_jobs=_get_active_scraper_jobs(),
+        active_jobs=queue_status["active_jobs"],
+        queued_jobs=queue_status["queued_jobs"],
+        max_concurrent_jobs=queue_status["max_concurrent"],
         student_synced=student_synced,
         student_last_sync=student_last_sync,
         student_inscripciones_count=student_inscripciones_count,
@@ -451,16 +460,16 @@ async def scraper_status(
 def sync_insweb(request: ScraperSyncRequest, db: Session = Depends(get_db)):
     """
     Sincroniza y extrae datos académicos en vivo desde INSWEB con Playwright.
-    Extrae: inscripciones actuales, notas finales y parciales por periodo.
+    Usa una cola FIFO con límite de concurrencia para evitar sobrecarga de RAM/CPU.
     """
     clean_ci = request.cedula.strip().replace(".", "")
-    _inc_scraper_jobs()
     try:
-        res = ejecutar_pipeline_estudiante(
-            cedula=clean_ci,
-            pin=request.pin,
-            db=db,
-        )
+        with scraper_queue.acquire(clean_ci):
+            res = ejecutar_pipeline_estudiante(
+                cedula=clean_ci,
+                pin=request.pin,
+                db=db,
+            )
         conteos = res["conteo"]
         return ScraperSyncResponse(
             ok=True,
@@ -470,6 +479,12 @@ def sync_insweb(request: ScraperSyncRequest, db: Session = Depends(get_db)):
             parciales_count=conteos["parciales"],
             notas_count=conteos["notas"],
         )
+    except ScraperDuplicateJobError as e:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
+    except ScraperQueueFullError as e:
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e))
+    except ScraperQueueTimeoutError as e:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
     except ValueError as e:
         print(f"❌ [Scraper] Error de credenciales en /api/scraper/sync: {e}", flush=True)
         raise HTTPException(
@@ -483,8 +498,6 @@ def sync_insweb(request: ScraperSyncRequest, db: Session = Depends(get_db)):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Fallo en la sincronización con INSWEB: {str(e)}",
         )
-    finally:
-        _dec_scraper_jobs()
 
 
 @app.get("/api/estudiantes/{cedula}", response_model=EstudianteSummaryResponse, tags=["Estudiantes"])
@@ -553,9 +566,10 @@ def login_estudiante(request: LoginRequest, db: Session = Depends(get_db)):
             message="Sesión iniciada con datos académicos en base de datos.",
         )
 
-    # Si no existe aún en la base de datos, sincronizar con el scraper
+    # Si no existe aún en la base de datos, sincronizar con el scraper respetando la cola FIFO
     try:
-        ejecutar_pipeline_estudiante(cedula=clean_ci, pin=request.pin, db=db)
+        with scraper_queue.acquire(clean_ci):
+            ejecutar_pipeline_estudiante(cedula=clean_ci, pin=request.pin, db=db)
         estudiante_nuevo = db.query(Estudiante).filter(Estudiante.cedula == clean_ci).first()
         primera_inscripcion = db.query(Inscripcion).filter(Inscripcion.cedula == clean_ci).first()
         if primera_inscripcion and primera_inscripcion.carrera:
@@ -692,11 +706,11 @@ def login_local(request: UserLoginRequest, db: Session = Depends(get_db)):
 
 @app.post("/api/auth/link-insweb", response_model=ScraperSyncResponse, tags=["Autenticación Local"])
 def link_insweb(request: LinkInswebRequest, db: Session = Depends(get_db)):
-    """Ejecuta el scraper silencioso y asocia las materias/notas a la cédula de la cuenta."""
+    """Ejecuta el scraper silencioso (en cola FIFO) y asocia las materias/notas a la cédula de la cuenta."""
     clean_ci = request.cedula.strip().replace(".", "")
-    _inc_scraper_jobs()
     try:
-        resultado = ejecutar_pipeline_estudiante(cedula=clean_ci, pin=request.pin, db=db)
+        with scraper_queue.acquire(clean_ci):
+            resultado = ejecutar_pipeline_estudiante(cedula=clean_ci, pin=request.pin, db=db)
         conteos = resultado["conteo"]
         return ScraperSyncResponse(
             ok=True,
@@ -706,6 +720,12 @@ def link_insweb(request: LinkInswebRequest, db: Session = Depends(get_db)):
             parciales_count=conteos["parciales"],
             notas_count=conteos["notas"],
         )
+    except ScraperDuplicateJobError as e:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
+    except ScraperQueueFullError as e:
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e))
+    except ScraperQueueTimeoutError as e:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
     except ValueError as e:
         print(f"❌ [Scraper] Error de credenciales en /api/auth/link-insweb: {e}", flush=True)
         raise HTTPException(
@@ -719,8 +739,6 @@ def link_insweb(request: LinkInswebRequest, db: Session = Depends(get_db)):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Fallo al sincronizar con INSWEB: {str(e)}",
         )
-    finally:
-        _dec_scraper_jobs()
 
 
 @app.post("/api/auth/delete-data", response_model=DeleteUserDataResponse, tags=["Autenticación Local"])
@@ -819,15 +837,31 @@ async def link_insweb_stream(request: LinkInswebRequest):
             loop.call_soon_threadsafe(queue.put_nowait, ev)
 
         def worker() -> None:
-            _inc_scraper_jobs()
             thread_db = SessionLocal()
             try:
-                resultado = ejecutar_pipeline_estudiante(
-                    cedula=clean_ci,
-                    pin=pin,
-                    db=thread_db,
-                    on_progress=push,
-                )
+                def notify_queue(pos: int, total: int) -> None:
+                    push(
+                        {
+                            "type": "progress",
+                            "step": "handshake",
+                            "step_status": "running",
+                            "progress": 3,
+                            "queue_position": pos,
+                            "queue_total": total,
+                            "message": (
+                                f"⏳ En cola de sincronización (posición {pos} de {total})... "
+                                "Esperando que finalice otra sesión para proteger los recursos del servidor."
+                            ),
+                        }
+                    )
+
+                with scraper_queue.acquire(clean_ci, on_queue_update=notify_queue):
+                    resultado = ejecutar_pipeline_estudiante(
+                        cedula=clean_ci,
+                        pin=pin,
+                        db=thread_db,
+                        on_progress=push,
+                    )
                 conteos = resultado["conteo"]
                 push(
                     {
@@ -839,6 +873,16 @@ async def link_insweb_stream(request: LinkInswebRequest):
                         "parciales_count": conteos["parciales"],
                         "notas_count": conteos["notas"],
                         "progress": 100,
+                    }
+                )
+            except (ScraperDuplicateJobError, ScraperQueueFullError, ScraperQueueTimeoutError) as q_exc:
+                push(
+                    {
+                        "type": "error",
+                        "ok": False,
+                        "detail": str(q_exc),
+                        "step": "handshake",
+                        "step_status": "error",
                     }
                 )
             except Exception as exc:
@@ -858,7 +902,6 @@ async def link_insweb_stream(request: LinkInswebRequest):
                     thread_db.close()
                 except Exception:
                     pass
-                _dec_scraper_jobs()
                 push(None)
 
         thread = threading.Thread(target=worker, daemon=True)
