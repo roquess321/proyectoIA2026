@@ -10,7 +10,7 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-2 {metrics.length > 2 ? 'xl:grid-cols-4' : ''} gap-space-md">
 	{#each metrics as card (card.id)}
-		<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
+		<div class="flex flex-col justify-between rounded-2xl bg-surface-container-lowest p-space-md border border-outline-variant/25 shadow-xs">
 			<div class="flex items-center justify-between text-on-surface-variant">
 				<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">
 					{card.title}

@@ -848,22 +848,24 @@
 
 <div class="flex flex-col w-full gap-space-lg pb-16">
 	<!-- Barra superior compacta: Selector de carrera + Pestañas -->
-	<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+	<div
+		class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/25 shadow-xs"
+	>
 		<select
 			value={selectedCareerKey}
 			onchange={(e) => handleCareerChange(e.currentTarget.value)}
 			aria-label="Seleccionar carrera oficial"
-			class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/40 font-label-sm text-xs sm:text-sm font-bold text-primary shadow-xs cursor-pointer focus:outline-none focus:border-primary self-start sm:self-auto"
+			class="px-3.5 py-2 rounded-xl bg-surface-container-low border border-outline-variant/30 font-label-sm text-xs sm:text-sm font-bold text-primary cursor-pointer focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 self-start sm:self-auto"
 		>
 			{#each OFFICIAL_CURRICULA as cur (cur.careerKey)}
 				<option value={cur.careerKey}>
-					{cur.careerName} ({cur.plan} • {cur.totalSubjects} mat.)
+					{cur.careerName} ({cur.plan})
 				</option>
 			{/each}
 		</select>
 
 		<!-- Selector de Pestañas -->
-		<div class="inline-flex rounded-xl bg-surface-container p-1 border border-outline-variant/30 self-start md:self-auto shrink-0">
+		<div class="inline-flex rounded-xl bg-surface-container-low p-1 border border-outline-variant/25 self-start md:self-auto shrink-0">
 			<button
 				type="button"
 				onclick={() => (activeTab = 'malla')}

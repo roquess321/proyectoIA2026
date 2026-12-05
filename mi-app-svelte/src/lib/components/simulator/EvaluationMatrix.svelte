@@ -53,7 +53,7 @@
 </script>
 
 <div
-	class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md"
+	class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col gap-space-md"
 >
 	<div
 		class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-space-xs"

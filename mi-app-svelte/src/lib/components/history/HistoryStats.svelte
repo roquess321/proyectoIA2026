@@ -11,7 +11,7 @@
 <div class="grid grid-cols-2 md:grid-cols-5 gap-space-sm">
 	<!-- Total Asignaturas -->
 	<div
-		class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+		class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between"
 	>
 		<div class="flex items-center justify-between">
 			<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">
@@ -31,7 +31,7 @@
 
 	<!-- Aprobadas -->
 	<div
-		class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+		class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between"
 	>
 		<div class="flex items-center justify-between">
 			<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">
@@ -51,7 +51,7 @@
 
 	<!-- En Curso -->
 	<div
-		class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+		class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between"
 	>
 		<div class="flex items-center justify-between">
 			<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">
@@ -71,7 +71,7 @@
 
 	<!-- Pendientes -->
 	<div
-		class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+		class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between"
 	>
 		<div class="flex items-center justify-between">
 			<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">
@@ -89,7 +89,7 @@
 
 	<!-- Promedio Ponderado -->
 	<div
-		class="col-span-2 md:col-span-1 bg-surface-container-high p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+		class="col-span-2 md:col-span-1 bg-surface-container-high/80 p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between"
 	>
 		<div class="flex items-center justify-between">
 			<span class="font-label-sm text-label-sm uppercase text-on-secondary-container font-semibold">

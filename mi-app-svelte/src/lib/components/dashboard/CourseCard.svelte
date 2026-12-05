@@ -15,16 +15,16 @@
 </script>
 
 <div
-	class="group flex flex-col rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md relative overflow-hidden {course.hasAlertBorder
-		? 'ring-1 ring-red-500/40 dark:ring-red-400/45'
+	class="group flex flex-col rounded-2xl bg-surface-container-lowest border shadow-xs transition-all hover:shadow-sm relative overflow-hidden {course.hasAlertBorder
+		? 'border-red-500/35 dark:border-red-400/40'
 		: course.status === 'en_curso'
-			? 'ring-1 ring-amber-500/35 dark:ring-amber-400/35'
-			: ''}"
+			? 'border-amber-500/35 dark:border-amber-400/35'
+			: 'border-outline-variant/25'}"
 >
 	{#if course.hasAlertBorder}
-		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-red-600 dark:bg-red-500"></div>
+		<div class="absolute left-0 top-0 bottom-0 w-1 bg-red-600 dark:bg-red-500"></div>
 	{:else if course.status === 'en_curso'}
-		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500 dark:bg-amber-400"></div>
+		<div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500 dark:bg-amber-400"></div>
 	{/if}
 
 	<button

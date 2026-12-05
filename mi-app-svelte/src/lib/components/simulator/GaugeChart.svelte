@@ -136,11 +136,8 @@
 </script>
 
 <div
-	class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md relative overflow-hidden"
+	class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col gap-space-md"
 >
-	<div
-		class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-secondary-fixed/20 blur-2xl pointer-events-none"
-	></div>
 
 	<div class="flex flex-col md:flex-row gap-space-md sm:gap-space-lg items-center">
 		<!-- Circular Gauge Chart -->

@@ -106,7 +106,7 @@
 <div class="grid grid-cols-12 gap-space-md">
 	<!-- Left Status & Subject Selector Banner -->
 	<div
-		class="col-span-12 lg:col-span-7 flex flex-col md:flex-row items-start md:items-center justify-between p-space-md bg-surface-container-lowest rounded-xl shadow-sm gap-space-md"
+		class="col-span-12 lg:col-span-7 flex flex-col md:flex-row items-start md:items-center justify-between p-space-md bg-surface-container-lowest rounded-2xl border border-outline-variant/25 shadow-xs gap-space-md"
 	>
 		<div class="flex items-center gap-space-md">
 			<div
@@ -139,7 +139,7 @@
 				>
 					{#each subjects as subject (subject.id)}
 						<option value={subject.id}>
-							{subject.name} ({subject.catedra} - {subject.professor})
+							{subject.name}
 						</option>
 					{/each}
 				</select>
@@ -154,7 +154,7 @@
 
 	<!-- Quick Vital Cohort Card + Retrain & Toggle Metrics Buttons -->
 	<div
-		class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm"
+		class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col justify-between gap-space-sm"
 	>
 		<div class="flex items-center justify-between gap-space-sm">
 			<div class="flex flex-col min-w-0">

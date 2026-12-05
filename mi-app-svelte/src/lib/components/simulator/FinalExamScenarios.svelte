@@ -53,7 +53,7 @@
 	);
 </script>
 
-<div class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-4 sm:p-space-lg rounded-2xl border border-outline-variant/25 shadow-xs flex flex-col gap-space-md">
 	<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 		<div class="flex flex-col">
 			<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
@@ -115,7 +115,7 @@
 			{#each ([2, 3, 4, 5] as const) as grade}
 				{@const sc = abacoProjection.scenarios[grade]}
 				<div
-					class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between transition-all hover:bg-surface-container-high/80"
+					class="p-space-md bg-surface-container-low rounded-xl border border-outline-variant/20 flex flex-col justify-between transition-colors hover:bg-surface-container/70"
 				>
 					<div class="flex items-center justify-between">
 						<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary-container text-secondary-fixed dark:text-[#b1c7f0]">

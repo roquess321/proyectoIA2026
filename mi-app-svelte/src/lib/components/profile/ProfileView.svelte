@@ -9,7 +9,6 @@
 	} from '../../services/scraper';
 	import { buildDashboardData, type DashboardData } from '../../services/dashboard-stats';
 	import StatusBanner from '../dashboard/StatusBanner.svelte';
-	import StatCards from '../dashboard/StatCards.svelte';
 	import AcademicHistoryView from '../history/AcademicHistoryView.svelte';
 
 	const initialCached = getCachedEstudiante(authState.user?.cedula);
@@ -52,9 +51,6 @@
 	});
 
 	let dashboard: DashboardData = $derived(buildDashboardData(studentData, user));
-	let careerMetrics = $derived(
-		dashboard.metrics.filter((m) => m.id === 'malla' || m.id === 'ppg')
-	);
 </script>
 
 <svelte:head>
@@ -72,13 +68,8 @@
 			<div class="h-72 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
 		</div>
 	{:else}
-		<!-- Ficha del estudiante (movida desde Dashboard) -->
+		<!-- Ficha del estudiante -->
 		<StatusBanner profile={dashboard.profile} />
-
-		<!-- Métricas históricas de carrera (Malla Curricular y Promedio General) -->
-		{#if careerMetrics.length > 0}
-			<StatCards metrics={careerMetrics} />
-		{/if}
 
 		<!-- Selector de sección dentro de Perfil -->
 		<div class="flex items-center gap-2 border-b border-outline-variant/25 pb-2">

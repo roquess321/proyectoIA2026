@@ -21,8 +21,8 @@
 	let displayPeriod = $derived(periodCode || currentPeriod.code);
 </script>
 
-<div class="flex flex-col rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
-	<div class="flex items-center justify-between pb-space-sm">
+<div class="flex flex-col rounded-2xl bg-surface-container-lowest p-space-md border border-outline-variant/25 shadow-xs">
+	<div class="flex items-center justify-between gap-2 pb-space-sm border-b border-outline-variant/15">
 		<div class="flex items-center gap-space-xs">
 			<span class="material-symbols-outlined text-secondary text-lg">event_upcoming</span>
 			<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">
@@ -30,33 +30,15 @@
 			</h2>
 		</div>
 		<span
-			class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded font-code-num"
+			title={sourceLabel || 'Calendario oficial de exámenes'}
+			class="font-label-sm text-xs text-on-surface-variant bg-surface-container-low border border-outline-variant/25 px-2 py-0.5 rounded-full font-code-num"
 		>
-			FIUNA {displayPeriod}
+			{displayPeriod}
 		</span>
 	</div>
 
-	<div class="flex items-center justify-between gap-2 flex-wrap">
-		<p class="font-body-sm text-body-sm text-on-surface-variant">
-			Fechas de Parciales y Periodos Ordinarios de Finales según cronograma de Facultad.
-		</p>
-		{#if !isLoading}
-			<span
-				class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-code-num text-[11px] font-semibold {isOfficialSource
-					? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-					: 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}"
-				title={sourceLabel || 'Calendario oficial de exámenes'}
-			>
-				<span class="material-symbols-outlined text-xs">
-					{isOfficialSource ? 'folder_data' : 'schedule'}
-				</span>
-				{isOfficialSource ? 'Horario Oficial (Archivo)' : 'Referencia Simulada'}
-			</span>
-		{/if}
-	</div>
-
 	<!-- Exam Items List -->
-	<div class="mt-space-md flex flex-col gap-space-sm">
+	<div class="mt-space-sm flex flex-col gap-2">
 		{#if isLoading}
 			<div class="flex flex-col gap-2 animate-pulse">
 				{#each [1, 2, 3] as _}

@@ -37,11 +37,8 @@
 </script>
 
 <div
-	class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-4 sm:p-space-lg shadow-sm"
+	class="relative overflow-hidden rounded-2xl bg-surface-container-lowest p-4 sm:p-space-lg border border-outline-variant/25 shadow-xs"
 >
-	<div
-		class="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-secondary-fixed opacity-40 blur-3xl pointer-events-none"
-	></div>
 
 	<div
 		class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md relative z-10"

@@ -99,7 +99,7 @@
 
 <div class="flex flex-col gap-space-md">
 	<div
-		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-sm"
+		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-surface-container-lowest px-space-md py-3 rounded-2xl border border-outline-variant/25 shadow-xs"
 	>
 		<div class="flex items-center gap-space-xs shrink-0">
 			<span class="material-symbols-outlined text-secondary text-lg">menu_book</span>
