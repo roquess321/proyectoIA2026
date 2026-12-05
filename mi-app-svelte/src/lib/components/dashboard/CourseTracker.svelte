@@ -9,103 +9,147 @@
 
 	let { courses, onSimulatePlan }: Props = $props();
 
-	let filterMode = $state<'todas' | 'habilitadas' | 'alerta' | 'en_curso'>('todas');
-	let isFilterMenuOpen = $state(false);
+	type FilterMode = 'todas' | 'al_dia' | 'en_alerta' | 'criticas' | 'sin_notas';
+	let filterMode = $state<FilterMode>('todas');
+
+	function classifyCourse(course: Course): Exclude<FilterMode, 'todas'> {
+		if (course.status === 'alerta' || course.statusBadge.type === 'error') {
+			return 'criticas';
+		}
+		if (
+			course.status === 'excelencia' ||
+			course.status === 'habilitado' ||
+			course.status === 'favorable'
+		) {
+			return 'al_dia';
+		}
+		if (course.statusBadge.text.toUpperCase().includes('ALERTA')) {
+			return 'en_alerta';
+		}
+		return 'sin_notas';
+	}
+
+	let counts = $derived.by(() => {
+		const res = {
+			todas: courses.length,
+			al_dia: 0,
+			en_alerta: 0,
+			criticas: 0,
+			sin_notas: 0
+		};
+		for (const c of courses) {
+			res[classifyCourse(c)] += 1;
+		}
+		return res;
+	});
 
 	let filteredCourses = $derived(
-		courses.filter((c) => {
-			if (filterMode === 'todas') return true;
-			if (filterMode === 'habilitadas') return c.status === 'habilitado' || c.status === 'excelencia';
-			if (filterMode === 'alerta') return c.status === 'alerta';
-			if (filterMode === 'en_curso') return c.status === 'en_curso' || c.status === 'favorable';
-			return true;
-		})
+		filterMode === 'todas'
+			? courses
+			: courses.filter((c) => classifyCourse(c) === filterMode)
 	);
+
+	interface FilterOption {
+		id: FilterMode;
+		label: string;
+		count: number;
+		activeClass: string;
+	}
+
+	let filterOptions = $derived.by<FilterOption[]>(() => {
+		const base: FilterOption[] = [
+			{
+				id: 'todas',
+				label: 'Todas',
+				count: counts.todas,
+				activeClass: 'bg-primary text-on-primary border-primary'
+			},
+			{
+				id: 'al_dia',
+				label: 'Al día',
+				count: counts.al_dia,
+				activeClass: 'bg-secondary text-on-secondary border-secondary'
+			},
+			{
+				id: 'en_alerta',
+				label: 'En alerta',
+				count: counts.en_alerta,
+				activeClass: 'bg-amber-600 text-white border-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500'
+			},
+			{
+				id: 'criticas',
+				label: 'Críticas',
+				count: counts.criticas,
+				activeClass: 'bg-red-600 text-white border-red-600 dark:bg-red-500 dark:border-red-500'
+			}
+		];
+
+		if (counts.sin_notas > 0) {
+			base.push({
+				id: 'sin_notas',
+				label: 'Sin notas',
+				count: counts.sin_notas,
+				activeClass: 'bg-on-surface text-surface border-on-surface'
+			});
+		}
+
+		return base;
+	});
 </script>
 
 <div class="flex flex-col gap-space-md">
 	<div
-		class="flex items-center justify-between bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-sm"
+		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-sm"
 	>
-		<div class="flex items-center gap-space-xs">
+		<div class="flex items-center gap-space-xs shrink-0">
 			<span class="material-symbols-outlined text-secondary text-lg">menu_book</span>
 			<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Cátedras En Curso</h2>
-			<span
-				class="ml-2 rounded-full bg-surface-container px-2 py-0.5 font-label-sm text-label-sm font-semibold text-on-surface-variant"
-			>
-				{filteredCourses.length} Registradas
-			</span>
 		</div>
 
-		<div class="relative">
-			<button
-				type="button"
-				class="font-label-sm text-label-sm text-secondary hover:text-on-surface font-semibold flex items-center gap-1 transition-colors px-2 py-1 rounded hover:bg-surface-container"
-				onclick={() => (isFilterMenuOpen = !isFilterMenuOpen)}
-			>
-				<span class="material-symbols-outlined text-sm">tune</span>
-				Filtrar Criterios
-			</button>
-
-			{#if isFilterMenuOpen}
-				<div
-					class="absolute right-0 mt-1 w-44 bg-surface-container-lowest rounded-lg shadow-lg border border-surface-container-high py-1 z-20 flex flex-col font-label-sm text-label-sm"
+		<div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Filtrar cátedras por estado">
+			{#each filterOptions as opt (opt.id)}
+				<button
+					type="button"
+					role="tab"
+					aria-selected={filterMode === opt.id}
+					onclick={() => (filterMode = opt.id)}
+					class="px-2.5 py-1 rounded-full border font-label-sm text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 {filterMode === opt.id
+						? opt.activeClass
+						: 'bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:bg-surface-container hover:text-on-surface'}"
 				>
-					<button
-						type="button"
-						class="px-3 py-1.5 text-left hover:bg-surface-container {filterMode === 'todas'
-							? 'text-secondary font-bold'
-							: 'text-on-surface'}"
-						onclick={() => {
-							filterMode = 'todas';
-							isFilterMenuOpen = false;
-						}}
+					<span>{opt.label}</span>
+					<span
+						class="font-code-num text-[11px] px-1.5 py-0.2 rounded-full {filterMode === opt.id
+							? 'bg-white/20'
+							: 'bg-surface-container-high text-on-surface'}"
 					>
-						Todas las asignaturas
-					</button>
-					<button
-						type="button"
-						class="px-3 py-1.5 text-left hover:bg-surface-container {filterMode === 'habilitadas'
-							? 'text-secondary font-bold'
-							: 'text-on-surface'}"
-						onclick={() => {
-							filterMode = 'habilitadas';
-							isFilterMenuOpen = false;
-						}}
-					>
-						Habilitadas
-					</button>
-					<button
-						type="button"
-						class="px-3 py-1.5 text-left hover:bg-surface-container {filterMode === 'alerta'
-							? 'text-error font-bold'
-							: 'text-on-surface'}"
-						onclick={() => {
-							filterMode = 'alerta';
-							isFilterMenuOpen = false;
-						}}
-					>
-						En Riesgo / Alerta
-					</button>
-					<button
-						type="button"
-						class="px-3 py-1.5 text-left hover:bg-surface-container {filterMode === 'en_curso'
-							? 'text-secondary font-bold'
-							: 'text-on-surface'}"
-						onclick={() => {
-							filterMode = 'en_curso';
-							isFilterMenuOpen = false;
-						}}
-					>
-						En Curso Regular
-					</button>
-				</div>
-			{/if}
+						{opt.count}
+					</span>
+				</button>
+			{/each}
 		</div>
 	</div>
 
 	<!-- List of Course Cards -->
-	{#each filteredCourses as course (course.id)}
-		<CourseCard {course} {onSimulatePlan} />
-	{/each}
+	{#if filteredCourses.length > 0}
+		{#each filteredCourses as course (course.id)}
+			<CourseCard {course} {onSimulatePlan} />
+		{/each}
+	{:else}
+		<div
+			class="rounded-xl bg-surface-container-lowest p-space-lg text-center border border-outline-variant/20 flex flex-col items-center gap-2"
+		>
+			<span class="material-symbols-outlined text-3xl text-outline">filter_list_off</span>
+			<p class="font-body-sm text-body-sm text-on-surface-variant">
+				No hay cátedras en esta categoría.
+			</p>
+			<button
+				type="button"
+				onclick={() => (filterMode = 'todas')}
+				class="mt-1 px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-xs font-semibold transition-colors cursor-pointer"
+			>
+				Ver todas
+			</button>
+		</div>
+	{/if}
 </div>
