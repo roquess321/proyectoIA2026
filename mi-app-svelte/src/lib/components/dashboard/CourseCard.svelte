@@ -42,7 +42,7 @@
 					<span
 						class="font-label-sm text-label-sm font-semibold {course.hasAlertBorder
 							? 'text-error'
-							: 'text-secondary'} font-code-num uppercase"
+							: 'text-secondary'} font-code-num"
 					>
 						{course.code}
 					</span>

@@ -13,6 +13,9 @@ import type {
 } from "./scraper";
 import type { UserSession } from "../auth-state.svelte";
 import {
+  findCurriculumSubject,
+  normalizeSubjectName,
+  OFFICIAL_HOMOLOGATIONS_BY_CAREER,
   resolveBestCurriculumForStudent,
   resolveStudentCurriculumMatches,
 } from "../data/mallas-oficiales";
@@ -56,6 +59,23 @@ export function cleanAcademicText(text: string | null | undefined): string {
     .replace(/C[\uFFFD]?LCULO/gi, "CÁLCULO")
     .replace(/[\uFFFD]/g, "Ñ")
     .trim();
+}
+
+/**
+ * Extrae la sección real de InsWeb desde los strings de horario (ej. "Teoría - E - ..." -> "E", "Teoría - 13807-A - ..." -> "A").
+ */
+function extractSectionFromHorarios(horarios?: string[]): string | null {
+  if (!horarios || horarios.length === 0) return null;
+  for (const h of horarios) {
+    const parts = h.split(" - ").map((p) => p.trim());
+    if (parts.length >= 2 && parts[1]) {
+      const secPart = parts[1];
+      const codeSecMatch = secPart.match(/^\d+\s*-\s*([A-Z]{1,2})$/i);
+      if (codeSecMatch) return codeSecMatch[1].toUpperCase();
+      if (/^[A-Z]{1,2}$/i.test(secPart)) return secPart.toUpperCase();
+    }
+  }
+  return null;
 }
 
 /**
@@ -396,10 +416,30 @@ export function buildDashboardData(
       safeCount++;
     }
 
-    // Código simplificado de cátedra
-    const words = cleanName.split(" ");
-    const codePrefix = words[0]?.slice(0, 3).toUpperCase() || "ASI";
-    const code = `${codePrefix}-${(index + 1) * 100 + semestreActual * 10}`;
+    // Sigla oficial de la malla FIUNA + sección real de InsWeb (sin códigos sintéticos)
+    let officialCode: string | null =
+      findCurriculumSubject(primaryCurriculum, cleanName)?.code ?? null;
+
+    if (!officialCode) {
+      const targetNorm = normalizeSubjectName(cleanName);
+      const homolRules = OFFICIAL_HOMOLOGATIONS_BY_CAREER[primaryCurriculum.careerKey] ?? [];
+      const homolMatch = homolRules.find((r) =>
+        r.fromOld.some((o) => normalizeSubjectName(o) === targetNorm),
+      );
+      if (homolMatch && homolMatch.toNewCodes.length > 0) {
+        officialCode = homolMatch.toNewCodes[0];
+      }
+    }
+
+    const baseCode =
+      officialCode ??
+      (ins.semestre && parseInt(ins.semestre, 10) >= 11
+        ? "OPT"
+        : ins.semestre
+          ? `Sem. ${ins.semestre}`
+          : "FIUNA");
+    const realSection = extractSectionFromHorarios(ins.horarios);
+    const code = realSection ? `${baseCode} · Sec. ${realSection}` : baseCode;
 
     return {
       id: `course-${index + 1}`,
