@@ -3,6 +3,8 @@
 		MLClassicMetadataItem,
 		MLLstmMetadataItem,
 		MLModelMetricsEntry,
+		MLPredictResponse,
+		MLSequentialPredictResponse,
 		MLSeriesMetadataItem
 	} from '../../services/types';
 	import type { SubjectSimulation } from '../../types/simulator';
@@ -20,6 +22,8 @@
 		classicMetadata?: MLClassicMetadataItem | null;
 		seriesMetadata?: MLSeriesMetadataItem | null;
 		lstmMetadata?: MLLstmMetadataItem | null;
+		mlPrediction?: MLPredictResponse | null;
+		mlSequential?: MLSequentialPredictResponse | null;
 	}
 
 	let {
@@ -34,7 +38,9 @@
 		isSpecificModel = false,
 		classicMetadata = null,
 		seriesMetadata = null,
-		lstmMetadata = null
+		lstmMetadata = null,
+		mlPrediction = null,
+		mlSequential = null
 	}: Props = $props();
 
 	let showTrainingMetrics = $state(false);
@@ -51,28 +57,44 @@
 	}
 
 	interface ClassicRow {
-		key: string;
+		key: 'regresion_logistica' | 'arbol_decision' | 'random_forest';
 		label: string;
 		metrics: MLModelMetricsEntry | undefined;
+		estimate: number | null;
 	}
 
 	let classicRows = $derived<ClassicRow[]>([
 		{
 			key: 'regresion_logistica',
 			label: 'Regresión Logística',
-			metrics: classicMetadata?.metricas?.regresion_logistica
+			metrics: classicMetadata?.metricas?.regresion_logistica,
+			estimate: mlPrediction?.probabilidades?.regresion_logistica?.probabilidad ?? null
 		},
 		{
 			key: 'arbol_decision',
 			label: 'Árbol de Decisión',
-			metrics: classicMetadata?.metricas?.arbol_decision
+			metrics: classicMetadata?.metricas?.arbol_decision,
+			estimate: mlPrediction?.probabilidades?.arbol_decision?.probabilidad ?? null
 		},
 		{
 			key: 'random_forest',
 			label: 'Random Forest',
-			metrics: classicMetadata?.metricas?.random_forest
+			metrics: classicMetadata?.metricas?.random_forest,
+			estimate: mlPrediction?.probabilidades?.random_forest?.probabilidad ?? null
 		}
 	]);
+
+	let gbEstimate = $derived<number | null>(
+		mlPrediction?.probabilidades?.ensamble_temporal_gb?.probabilidad ??
+			mlSequential?.comparativa_modelos?.ensamble_clasico?.probabilidad ??
+			null
+	);
+
+	let lstmEstimate = $derived<number | null>(
+		mlPrediction?.probabilidades?.red_neuronal_lstm?.probabilidad ??
+			mlSequential?.comparativa_modelos?.red_neuronal_lstm?.probabilidad ??
+			null
+	);
 
 	let approvalRateDisplay = $derived(
 		classicMetadata?.tasa_aprobacion_real !== undefined
@@ -192,26 +214,30 @@
 					<span class="material-symbols-outlined text-primary text-xl">assessment</span>
 					<div>
 						<h3 class="font-label-md text-label-md font-bold text-on-surface">
-							Métricas de Validación del Último Entrenamiento ({activeModelLabel})
+							Estimación y Métricas por Modelo ({activeModelLabel})
 						</h3>
 						<p class="font-body-sm text-xs text-on-surface-variant">
-							Evaluadas sobre partición de prueba estratificada (Test Set) de <code class="font-code-num">datos_concatenados.csv</code>
+							Probabilidad estimada actual y precisión histórica de cada modelo
 						</p>
 					</div>
 				</div>
 
 				<div class="flex items-center gap-2 flex-wrap">
+					{#if mlPrediction?.resumen.probabilidad_modelos_clasicos != null && mlPrediction?.resumen.probabilidad_modelos_temporales != null}
+						<span class="px-2.5 py-0.5 rounded bg-secondary-fixed/40 dark:bg-secondary-container/40 border border-secondary/30 font-code-num text-xs text-secondary font-semibold">
+							Históricos: {mlPrediction.resumen.probabilidad_modelos_clasicos}% • Evolución: {mlPrediction.resumen.probabilidad_modelos_temporales}%
+						</span>
+					{:else if mlSequential}
+						<span class="px-2.5 py-0.5 rounded bg-secondary-fixed/40 dark:bg-secondary-container/40 border border-secondary/30 font-code-num text-xs text-secondary font-semibold">
+							Etapa {mlSequential.etapa_temporal} • {mlSequential.estado_trayectoria}
+						</span>
+					{/if}
 					<span class="px-2 py-0.5 rounded bg-surface-container-low font-code-num text-xs text-on-surface">
 						Muestras: <strong>{samplesDisplay}</strong>
 					</span>
 					<span class="px-2 py-0.5 rounded bg-surface-container-low font-code-num text-xs text-on-surface">
-						Tasa aprobación real: <strong>{approvalRateDisplay}</strong>
+						Aprobación histórica: <strong>{approvalRateDisplay}</strong>
 					</span>
-					{#if classicMetadata?.fallback_global}
-						<span class="px-2 py-0.5 rounded bg-amber-500/15 font-label-sm text-xs text-amber-800 dark:text-amber-300 font-semibold">
-							Cohorte Complementada
-						</span>
-					{/if}
 				</div>
 			</div>
 
@@ -220,9 +246,9 @@
 				<div class="lg:col-span-7 bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-2">
 					<div class="flex items-center justify-between">
 						<span class="font-label-sm text-xs uppercase font-bold text-on-surface tracking-wider">
-							Modelos Clásicos ({classicMetadata?.variables?.length ?? 8} Features Pre-Final)
+							Modelos Históricos
 						</span>
-						<span class="font-code-num text-[11px] text-outline">Test Split 20%</span>
+						<span class="font-code-num text-[11px] text-secondary font-semibold">Estimación actual resaltada</span>
 					</div>
 
 					<div class="overflow-x-auto">
@@ -230,11 +256,12 @@
 							<thead>
 								<tr class="border-b border-outline-variant/30 text-on-surface-variant">
 									<th class="py-1.5 pr-2 font-semibold">Modelo</th>
+									<th class="py-1.5 px-2 text-right font-bold text-secondary bg-secondary-fixed/25 dark:bg-secondary-container/25 rounded-t">
+										Estimación
+									</th>
 									<th class="py-1.5 px-2 text-right font-semibold">Precisión</th>
-									<th class="py-1.5 px-2 text-right font-semibold">Accuracy</th>
-									<th class="py-1.5 px-2 text-right font-semibold">Precision</th>
-									<th class="py-1.5 px-2 text-right font-semibold">Recall</th>
-									<th class="py-1.5 pl-2 text-right font-semibold">F1-Score</th>
+									<th class="py-1.5 px-2 text-right font-semibold">Exactitud</th>
+									<th class="py-1.5 pl-2 text-right font-semibold">F1</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -243,17 +270,24 @@
 										<td class="py-1.5 pr-2 font-body-sm font-semibold text-on-surface">
 											{row.label}
 										</td>
+										<td class="py-1.5 px-2 text-right bg-secondary-fixed/20 dark:bg-secondary-container/20">
+											{#if row.estimate !== null}
+												<span
+													class="inline-block px-2 py-0.5 rounded font-bold {row.estimate >= 50
+														? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+														: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'}"
+												>
+													{row.estimate.toFixed(1)}%
+												</span>
+											{:else}
+												<span class="text-outline">--</span>
+											{/if}
+										</td>
 										<td class="py-1.5 px-2 text-right font-bold text-primary">
 											{fmtPct(row.metrics?.auc_roc)}
 										</td>
 										<td class="py-1.5 px-2 text-right text-on-surface">
 											{fmtPct(row.metrics?.accuracy)}
-										</td>
-										<td class="py-1.5 px-2 text-right text-on-surface-variant">
-											{fmtPct(row.metrics?.precision)}
-										</td>
-										<td class="py-1.5 px-2 text-right text-on-surface-variant">
-											{fmtPct(row.metrics?.recall)}
 										</td>
 										<td class="py-1.5 pl-2 text-right font-semibold text-secondary">
 											{fmtPct(row.metrics?.f1)}
@@ -265,24 +299,26 @@
 					</div>
 				</div>
 
-				<!-- Tabla 2: Modelos Secuenciales / Series Temporales por Hito -->
+				<!-- Tabla 2: Modelos Secuenciales / Evolución por etapas -->
 				<div class="lg:col-span-5 bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-2">
 					<div class="flex items-center justify-between">
 						<span class="font-label-sm text-xs uppercase font-bold text-on-surface tracking-wider">
-							Evolución por etapas (precisión)
+							Evolución por etapas
 						</span>
-						<span class="font-code-num text-[11px] text-outline">Test Split 25%</span>
+						<span class="font-code-num text-[11px] text-secondary font-semibold">Estimación actual resaltada</span>
 					</div>
 
 					<div class="overflow-x-auto">
 						<table class="w-full text-left border-collapse font-code-num text-xs">
 							<thead>
 								<tr class="border-b border-outline-variant/30 text-on-surface-variant">
-									<th class="py-1.5 pr-2 font-semibold">Arquitectura</th>
+									<th class="py-1.5 pr-2 font-semibold">Modelo</th>
+									<th class="py-1.5 px-2 text-right font-bold text-secondary bg-secondary-fixed/25 dark:bg-secondary-container/25 rounded-t">
+										Estimación
+									</th>
 									<th class="py-1.5 px-2 text-right font-semibold" title="Solo 1er Parcial">Solo P1</th>
 									<th class="py-1.5 px-2 text-right font-semibold" title="1er Parcial + TP/Lab">P1 + TP</th>
-									<th class="py-1.5 px-2 text-right font-semibold" title="Proceso completo (P1 + TP + P2)">Proceso completo</th>
-									<th class="py-1.5 pl-2 text-right font-semibold">Acc / F1 (H3)</th>
+									<th class="py-1.5 pl-2 text-right font-semibold" title="Proceso completo (P1 + TP + P2)">Completo</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -290,22 +326,45 @@
 									<td class="py-1.5 pr-2 font-body-sm font-semibold text-on-surface">
 										Gradient Boosting
 									</td>
+									<td class="py-1.5 px-2 text-right bg-secondary-fixed/20 dark:bg-secondary-container/20">
+										{#if gbEstimate !== null}
+											<span
+												class="inline-block px-2 py-0.5 rounded font-bold {gbEstimate >= 50
+													? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+													: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'}"
+											>
+												{gbEstimate.toFixed(1)}%
+											</span>
+										{:else}
+											<span class="text-outline">--</span>
+										{/if}
+									</td>
 									<td class="py-1.5 px-2 text-right text-on-surface">
 										{fmtPct(seriesMetadata?.metricas?.hito_1_primer_parcial?.auc_roc)}
 									</td>
 									<td class="py-1.5 px-2 text-right text-on-surface">
 										{fmtPct(seriesMetadata?.metricas?.hito_2_tp_taller?.auc_roc)}
 									</td>
-									<td class="py-1.5 px-2 text-right font-bold text-primary">
+									<td class="py-1.5 pl-2 text-right font-bold text-primary">
 										{fmtPct(seriesMetadata?.metricas?.hito_3_proceso_completo?.auc_roc)}
-									</td>
-									<td class="py-1.5 pl-2 text-right text-outline">
-										Multi-Hito
 									</td>
 								</tr>
 								<tr>
 									<td class="py-1.5 pr-2 font-body-sm font-semibold text-on-surface">
 										Red Neuronal
+									</td>
+									<td class="py-1.5 px-2 text-right bg-secondary-fixed/20 dark:bg-secondary-container/20">
+										{#if lstmEstimate !== null}
+											<span
+												class="inline-block px-2 py-0.5 rounded font-bold {lstmEstimate >= 50
+													? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+													: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'}"
+											>
+												{lstmEstimate.toFixed(1)}%
+											</span>
+										{:else}
+											<span class="text-outline">--</span>
+										{/if}
 									</td>
 									<td class="py-1.5 px-2 text-right text-on-surface">
 										{fmtPct(lstmMetadata?.metricas_por_hito?.hito_1_primer_parcial?.auc_roc)}
@@ -313,11 +372,8 @@
 									<td class="py-1.5 px-2 text-right text-on-surface">
 										{fmtPct(lstmMetadata?.metricas_por_hito?.hito_2_tp_taller?.auc_roc)}
 									</td>
-									<td class="py-1.5 px-2 text-right font-bold text-primary">
+									<td class="py-1.5 pl-2 text-right font-bold text-primary">
 										{fmtPct(lstmMetadata?.metricas_por_hito?.hito_3_proceso_completo?.auc_roc)}
-									</td>
-									<td class="py-1.5 pl-2 text-right text-secondary font-semibold">
-										{fmtPct(lstmMetadata?.metricas_por_hito?.hito_3_proceso_completo?.accuracy)} / {fmtPct(lstmMetadata?.metricas_por_hito?.hito_3_proceso_completo?.f1_score)}
 									</td>
 								</tr>
 							</tbody>

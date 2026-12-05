@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type {
 		MLPredictResponse,
-		MLModelProbability,
 		MLSequentialPredictResponse
 	} from '../../services/types';
 	import type { SubjectSimulation } from '../../types/simulator';
@@ -133,22 +132,6 @@
 				gaugeColor: 'text-rose-500'
 			};
 		}
-	});
-
-	let modelEntries = $derived.by(() => {
-		if (!mlPrediction)
-			return [] as Array<{ key: string; item: MLModelProbability; isTemporal: boolean }>;
-		const entries: Array<{ key: string; item: MLModelProbability; isTemporal: boolean }> = [];
-		for (const [key, item] of Object.entries(mlPrediction.probabilidades)) {
-			if (item) {
-				entries.push({
-					key,
-					item,
-					isTemporal: key === 'ensamble_temporal_gb' || key === 'red_neuronal_lstm'
-				});
-			}
-		}
-		return entries;
 	});
 </script>
 
@@ -367,81 +350,4 @@
 			{/if}
 		</div>
 	</div>
-
-	<!-- Desglose en tiempo real de los 5 modelos (cuando hay proceso completo) o 2 modelos temporales (GB + LSTM) -->
-	{#if modelEntries.length > 0}
-		<div class="pt-space-sm border-t border-outline-variant/20">
-			<div class="flex items-center justify-between mb-2 flex-wrap gap-1">
-				<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-					Qué estima cada modelo de IA
-				</span>
-				{#if mlPrediction?.resumen.probabilidad_modelos_clasicos != null && mlPrediction?.resumen.probabilidad_modelos_temporales != null}
-					<span class="font-code-num text-[11px] text-secondary font-semibold">
-						Históricos: {mlPrediction.resumen.probabilidad_modelos_clasicos}% • Evolución: {mlPrediction.resumen.probabilidad_modelos_temporales}%
-					</span>
-				{/if}
-			</div>
-			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-				{#each modelEntries as entry (entry.key)}
-					<div
-						class="p-2 rounded-lg border flex flex-col justify-between gap-1 {entry.isTemporal
-							? 'bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20'
-							: 'bg-surface-container-low border-outline-variant/20'}"
-					>
-						<div class="flex items-center justify-between gap-1">
-							<span class="text-[10px] font-bold uppercase tracking-wide {entry.isTemporal ? 'text-secondary' : 'text-outline'}">
-								{entry.isTemporal ? 'Evolución' : 'Histórico'}
-							</span>
-							<span class="font-code-num text-xs font-bold {entry.item.probabilidad >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
-								{entry.item.probabilidad.toFixed(1)}%
-							</span>
-						</div>
-						<span class="text-[11px] font-semibold text-on-surface leading-tight truncate" title={entry.item.nombre}>
-							{entry.item.nombre}
-						</span>
-					</div>
-				{/each}
-			</div>
-		</div>
-	{:else if mlSequential?.comparativa_modelos}
-		<div class="pt-space-sm border-t border-outline-variant/20">
-			<div class="flex items-center justify-between mb-2 flex-wrap gap-1">
-				<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-					Estimación según tu evolución en el semestre
-				</span>
-				<span class="font-code-num text-[11px] text-secondary font-semibold">
-					Etapa {mlSequential.etapa_temporal} • {mlSequential.estado_trayectoria}
-				</span>
-			</div>
-			<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-				<div class="p-2.5 rounded-lg border bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20 flex items-center justify-between gap-2">
-					<div class="flex flex-col min-w-0">
-						<span class="text-[10px] font-bold uppercase tracking-wide text-secondary">
-							Evolución de notas
-						</span>
-						<span class="text-xs font-semibold text-on-surface truncate">
-							{mlSequential.comparativa_modelos.ensamble_clasico.modelo}
-						</span>
-					</div>
-					<span class="font-code-num text-sm font-bold shrink-0 {mlSequential.comparativa_modelos.ensamble_clasico.probabilidad >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
-						{mlSequential.comparativa_modelos.ensamble_clasico.probabilidad.toFixed(1)}%
-					</span>
-				</div>
-
-				<div class="p-2.5 rounded-lg border bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20 flex items-center justify-between gap-2">
-					<div class="flex flex-col min-w-0">
-						<span class="text-[10px] font-bold uppercase tracking-wide text-secondary">
-							Red neuronal
-						</span>
-						<span class="text-xs font-semibold text-on-surface truncate">
-							{mlSequential.comparativa_modelos.red_neuronal_lstm.modelo}
-						</span>
-					</div>
-					<span class="font-code-num text-sm font-bold shrink-0 {mlSequential.comparativa_modelos.red_neuronal_lstm.probabilidad >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
-						{mlSequential.comparativa_modelos.red_neuronal_lstm.probabilidad.toFixed(1)}%
-					</span>
-				</div>
-			</div>
-		</div>
-	{/if}
 </div>

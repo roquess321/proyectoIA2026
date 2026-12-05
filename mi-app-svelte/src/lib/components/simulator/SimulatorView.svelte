@@ -420,6 +420,8 @@
 		classicMetadata={matchedClassicModel}
 		seriesMetadata={matchedSeriesModel}
 		lstmMetadata={matchedLstmModel}
+		{mlPrediction}
+		{mlSequential}
 	/>
 
 	<!-- Primary Workspace: Paneles Predictivos en Ancho Completo -->
