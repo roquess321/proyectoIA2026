@@ -124,20 +124,18 @@
 		<div class="flex items-center gap-2 sm:gap-space-sm w-full sm:w-auto self-start lg:self-center">
 			<button
 				type="button"
-				class="flex-1 sm:flex-none flex items-center justify-center gap-space-xs rounded bg-primary-container px-space-md py-2.5 sm:py-space-sm text-on-primary font-label-md text-label-md font-semibold transition-all hover:opacity-90 shadow-sm active:scale-98 cursor-pointer"
+				class="flex-1 sm:flex-none flex items-center justify-center gap-space-xs rounded-xl bg-primary px-space-md py-2.5 sm:py-space-sm text-on-primary font-label-md text-label-md font-semibold transition-all hover:bg-primary-container shadow-xs active:scale-98 cursor-pointer"
 				onclick={() => {
 					if (onSimulate) {
 						onSimulate();
 					} else {
-						academicState.activeNav = "agente-ia-pronosticos";
-						goto("/agente-ia-pronosticos");
+						academicState.activeNav = "acceso-insweb";
+						goto("/");
 					}
 				}}
 			>
-				<span class="material-symbols-outlined text-lg"
-					>auto_awesome</span
-				>
-				Simulador Predictivo IA
+				<span class="material-symbols-outlined text-lg">cloud_sync</span>
+				Actualizar desde InsWeb
 			</button>
 		</div>
 	</div>
