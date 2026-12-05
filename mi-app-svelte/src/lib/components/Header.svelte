@@ -3,9 +3,53 @@
 	import { academicState } from '../academic-state.svelte';
 	import { authState } from '../auth-state.svelte';
 	import { getCurrentAcademicPeriod } from '../services/period';
+	import {
+		getCachedEstudiante,
+		getEstudiante,
+		getOfficialExamSchedule,
+		type EstudianteSummary,
+		type OfficialExamItem
+	} from '../services/scraper';
+	import {
+		buildRecuperatorioAlerts,
+		formatCountdown
+	} from '../services/recuperatorio-alert';
 
 	let dark = $state(false);
 	const currentPeriod = getCurrentAcademicPeriod();
+
+	let studentSummary = $state<EstudianteSummary | null>(null);
+	let officialExams = $state<OfficialExamItem[]>([]);
+	let nowMs = $state(Date.now());
+
+	let recuperatorioAlerts = $derived(
+		buildRecuperatorioAlerts(studentSummary, officialExams, nowMs)
+	);
+	let primaryAlert = $derived(recuperatorioAlerts[0] ?? null);
+	let remainingMs = $derived(
+		primaryAlert ? primaryAlert.deadlineTimestamp - nowMs : 0
+	);
+	let countdownText = $derived(
+		primaryAlert ? formatCountdown(remainingMs) : ''
+	);
+	let isUrgent = $derived(
+		primaryAlert !== null && remainingMs > 0 && remainingMs <= 24 * 60 * 60 * 1000
+	);
+	let isClosed = $derived(primaryAlert !== null && remainingMs <= 0);
+
+	let alertTooltip = $derived.by(() => {
+		if (recuperatorioAlerts.length === 0) return '';
+		return recuperatorioAlerts
+			.map((a) => {
+				const rem = a.deadlineTimestamp - nowMs;
+				const status =
+					rem > 0
+						? `cierra en ${formatCountdown(rem)} (24 h antes)`
+						: 'inscripción cerrada (<24 h)';
+				return `${a.subjectName} (proceso ${a.procesoPct}%): examen ${a.examDateIso} ${a.examTime} — ${status}`;
+			})
+			.join('\n');
+	});
 
 	function applyTheme(): void {
 		const html = document.documentElement;
@@ -29,6 +73,52 @@
 
 	$effect(() => {
 		applyTheme();
+	});
+
+	// Cargar datos del alumno y calendario oficial para detectar alertas de recuperatorio
+	$effect(() => {
+		const cedula = authState.user?.cedula;
+		if (!cedula) {
+			studentSummary = null;
+			officialExams = [];
+			return;
+		}
+
+		let cancelled = false;
+		const cached = getCachedEstudiante(cedula);
+		if (cached) {
+			studentSummary = cached;
+		}
+
+		void (async () => {
+			try {
+				const [summaryRes, scheduleRes] = await Promise.all([
+					getEstudiante(cedula),
+					getOfficialExamSchedule(cedula)
+				]);
+				if (!cancelled) {
+					studentSummary = summaryRes;
+					officialExams = scheduleRes.examenes ?? [];
+				}
+			} catch {
+				// Silencioso si el servidor no responde
+			}
+		})();
+
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	// Temporizador en vivo cada segundo mientras haya una alerta de recuperatorio activa
+	$effect(() => {
+		if (recuperatorioAlerts.length === 0) return;
+		const timerId = window.setInterval(() => {
+			nowMs = Date.now();
+		}, 1000);
+		return () => {
+			window.clearInterval(timerId);
+		};
 	});
 </script>
 
@@ -61,6 +151,34 @@
 			</span>
 		</div>
 	</div>
+
+	{#if primaryAlert}
+		<div
+			role="status"
+			title={alertTooltip}
+			class="mx-2 flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs min-w-0 max-w-[55vw] sm:max-w-[420px] lg:max-w-[520px] {isUrgent || isClosed
+				? 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-200'
+				: 'bg-amber-500/15 border-amber-500/40 text-amber-900 dark:text-amber-200'}"
+		>
+			<span class="material-symbols-outlined text-sm shrink-0 {isUrgent ? 'animate-pulse' : ''}">
+				{isClosed ? 'event_busy' : 'timer'}
+			</span>
+			<span class="truncate font-medium">
+				<span class="hidden sm:inline">Inscripción recup. </span>
+				<strong class="font-semibold">{primaryAlert.shortName}</strong>:
+			</span>
+			<span class="font-code-num font-bold whitespace-nowrap shrink-0">
+				{countdownText}
+			</span>
+			{#if recuperatorioAlerts.length > 1}
+				<span
+					class="px-1.5 py-0.2 rounded-full bg-black/10 dark:bg-white/15 font-code-num text-[10px] font-bold shrink-0"
+				>
+					+{recuperatorioAlerts.length - 1}
+				</span>
+			{/if}
+		</div>
+	{/if}
 
 	<div class="flex items-center gap-1 sm:gap-space-md">
 		<!-- Botón de tema oscuro/claro -->
