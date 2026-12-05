@@ -90,9 +90,19 @@
 		</nav>
 	</div>
 
-	<!-- Sección inferior fija: Perfil e Historial (o Acceso si no inició sesión) -->
-	<div class="border-t border-outline-variant/20 p-space-md flex flex-col gap-2">
+	<!-- Sección inferior fija: Sincronizar InsWeb + Perfil e Historial -->
+	<div class="border-t border-outline-variant/20 p-space-md flex flex-col gap-1.5">
 		{#if authState.isLoggedIn && authState.user}
+			<a
+				href="/"
+				onclick={() => handleNavClick("acceso-insweb")}
+				class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-all {academicState.activeNav === 'acceso-insweb'
+					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high'}"
+			>
+				<span class="material-symbols-outlined text-lg">cloud_sync</span>
+				<span class="font-label-md text-sm">Sincronizar InsWeb</span>
+			</a>
 			<a
 				href="/perfil"
 				onclick={() => handleNavClick("perfil")}

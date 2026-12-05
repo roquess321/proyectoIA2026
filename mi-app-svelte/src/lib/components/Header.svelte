@@ -181,6 +181,20 @@
 	{/if}
 
 	<div class="flex items-center gap-1 sm:gap-space-md">
+		{#if authState.isLoggedIn && authState.user}
+			<a
+				href="/"
+				onclick={() => (academicState.activeNav = 'acceso-insweb')}
+				title={authState.user.isSynced ? 'Actualizar datos desde InsWeb' : 'Vincular con InsWeb'}
+				class="px-2 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors flex items-center gap-1.5 font-label-sm text-xs font-semibold"
+			>
+				<span class="material-symbols-outlined text-lg {authState.user.isSynced ? 'text-secondary' : 'text-amber-500'}">
+					cloud_sync
+				</span>
+				<span class="hidden lg:inline">InsWeb</span>
+			</a>
+		{/if}
+
 		<!-- Botón de tema oscuro/claro -->
 		<button
 			class="p-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer"
