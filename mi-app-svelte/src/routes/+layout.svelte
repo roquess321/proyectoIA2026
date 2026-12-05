@@ -48,43 +48,26 @@
 			{#if academicState.backendOnline === false}
 				<div
 					role="alert"
-					class="mb-4 p-3.5 rounded-xl bg-error-container border border-error/40 text-on-error-container shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+					class="mb-4 p-3.5 rounded-xl bg-error-container border border-error/40 text-on-error-container shadow-sm flex items-start sm:items-center gap-2.5"
 				>
-					<div class="flex items-start sm:items-center gap-2.5">
-						<span class="material-symbols-outlined text-error text-xl shrink-0 mt-0.5 sm:mt-0">
-							cloud_off
-						</span>
-						<div class="flex flex-col gap-0.5">
-							<div class="flex flex-wrap items-center gap-2">
-								<span
-									class="px-1.5 py-0.5 rounded bg-error text-on-error font-code-num text-[11px] font-bold tracking-wide"
-								>
-									ERR_SERVER_OFFLINE
-								</span>
-								<strong class="font-label-md text-sm font-bold text-on-error-container">
-									Servidor desconectado
-								</strong>
-							</div>
-							<span class="font-body-sm text-xs text-on-error-container">
-								No se pudo establecer conexión con el servidor backend. Las predicciones IA, el chat y la sincronización InsWeb no estarán disponibles hasta que vuelva a estar en línea.
+					<span class="material-symbols-outlined text-error text-xl shrink-0 mt-0.5 sm:mt-0">
+						cloud_off
+					</span>
+					<div class="flex flex-col gap-0.5">
+						<div class="flex flex-wrap items-center gap-2">
+							<span
+								class="px-1.5 py-0.5 rounded bg-error text-on-error font-code-num text-[11px] font-bold tracking-wide"
+							>
+								ERR_SERVER_OFFLINE
 							</span>
+							<strong class="font-label-md text-sm font-bold text-on-error-container">
+								Servidor desconectado
+							</strong>
 						</div>
-					</div>
-					<button
-						type="button"
-						disabled={academicState.isCheckingBackend}
-						onclick={() => void academicState.checkBackendConnection()}
-						class="px-3 py-1.5 rounded-lg bg-error text-on-error hover:opacity-90 font-label-sm text-xs font-semibold flex items-center gap-1.5 self-start sm:self-center shrink-0 cursor-pointer disabled:opacity-60 transition-opacity"
-					>
-						<span
-							class="material-symbols-outlined text-sm {academicState.isCheckingBackend
-								? 'animate-spin'
-								: ''}"
-						>
-							refresh
+						<span class="font-body-sm text-xs text-on-error-container">
+							No se pudo establecer conexión con el servidor backend. Las predicciones IA, el chat y la sincronización InsWeb no estarán disponibles hasta que vuelva a estar en línea.
 						</span>
-						<span>{academicState.isCheckingBackend ? "Verificando..." : "Reintentar"}</span>
-					</button>
+					</div>
 				</div>
 			{/if}
 
