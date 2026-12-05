@@ -30,7 +30,7 @@
 	<div class="flex flex-col">
 		<!-- Brand / Logo -->
 		<div
-			class="h-16 flex items-center justify-between px-space-lg gap-space-sm bg-primary dark:bg-[#0d182b] dark:border-b dark:border-slate-700/40 text-white"
+			class="h-16 flex items-center justify-between px-space-lg gap-space-sm bg-primary dark:bg-[#0f172a] dark:border-b dark:border-slate-700/40 text-white"
 		>
 			<div class="flex items-center gap-space-sm">
 				<img
@@ -72,7 +72,7 @@
 					href={item.href}
 					class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-left transition-all {academicState.activeNav ===
 					item.path
-						? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+						? 'bg-primary-container text-white dark:bg-[#1e3a5f] dark:text-[#dbeafe] font-semibold shadow-sm'
 						: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high dark:hover:text-on-surface'}"
 					onclick={() => handleNavClick(item.path)}
 				>
@@ -97,7 +97,7 @@
 				href="/"
 				onclick={() => handleNavClick("acceso-insweb")}
 				class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-all {academicState.activeNav === 'acceso-insweb'
-					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					? 'bg-primary-container text-white dark:bg-[#1e3a5f] dark:text-[#dbeafe] font-semibold shadow-sm'
 					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high'}"
 			>
 				<span class="material-symbols-outlined text-lg">cloud_sync</span>
@@ -107,7 +107,7 @@
 				href="/perfil"
 				onclick={() => handleNavClick("perfil")}
 				class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-all {academicState.activeNav === 'perfil'
-					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					? 'bg-primary-container text-white dark:bg-[#1e3a5f] dark:text-[#dbeafe] font-semibold shadow-sm'
 					: 'text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high'}"
 			>
 				<div
@@ -136,7 +136,7 @@
 				href="/"
 				onclick={() => handleNavClick("acceso-insweb")}
 				class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all {academicState.activeNav === 'acceso-insweb'
-					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					? 'bg-primary-container text-white dark:bg-[#1e3a5f] dark:text-[#dbeafe] font-semibold shadow-sm'
 					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high'}"
 			>
 				<span class="material-symbols-outlined text-lg">account_circle</span>

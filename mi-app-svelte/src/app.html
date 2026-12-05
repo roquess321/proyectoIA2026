@@ -215,21 +215,21 @@
         background-color: rgba(241, 245, 249, 0.92);
       }
 
-      /* === DARK THEME OVERRIDES (Calibrado WCAG AA/AAA, elevación suave) === */
+      /* === DARK THEME OVERRIDES (Paleta Slate-Blue armonizada WCAG AA/AAA) === */
       .dark {
         --tw-bg-opacity: 1;
         color-scheme: dark;
       }
       .dark .bg-background {
-        background-color: #09111f !important;
+        background-color: #0b1120 !important;
       }
       .dark .bg-surface,
       .dark .bg-surface\/90 {
-        background-color: rgba(11, 19, 34, 0.92) !important;
+        background-color: rgba(11, 17, 32, 0.88) !important;
       }
       .dark .bg-surface-container-lowest {
-        background-color: #111c30 !important;
-        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12), 0 1px 6px rgba(0, 0, 0, 0.25) !important;
+        background-color: #111827 !important;
+        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.1), 0 1px 4px rgba(0, 0, 0, 0.28) !important;
       }
       .dark .bg-surface-container-low,
       .dark .bg-surface-container-low\/40,
@@ -238,7 +238,7 @@
       .dark .bg-surface-container-low\/70,
       .dark .bg-surface-container-low\/80,
       .dark .bg-surface-container-low\/90 {
-        background-color: #16243d !important;
+        background-color: #172033 !important;
       }
       .dark .bg-surface-container,
       .dark .bg-surface-container\/40,
@@ -247,42 +247,52 @@
       .dark .bg-surface-container\/70,
       .dark .bg-surface-container\/80,
       .dark .bg-surface-container\/90 {
-        background-color: #1b2c4a !important;
+        background-color: #1e293b !important;
       }
       .dark .bg-surface-container-high,
       .dark .bg-surface-container-high\/50,
       .dark .bg-surface-container-high\/60,
       .dark .bg-surface-container-high\/70,
       .dark .bg-surface-container-high\/80 {
-        background-color: #203354 !important;
+        background-color: #263348 !important;
       }
       .dark .bg-surface-container-highest {
-        background-color: #2a4066 !important;
+        background-color: #334155 !important;
       }
       .dark .bg-primary {
         background-color: #2563eb !important;
       }
       .dark .bg-primary-container {
-        background-color: #17335c !important;
+        background-color: #1e3a5f !important;
       }
       .dark .bg-secondary {
-        background-color: #0284c7 !important;
+        background-color: #0ea5e9 !important;
       }
-      .dark .bg-secondary-container {
-        background-color: #1b448d !important;
+      .dark .bg-secondary-container,
+      .dark .bg-secondary-container\/40,
+      .dark .bg-secondary-container\/25,
+      .dark .bg-secondary-container\/20 {
+        background-color: rgba(56, 189, 248, 0.16) !important;
+      }
+      .dark .bg-secondary-fixed,
+      .dark .bg-secondary-fixed\/60,
+      .dark .bg-secondary-fixed\/40,
+      .dark .bg-secondary-fixed\/25,
+      .dark .bg-secondary-fixed\/20 {
+        background-color: rgba(59, 130, 246, 0.18) !important;
       }
       .dark .text-on-surface,
       .dark .text-on-surface\/95,
       .dark .text-on-surface\/90,
       .dark .text-on-surface\/80,
       .dark .text-on-background {
-        color: #eef4ff !important;
+        color: #f1f5f9 !important;
       }
       .dark .text-on-surface-variant {
-        color: #b4c3d9 !important;
+        color: #94a3b8 !important;
       }
       .dark .text-outline {
-        color: #8fa3bf !important;
+        color: #64748b !important;
       }
       .dark .text-on-primary {
         color: #f8fafc !important;
@@ -299,19 +309,23 @@
       .dark .text-secondary-fixed {
         color: #dbeafe !important;
       }
-      .dark .text-on-primary-container {
+      .dark .text-on-secondary-fixed,
+      .dark .text-on-secondary-container {
         color: #bfdbfe !important;
       }
-      /* Estados semánticos de Alerta Crítica (rojo) y Alerta (amarillo/ámbar) en modo oscuro */
+      .dark .text-on-primary-container {
+        color: #dbeafe !important;
+      }
+      /* Estados semánticos suaves y legibles en modo oscuro */
       .dark .text-error {
         color: #f87171 !important;
       }
       .dark .bg-error {
-        background-color: #ef4444 !important;
+        background-color: #dc2626 !important;
       }
       .dark .bg-error-container {
-        background-color: rgba(239, 68, 68, 0.22) !important;
-        box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.35);
+        background-color: rgba(239, 68, 68, 0.16) !important;
+        box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.3);
       }
       .dark .text-on-error-container {
         color: #fca5a5 !important;
@@ -320,31 +334,39 @@
         color: #fbbf24 !important;
       }
       .dark .bg-tertiary-fixed\/30 {
-        background-color: rgba(245, 158, 11, 0.2) !important;
+        background-color: rgba(245, 158, 11, 0.16) !important;
       }
-      .dark .border-outline-variant {
-        border-color: rgba(148, 163, 184, 0.24) !important;
+      .dark .border-outline-variant,
+      .dark .border-outline-variant\/50,
+      .dark .border-outline-variant\/40 {
+        border-color: rgba(148, 163, 184, 0.22) !important;
       }
+      .dark .border-outline-variant\/35,
       .dark .border-outline-variant\/30 {
-        border-color: rgba(148, 163, 184, 0.18) !important;
+        border-color: rgba(148, 163, 184, 0.17) !important;
       }
+      .dark .border-outline-variant\/25,
       .dark .border-outline-variant\/20,
       .dark .border-outline-variant\/15 {
         border-color: rgba(148, 163, 184, 0.12) !important;
       }
       .dark .ring-surface-container-high {
-        --tw-ring-color: #203354 !important;
+        --tw-ring-color: #263348 !important;
       }
       /* Hover overrides en tema oscuro */
-      .dark .hover\:bg-surface-container:hover {
-        background-color: #1b2c4a !important;
+      .dark .hover\:bg-surface-container:hover,
+      .dark .hover\:bg-surface-container\/70:hover {
+        background-color: #1e293b !important;
+      }
+      .dark .hover\:bg-surface-container-low\/60:hover {
+        background-color: rgba(30, 41, 59, 0.6) !important;
       }
       .dark .hover\:bg-surface-container-high:hover,
       .dark .hover\:bg-surface-container-high\/80:hover {
-        background-color: #253b61 !important;
+        background-color: #263348 !important;
       }
       .dark .hover\:bg-surface-container-highest:hover {
-        background-color: #2f4975 !important;
+        background-color: #334155 !important;
       }
       .dark .hover\:bg-primary:hover {
         background-color: #3b82f6 !important;
@@ -355,15 +377,19 @@
       .dark .hover\:text-on-surface:hover {
         color: #f8fafc !important;
       }
-      /* Contraste legible en inputs/selects */
+      /* Contraste legible en inputs, selects y menús nativos */
       .dark input,
       .dark select,
       .dark textarea {
-        color: #eef4ff;
+        color: #f1f5f9;
+      }
+      .dark option {
+        background-color: #111827;
+        color: #f1f5f9;
       }
       .dark input::placeholder,
       .dark textarea::placeholder {
-        color: #7e93b0;
+        color: #64748b;
       }
     </style>
     <script>
