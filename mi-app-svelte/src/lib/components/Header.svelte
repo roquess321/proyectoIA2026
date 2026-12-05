@@ -37,16 +37,22 @@
 	);
 	let isClosed = $derived(primaryAlert !== null && remainingMs <= 0);
 
+	function formatDeadlineDate(ts: number): string {
+		const dt = new Date(ts);
+		const dd = String(dt.getDate()).padStart(2, '0');
+		const mm = String(dt.getMonth() + 1).padStart(2, '0');
+		const yyyy = dt.getFullYear();
+		const hh = String(dt.getHours()).padStart(2, '0');
+		const min = String(dt.getMinutes()).padStart(2, '0');
+		return `${dd}/${mm}/${yyyy} ${hh}:${min} hs`;
+	}
+
 	let alertTooltip = $derived.by(() => {
 		if (recuperatorioAlerts.length === 0) return '';
 		return recuperatorioAlerts
 			.map((a) => {
-				const rem = a.deadlineTimestamp - nowMs;
-				const status =
-					rem > 0
-						? `cierra en ${formatCountdown(rem)} (24 h antes)`
-						: 'inscripción cerrada (<24 h)';
-				return `${a.subjectName} (proceso ${a.procesoPct}%): examen ${a.examDateIso} ${a.examTime} — ${status}`;
+				const deadlineStr = formatDeadlineDate(a.deadlineTimestamp);
+				return `${a.subjectName} (proceso ${a.procesoPct}%): inscripción hasta ${deadlineStr} · examen ${a.examDateIso} ${a.examTime}`;
 			})
 			.join('\n');
 	});
