@@ -66,7 +66,8 @@
 		{:else}
 		{#each exams as exam (exam.id)}
 			<div
-				class="flex items-center justify-between p-space-sm rounded-lg {exam.urgency === 'critical'
+				title={exam.subtitle ? `${exam.title} — ${exam.subtitle}` : exam.title}
+				class="flex items-center justify-between gap-2 p-space-sm rounded-lg {exam.urgency === 'critical'
 					? 'bg-red-50/70 dark:bg-red-950/25 border border-red-300/60 dark:border-red-500/35'
 					: exam.urgency === 'warning'
 						? 'bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300/60 dark:border-amber-500/35'
@@ -74,7 +75,7 @@
 							? 'bg-surface-container-high'
 							: 'bg-surface-container-low hover:bg-surface-container'} transition-colors"
 			>
-				<div class="flex items-center gap-space-sm">
+				<div class="flex items-center gap-space-sm min-w-0">
 					{#if exam.urgency === 'critical'}
 						<div
 							class="flex flex-col items-center justify-center h-12 w-12 rounded bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border border-red-300/80 dark:border-red-500/45 shadow-sm shrink-0"
@@ -123,18 +124,9 @@
 						</div>
 					{/if}
 
-					<div class="flex flex-col">
-						<span class="font-label-md text-label-md font-semibold text-on-surface line-clamp-1">
+					<div class="flex flex-col min-w-0">
+						<span class="font-label-md text-label-md font-semibold text-on-surface line-clamp-2 leading-snug">
 							{exam.title}
-						</span>
-						<span
-							class="font-body-sm text-body-sm {exam.urgency === 'critical'
-								? 'text-red-700 dark:text-red-300 font-medium'
-								: exam.urgency === 'warning'
-									? 'text-amber-800 dark:text-amber-300 font-medium'
-									: 'text-on-surface-variant'}"
-						>
-							{exam.subtitle}
 						</span>
 					</div>
 				</div>
