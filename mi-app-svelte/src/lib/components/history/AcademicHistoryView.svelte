@@ -9,7 +9,6 @@
 	} from "../../services/scraper";
 	import { buildHistoryData, type HistoryDataResult } from "../../services/history-data";
 	import type { AcademicRecord } from "../../types/academic-history";
-	import HistoryHeader from "./HistoryHeader.svelte";
 	import HistoryStats from "./HistoryStats.svelte";
 	import AcademicTable from "./AcademicTable.svelte";
 
@@ -75,12 +74,6 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg relative">
-	<!-- Top Header -->
-	<HistoryHeader
-		cedula={historyData.cedula}
-		carrera={historyData.carrera}
-	/>
-
 	<!-- Banner Informativo de Conexión a Base de Datos Scrapeada -->
 	{#if isLoading}
 		<div

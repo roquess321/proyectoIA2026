@@ -847,30 +847,20 @@
 </svelte:head>
 
 <div class="flex flex-col w-full gap-space-lg pb-16">
-	<!-- Cabecera -->
-	<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-		<div class="flex flex-col gap-1">
-			<div class="flex flex-wrap items-center gap-space-sm">
-				<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-					Malla Dinámica &amp; Planificador FIUNA
-				</h1>
-				<select
-					value={selectedCareerKey}
-					onchange={(e) => handleCareerChange(e.currentTarget.value)}
-					aria-label="Seleccionar carrera oficial"
-					class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 font-label-sm text-xs sm:text-sm font-bold text-primary shadow-xs cursor-pointer focus:outline-none focus:border-primary"
-				>
-					{#each OFFICIAL_CURRICULA as cur (cur.careerKey)}
-						<option value={cur.careerKey}>
-							{cur.careerName} ({cur.plan} • {cur.totalSubjects} mat.)
-						</option>
-					{/each}
-				</select>
-			</div>
-			<p class="font-body-md text-body-md text-on-surface-variant">
-				Simulá el desbloqueo de correlativas ({curriculum.careerName} — {curriculum.plan}), controlá tu plazo de permanencia, armá tu horario semanal y calculá notas en el Ábaco Oficial.
-			</p>
-		</div>
+	<!-- Barra superior compacta: Selector de carrera + Pestañas -->
+	<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+		<select
+			value={selectedCareerKey}
+			onchange={(e) => handleCareerChange(e.currentTarget.value)}
+			aria-label="Seleccionar carrera oficial"
+			class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/40 font-label-sm text-xs sm:text-sm font-bold text-primary shadow-xs cursor-pointer focus:outline-none focus:border-primary self-start sm:self-auto"
+		>
+			{#each OFFICIAL_CURRICULA as cur (cur.careerKey)}
+				<option value={cur.careerKey}>
+					{cur.careerName} ({cur.plan} • {cur.totalSubjects} mat.)
+				</option>
+			{/each}
+		</select>
 
 		<!-- Selector de Pestañas -->
 		<div class="inline-flex rounded-xl bg-surface-container p-1 border border-outline-variant/30 self-start md:self-auto shrink-0">
