@@ -39,6 +39,9 @@
 
 	let isP2Locked = $derived(subject.p2 !== null);
 	let displayedP2 = $derived(subject.p2 !== null ? subject.p2 : p2Value);
+	let p2Percentage = $derived(
+		subject.p2Max > 0 ? Math.round((displayedP2 / subject.p2Max) * 100) : null
+	);
 
 	function handleSliderInput(val: number): void {
 		if (isP2Locked) return;
@@ -141,9 +144,136 @@
 			</div>
 		</div>
 
+		<!-- Segundo Parcial (Mismo formato que P1 + barra deslizante) -->
+		<div
+			class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between border border-outline-variant/25"
+		>
+			<div class="flex items-center justify-between gap-2">
+				<span
+					class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5 flex-wrap"
+				>
+					<span>Segundo Parcial (P2)</span>
+					{#if subject.p2Weight}
+						<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-code-num text-[10px] font-bold">
+							Peso {subject.p2Weight}%
+						</span>
+					{/if}
+				</span>
+				{#if isP2Locked}
+					<span
+						class="flex items-center gap-1 font-label-sm text-label-sm text-outline shrink-0"
+					>
+						<span class="material-symbols-outlined text-sm">lock</span>
+						Oficial
+					</span>
+				{:else if !subject.hasOfficialWeights && onToggleP2Projection}
+					<div class="inline-flex rounded-md bg-surface-container p-0.5 border border-outline-variant/30 shrink-0">
+						<button
+							type="button"
+							class="px-2 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer {!includeP2Projection
+								? 'bg-primary text-on-primary shadow-2xs'
+								: 'text-on-surface-variant hover:text-on-surface'}"
+							onclick={() => onToggleP2Projection(false)}
+						>
+							Solo P1
+						</button>
+						<button
+							type="button"
+							class="px-2 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer {includeP2Projection
+								? 'bg-secondary text-on-secondary shadow-2xs'
+								: 'text-on-surface-variant hover:text-on-surface'}"
+							onclick={() => onToggleP2Projection(true)}
+						>
+							Simular
+						</button>
+					</div>
+				{:else}
+					<span
+						class="flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium shrink-0"
+					>
+						<span class="material-symbols-outlined text-sm">sliders</span>
+						Simulación
+					</span>
+				{/if}
+			</div>
+
+			<div class="my-space-md flex items-baseline justify-between gap-2">
+				{#if (includeP2Projection || isP2Locked) && p2Percentage !== null}
+					<span
+						class="font-headline-lg text-headline-lg font-bold text-primary font-code-num"
+					>
+						{displayedP2 < 10
+							? `0${displayedP2.toFixed(1)}`
+							: displayedP2.toFixed(1)}
+						<span
+							class="text-on-surface-variant font-normal text-headline-sm"
+						>
+							/ {subject.p2Max}
+						</span>
+					</span>
+					<span
+						class="px-2 py-0.5 rounded text-[11px] font-semibold {p2Percentage <
+						60
+							? 'bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-200'
+							: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200'}"
+					>
+						{p2Percentage}% ({p2Percentage < 60 ? "Bajo" : "Óptimo"})
+					</span>
+				{:else}
+					<div class="flex flex-col">
+						<span class="font-headline-md text-headline-md font-bold text-on-surface-variant">
+							Sin proyectar
+						</span>
+						<span class="text-xs text-outline">Mové la barra para simular</span>
+					</div>
+					<span
+						class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant"
+					>
+						Pendiente
+					</span>
+				{/if}
+			</div>
+
+			<div class="flex flex-col gap-1">
+				<input
+					type="range"
+					min="0"
+					max={subject.p2Max}
+					step="1"
+					disabled={isP2Locked}
+					aria-label="Nota del Segundo Parcial"
+					class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none accent-secondary focus:outline-none {isP2Locked
+						? 'opacity-55 cursor-not-allowed'
+						: 'cursor-pointer'}"
+					value={displayedP2}
+					oninput={(e) =>
+						handleSliderInput(parseFloat(e.currentTarget.value))}
+				/>
+				<div
+					class="flex justify-between text-[11px] font-code-num text-outline px-0.5 {isP2Locked
+						? 'opacity-50 pointer-events-none'
+						: ''}"
+				>
+					{#if subject.p2Max === 100}
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(0)}>0</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(40)}>40</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(60)}>60</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(80)}>80</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(100)}>100</button>
+					{:else}
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(0)}>0</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(10)}>10</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(13)}>13</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(16)}>16</button>
+						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(20)}>20</button>
+					{/if}
+				</div>
+			</div>
+		</div>
+
 		<!-- Laboratorio / Trabajo Práctico (Solo si la materia lo posee) -->
 		<div
-			class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between"
+			class="{subject.hasProject ? '' : 'md:col-span-2'} bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between"
 		>
 			<div class="flex items-center justify-between gap-2">
 				<span
@@ -232,7 +362,7 @@
 		{#if subject.hasProject}
 			<!-- Proyecto (Real de InsWeb con su peso) -->
 			<div
-				class="md:col-span-2 bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between border border-secondary/20"
+				class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between border border-secondary/20"
 			>
 				<div class="flex items-center justify-between gap-2">
 					<span
@@ -301,146 +431,5 @@
 			</div>
 		{/if}
 
-		<!-- Segundo Parcial (Simulador Slider - Full Width within subgrid) -->
-		<div
-			class="md:col-span-2 bg-surface-container-high/60 p-space-md rounded-lg flex flex-col gap-space-sm shadow-xs border border-outline-variant/30"
-		>
-			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-				<div class="flex items-center gap-space-xs flex-wrap">
-					<span
-						class="material-symbols-outlined text-secondary text-lg"
-						>{isP2Locked ? "lock" : "sliders"}</span
-					>
-					<span
-						class="font-label-md text-label-md font-semibold text-on-surface"
-					>
-						Segundo Parcial (P2) - {isP2Locked ? "Nota Oficial Registrada" : "Proyección Dinámica"}
-					</span>
-					{#if subject.p2Weight}
-						<span class="px-1.5 py-0.5 rounded bg-surface-container text-secondary font-code-num text-[10px] font-bold">
-							Peso {subject.p2Weight}%
-						</span>
-					{/if}
-				</div>
-				<div class="flex flex-wrap items-center gap-2">
-					{#if isP2Locked}
-						<span
-							class="flex items-center gap-1 font-label-sm text-label-sm text-outline bg-surface-container px-2 py-0.5 rounded"
-						>
-							<span class="material-symbols-outlined text-sm">lock</span>
-							Nota oficial
-						</span>
-					{:else if !subject.hasOfficialWeights && onToggleP2Projection}
-						<div class="inline-flex rounded-lg bg-surface-container p-0.5 border border-outline-variant/30">
-							<button
-								type="button"
-								class="px-2.5 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer {!includeP2Projection
-									? 'bg-primary text-on-primary shadow-2xs'
-									: 'text-on-surface-variant hover:text-on-surface'}"
-								onclick={() => onToggleP2Projection(false)}
-							>
-								Evaluar solo con 1er Parcial
-							</button>
-							<button
-								type="button"
-								class="px-2.5 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer {includeP2Projection
-									? 'bg-secondary text-on-secondary shadow-2xs'
-									: 'text-on-surface-variant hover:text-on-surface'}"
-								onclick={() => onToggleP2Projection(true)}
-							>
-								Proyectar P2
-							</button>
-						</div>
-					{/if}
-					<span
-						class="font-headline-sm text-headline-sm font-bold bg-primary-container px-2.5 py-0.5 rounded font-code-num text-secondary-fixed dark:text-[#b1c7f0]"
-					>
-						{includeP2Projection || isP2Locked ? `${displayedP2} / ${subject.p2Max}` : "Sin proyectar"}
-					</span>
-				</div>
-			</div>
-
-			<div class="py-2">
-				<input
-					type="range"
-					min="0"
-					max={subject.p2Max}
-					step="1"
-					disabled={isP2Locked}
-					class="w-full h-2.5 bg-surface-container-highest rounded-lg appearance-none accent-secondary focus:outline-none {isP2Locked
-						? 'opacity-55 cursor-not-allowed'
-						: 'cursor-pointer'}"
-					value={displayedP2}
-					oninput={(e) =>
-						handleSliderInput(parseFloat(e.currentTarget.value))}
-				/>
-				<div
-					class="flex justify-between text-[11px] font-code-num text-outline mt-1.5 px-0.5 flex-wrap gap-1 {isP2Locked
-						? 'opacity-50 pointer-events-none'
-						: ''}"
-				>
-					{#if subject.p2Max === 100}
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(0)}>
-							0 pts
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(40)}>
-							40 pts
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(60)}>
-							60 pts (60%)
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(80)}>
-							80 pts
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(100)}>
-							100 pts
-						</button>
-					{:else}
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(0)}>
-							0 pts (Catastrófico)
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(10)}>
-							10 pts (50%)
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(13)}>
-							13 pts (Mín. Sugerido)
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(16)}>
-							16 pts (Excelente)
-						</button>
-						<button type="button" disabled={isP2Locked} class="hover:text-secondary cursor-pointer transition-colors disabled:cursor-not-allowed" onclick={() => handleSliderInput(20)}>
-							20 pts (Perfecto)
-						</button>
-					{/if}
-				</div>
-			</div>
-
-			<div
-				class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg text-on-surface"
-			>
-				<span
-					class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"
-				>
-					<span
-						class="material-symbols-outlined text-base text-secondary"
-						>{isP2Locked ? "verified" : "insights"}</span
-					>
-					Modo de Evaluación:
-				</span>
-				<span
-					class="font-label-md text-label-md font-semibold text-secondary text-right"
-				>
-					{#if isP2Locked}
-						Nota oficial sincronizada desde InsWeb (simulador bloqueado)
-					{:else if subject.hasOfficialWeights}
-						Aporta +{p2Value.toFixed(1)} pts al proceso total
-					{:else if includeP2Projection}
-						Escala real 0–100 (sin ponderación forzada 50/50)
-					{:else}
-						Evaluando solo con las notas registradas hasta ahora
-					{/if}
-				</span>
-			</div>
-		</div>
 	</div>
 </div>
