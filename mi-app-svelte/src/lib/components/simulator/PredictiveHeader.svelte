@@ -142,7 +142,7 @@
 					</span>
 					<span
 						class="w-2 h-2 rounded-full {isBackendLive ? 'bg-emerald-500' : 'bg-amber-500'}"
-						title={isBackendLive ? 'Conectado al catálogo /api/ml/models' : 'Valores validados del modelo guardado'}
+						title={isBackendLive ? 'Conectado al servidor' : 'Sin conexión con el servidor'}
 					></span>
 					<span
 						class="px-1.5 py-0.5 rounded font-label-sm text-[10px] font-semibold uppercase {isSpecificModel
@@ -230,7 +230,7 @@
 							<thead>
 								<tr class="border-b border-outline-variant/30 text-on-surface-variant">
 									<th class="py-1.5 pr-2 font-semibold">Modelo</th>
-									<th class="py-1.5 px-2 text-right font-semibold">AUC-ROC</th>
+									<th class="py-1.5 px-2 text-right font-semibold">Precisión</th>
 									<th class="py-1.5 px-2 text-right font-semibold">Accuracy</th>
 									<th class="py-1.5 px-2 text-right font-semibold">Precision</th>
 									<th class="py-1.5 px-2 text-right font-semibold">Recall</th>
@@ -269,7 +269,7 @@
 				<div class="lg:col-span-5 bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-2">
 					<div class="flex items-center justify-between">
 						<span class="font-label-sm text-xs uppercase font-bold text-on-surface tracking-wider">
-							Series Temporales por Hitos (AUC-ROC)
+							Evolución por etapas (precisión)
 						</span>
 						<span class="font-code-num text-[11px] text-outline">Test Split 25%</span>
 					</div>
@@ -279,9 +279,9 @@
 							<thead>
 								<tr class="border-b border-outline-variant/30 text-on-surface-variant">
 									<th class="py-1.5 pr-2 font-semibold">Arquitectura</th>
-									<th class="py-1.5 px-2 text-right font-semibold" title="Hito 1: Solo 1er Parcial">Hito 1 (P1)</th>
-									<th class="py-1.5 px-2 text-right font-semibold" title="Hito 2: 1er Parcial + TP/Lab">Hito 2 (+TP)</th>
-									<th class="py-1.5 px-2 text-right font-semibold" title="Hito 3: Proceso Completo (P1 + TP + P2)">Hito 3 (Total)</th>
+									<th class="py-1.5 px-2 text-right font-semibold" title="Solo 1er Parcial">Solo P1</th>
+									<th class="py-1.5 px-2 text-right font-semibold" title="1er Parcial + TP/Lab">P1 + TP</th>
+									<th class="py-1.5 px-2 text-right font-semibold" title="Proceso completo (P1 + TP + P2)">Proceso completo</th>
 									<th class="py-1.5 pl-2 text-right font-semibold">Acc / F1 (H3)</th>
 								</tr>
 							</thead>
@@ -305,7 +305,7 @@
 								</tr>
 								<tr>
 									<td class="py-1.5 pr-2 font-body-sm font-semibold text-on-surface">
-										Red LSTM (PyTorch)
+										Red Neuronal
 									</td>
 									<td class="py-1.5 px-2 text-right text-on-surface">
 										{fmtPct(lstmMetadata?.metricas_por_hito?.hito_1_primer_parcial?.auc_roc)}

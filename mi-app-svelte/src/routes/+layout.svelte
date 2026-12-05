@@ -65,7 +65,7 @@
 							</strong>
 						</div>
 						<span class="font-body-sm text-xs text-on-error-container">
-							No se pudo establecer conexión con el servidor backend. Las predicciones IA, el chat y la sincronización InsWeb no estarán disponibles hasta que vuelva a estar en línea.
+							Sin conexión con el servidor. Las predicciones IA, el chat y la sincronización con InsWeb volverán apenas se restablezca.
 						</span>
 					</div>
 				</div>

@@ -60,9 +60,9 @@
 		</div>
 		<span class="rounded bg-surface-container px-2 py-0.5 font-label-sm text-label-sm font-semibold text-secondary font-code-num">
 			{#if modelsCount !== null && bestAucPct !== null}
-				{modelsCount} Modelos • AUC {bestAucPct}%
+				Precisión {bestAucPct}%
 			{:else}
-				5 Modelos ML + LSTM
+				IA Predictiva
 			{/if}
 		</span>
 	</div>
@@ -72,18 +72,18 @@
 			<p class="leading-relaxed">
 				Detectada <strong class="text-error font-semibold">alerta temprana</strong> en
 				<em>{alertCourses[0].name}</em>{#if alertCourses.length > 1} y {alertCourses.length - 1} cátedra(s) más{/if}.
-				Ejecuta el simulador para calcular la probabilidad real con los 5 modelos de IA (clásicos y serie temporal LSTM).
+				Usa el simulador para estimar tu probabilidad de aprobación.
 			</p>
 		{:else if totalCourses > 0}
 			<p class="leading-relaxed">
 				Seguimiento sobre <strong class="font-semibold font-code-num">{totalCourses}</strong> asignaturas
-				en curso ({isRealData ? 'datos reales InsWeb' : 'modo demostración'}) y
+				en curso ({isRealData ? 'datos de InsWeb' : 'datos de ejemplo'}) y
 				<strong class="font-semibold font-code-num">{totalAprobadas}</strong> aprobadas.
-				Usa el simulador para evaluar escenarios reales de 2do Parcial y final con ML + LSTM.
+				Usa el simulador para probar escenarios del 2do Parcial y del final.
 			</p>
 		{:else}
 			<p class="leading-relaxed">
-				Motor predictivo listo para evaluar tus evaluaciones parciales y de taller mediante modelos clásicos y red neuronal LSTM.
+				Simulador listo para estimar tu rendimiento en parciales y finales.
 			</p>
 		{/if}
 	</div>

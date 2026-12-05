@@ -510,7 +510,7 @@
 			}
 		} catch {
 			nextScheduleError =
-				'No se pudo cargar la resolución oficial de horarios de clases desde el backend.';
+				'No se pudo cargar el horario de clases del próximo semestre.';
 		} finally {
 			isLoadingNextSchedule = false;
 		}

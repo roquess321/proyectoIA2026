@@ -232,8 +232,7 @@
 
             deleteSuccessMsg =
                 `${res.message} ` +
-                `(${res.inscripciones_deleted} inscripciones, ${res.parciales_deleted} parciales, ${res.notas_deleted} notas finales` +
-                `${res.snapshot_deleted ? ", snapshot JSON borrado" : ""}).`;
+                `(${res.inscripciones_deleted} inscripciones, ${res.parciales_deleted} parciales, ${res.notas_deleted} notas finales).`;
         } catch (err: unknown) {
             deleteError = err instanceof Error ? err.message : "Error al eliminar tus datos.";
         } finally {
@@ -601,7 +600,7 @@
                                             {:else}
                                                 <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 font-label-sm text-label-sm font-semibold flex items-center gap-1">
                                                     <span class="material-symbols-outlined text-xs">pending</span>
-                                                    Pendiente de Scraping
+                                                    Sin sincronizar
                                                 </span>
                                             {/if}
                                         </div>
@@ -659,7 +658,7 @@
                             </div>
 
                             <p class="font-body-sm text-body-sm text-on-surface-variant">
-                                El scraper silencioso (headless Chromium) extraerá tus materias cursadas, inscripciones actuales y calificaciones oficiales desde <code class="font-code-num text-xs bg-surface-container px-1 py-0.5 rounded">insweb.ing.una.py</code> y las almacenará en tu base de datos SQLite asociada a tu C.I. <strong>{user.cedula}</strong>.
+                                Sincronizá tus materias, inscripciones y notas desde <code class="font-code-num text-xs bg-surface-container px-1 py-0.5 rounded">insweb.ing.una.py</code> para tu C.I. <strong>{user.cedula}</strong>.
                             </p>
 
                             <form class="flex flex-col gap-space-md" onsubmit={handleLinkInsweb}>
@@ -705,7 +704,7 @@
                                 <div class="bg-surface-container dark:bg-[#1b2c4a] border border-outline-variant/25 rounded-lg p-space-sm flex items-start gap-space-sm">
                                     <span class="material-symbols-outlined text-secondary text-base mt-0.5">verified_user</span>
                                     <p class="font-body-sm text-body-sm text-on-surface-variant">
-                                        Tu PIN de InsWeb nunca se almacena en la base de datos local ni en servidores externos; solo se utiliza durante el proceso de extracción en memoria.
+                                        Tu PIN de InsWeb no se guarda; solo se usa durante la sincronización.
                                     </p>
                                 </div>
 
@@ -718,7 +717,7 @@
                                 >
                                     {#if isSyncing}
                                         <span class="material-symbols-outlined text-lg animate-spin">autorenew</span>
-                                        <span>Extrayendo con Headless Playwright...</span>
+                                        <span>Sincronizando con InsWeb...</span>
                                     {:else if syncSuccess}
                                         <span class="material-symbols-outlined text-lg">check_circle</span>
                                         <span>¡Récord Académico Vinculado con Éxito!</span>
@@ -732,7 +731,7 @@
                                     <div class="p-space-md rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-body-sm text-body-sm flex flex-col gap-1">
                                         <div class="flex items-center gap-2 font-bold">
                                             <span class="material-symbols-outlined text-base">check_circle</span>
-                                            <span>Sincronización Completada en SQLite</span>
+                                            <span>Sincronización completada</span>
                                         </div>
                                         <p class="text-xs pl-6">
                                             Se registraron <strong>{syncDetails.inscripciones_count}</strong> inscripciones vigentes, <strong>{syncDetails.parciales_count}</strong> parciales y <strong>{syncDetails.notas_count}</strong> actas de materias aprobadas/cursadas.
@@ -765,7 +764,7 @@
                                         <span>Privacidad y Eliminación de Datos</span>
                                     </div>
                                     <p class="font-body-sm text-body-sm text-on-surface-variant">
-                                        Elimina de forma definitiva tus inscripciones, parciales, notas finales, snapshot crudo y cuenta local para C.I. <strong>{user.cedula}</strong>.
+                                        Elimina de forma definitiva tus datos académicos y tu cuenta para C.I. <strong>{user.cedula}</strong>.
                                     </p>
                                 </div>
 
@@ -791,8 +790,8 @@
                                     onsubmit={handleDeleteAllData}
                                 >
                                     <p class="font-body-sm text-body-sm text-on-surface">
-                                        Esta acción es irreversible y cerrará tu sesión actual. Se borrarán de SQLite y del disco:
-                                        <strong>inscripciones, evaluaciones parciales, actas de notas finales, tu cuenta local</strong> y cualquier snapshot <code class="text-xs">insweb_raw_{user.cedula}.json</code>.
+                                        Esta acción es irreversible y cerrará tu sesión actual. Se borrarán tus
+                                        <strong>inscripciones, evaluaciones parciales, notas finales y tu cuenta</strong>.
                                     </p>
 
                                     <div class="flex flex-col sm:flex-row gap-space-sm items-stretch sm:items-end">
@@ -846,7 +845,7 @@
                         ¿Problemas con tu PIN de InsWeb?
                     </a>
                     <span class="font-label-sm text-label-sm text-outline">
-                        FIUNA Auth Node #3 (San Lorenzo)
+                        FIUNA • San Lorenzo
                     </span>
                 </div>
             </div>

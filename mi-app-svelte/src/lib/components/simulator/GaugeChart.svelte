@@ -431,7 +431,7 @@
 				<div class="p-2.5 rounded-lg border bg-secondary-fixed/20 border-secondary/30 dark:bg-secondary-container/20 flex items-center justify-between gap-2">
 					<div class="flex flex-col min-w-0">
 						<span class="text-[10px] font-bold uppercase tracking-wide text-secondary">
-							Red neuronal (LSTM)
+							Red neuronal
 						</span>
 						<span class="text-xs font-semibold text-on-surface truncate">
 							{mlSequential.comparativa_modelos.red_neuronal_lstm.modelo}

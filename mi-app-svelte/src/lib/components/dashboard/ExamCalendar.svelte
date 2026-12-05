@@ -45,7 +45,7 @@
 				class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-code-num text-[11px] font-semibold {isOfficialSource
 					? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
 					: 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}"
-				title={sourceLabel || 'data/horarios_oficiales/calendario_examenes.json'}
+				title={sourceLabel || 'Calendario oficial de exámenes'}
 			>
 				<span class="material-symbols-outlined text-xs">
 					{isOfficialSource ? 'folder_data' : 'schedule'}

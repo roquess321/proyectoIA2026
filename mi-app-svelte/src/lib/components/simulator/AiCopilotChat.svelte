@@ -152,7 +152,7 @@
 				id: `ai-${Date.now()}`,
 				sender: 'assistant',
 				text: responseText,
-				timestamp: 'Ahora • Copiloto FIUNA (FastAPI + SQLite)'
+				timestamp: 'Ahora • Copiloto FIUNA'
 			};
 
 			messages = [...messages, aiMsg];
@@ -169,7 +169,7 @@
 				id: `error-${Date.now()}`,
 				sender: 'assistant',
 				text: isOffline
-					? `> ⚠️ **ERR_SERVER_OFFLINE — Servidor desconectado**\n> No se pudo conectar con el servidor backend. Verificá que el servidor esté en línea e intentá de nuevo.`
+					? `> ⚠️ **ERR_SERVER_OFFLINE — Servidor desconectado**\n> No se pudo conectar con el servidor. Intentá nuevamente en unos instantes.`
 					: `> ⚠️ No pude procesar tu consulta. Detalle: ${errText}`,
 				timestamp: 'Ahora • Sistema'
 			};
@@ -242,11 +242,11 @@
 						<span
 							class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary text-on-secondary uppercase"
 						>
-							FastAPI + Gemini
+							IA
 						</span>
 					</div>
 					<span class="font-label-sm text-label-sm text-secondary-fixed opacity-90">
-						Asistencia Académica con IA Generativa
+						Asistente académico FIUNA
 					</span>
 				</div>
 			</div>
@@ -292,7 +292,7 @@
 			<span
 				class="font-label-sm text-label-sm text-outline bg-surface-container-high px-3 py-0.5 rounded-full font-code-num text-xs"
 			>
-				Hoy • Chat con Gemini AI
+				Hoy • Copiloto FIUNA
 			</span>
 		</div>
 
@@ -477,7 +477,7 @@
 
 		<div class="flex items-center justify-between px-1">
 			<span class="font-label-sm text-[10px] text-outline truncate max-w-[200px] sm:max-w-none">
-				Impulsado por Gemini 3.5 Flash-Lite & ML
+				Copiloto Académico FIUNA
 			</span>
 			{#if academicState.backendOnline === false}
 				<span class="font-code-num text-[10px] text-error font-semibold flex items-center gap-1 shrink-0">

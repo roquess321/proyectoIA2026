@@ -62,7 +62,7 @@
 			<h2
 				class="font-headline-sm text-base sm:text-headline-sm text-on-surface font-semibold"
 			>
-				Matriz Paramétrica de Calificación
+				Tus Notas de Proceso
 			</h2>
 		</div>
 		<span
@@ -92,7 +92,7 @@
 					class="flex items-center gap-1 font-label-sm text-label-sm text-outline"
 				>
 					<span class="material-symbols-outlined text-sm">lock</span>
-					InsWeb Sync
+					Oficial
 				</span>
 			</div>
 			<div class="my-space-md flex items-baseline justify-between gap-2">
@@ -136,7 +136,7 @@
 			>
 				<span>{subject.p1Date}</span>
 				<span class="font-code-num text-code-num"
-					>Media ref. dataset: {subject.p1ClassAverage}/{subject.p1Max}</span
+					>Promedio histórico: {subject.p1ClassAverage}/{subject.p1Max}</span
 				>
 			</div>
 		</div>
@@ -251,7 +251,7 @@
 						<span class="material-symbols-outlined text-sm">
 							{subject.project !== null && subject.project !== undefined ? "verified" : "schedule"}
 						</span>
-						{subject.project !== null && subject.project !== undefined ? "InsWeb Sync" : "Pendiente"}
+						{subject.project !== null && subject.project !== undefined ? "Oficial" : "Pendiente"}
 					</span>
 				</div>
 				<div class="my-space-sm flex items-baseline justify-between gap-2">
@@ -328,7 +328,7 @@
 							class="flex items-center gap-1 font-label-sm text-label-sm text-outline bg-surface-container px-2 py-0.5 rounded"
 						>
 							<span class="material-symbols-outlined text-sm">lock</span>
-							InsWeb Sync (Bloqueado)
+							Nota oficial
 						</span>
 					{:else if !subject.hasOfficialWeights && onToggleP2Projection}
 						<div class="inline-flex rounded-lg bg-surface-container p-0.5 border border-outline-variant/30">
@@ -339,7 +339,7 @@
 									: 'text-on-surface-variant hover:text-on-surface'}"
 								onclick={() => onToggleP2Projection(false)}
 							>
-								Evaluar solo P1 (Hito 1)
+								Evaluar solo con 1er Parcial
 							</button>
 							<button
 								type="button"
@@ -437,7 +437,7 @@
 					{:else if includeP2Projection}
 						Escala real 0–100 (sin ponderación forzada 50/50)
 					{:else}
-						Modo Hito 1: evaluando solo con notas reales registradas
+						Evaluando solo con las notas registradas hasta ahora
 					{/if}
 				</span>
 			</div>

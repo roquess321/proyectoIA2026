@@ -77,15 +77,10 @@
 	<!-- Banner Informativo de Conexión a Base de Datos Scrapeada -->
 	{#if isLoading}
 		<div
-			class="p-space-sm rounded-xl bg-surface-container-low border border-primary/20 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm animate-pulse"
+			class="p-space-sm rounded-xl bg-surface-container-low border border-primary/20 flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm animate-pulse"
 		>
-			<div class="flex items-center gap-2">
-				<span class="material-symbols-outlined text-primary text-base animate-spin">sync</span>
-				<span>Cargando actas oficiales y récord histórico desde base de datos SQLite...</span>
-			</div>
-			<span class="font-code-num text-xs bg-surface-container px-2 py-0.5 rounded font-semibold text-primary">
-				copilot.db
-			</span>
+			<span class="material-symbols-outlined text-primary text-base animate-spin">sync</span>
+			<span>Cargando tu historial académico...</span>
 		</div>
 	{:else if historyData.isRealData}
 		<div
@@ -100,7 +95,7 @@
 				<div class="flex flex-col">
 					<div class="flex flex-wrap items-center gap-2">
 						<span class="font-label-md text-label-md font-bold text-on-surface">
-							Historial Académico Oficial Extraído de InsWeb
+							Historial sincronizado
 						</span>
 						<span
 							class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-code-num text-xs font-semibold"
@@ -109,7 +104,7 @@
 						</span>
 					</div>
 					<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-						{historyData.totalActas} actas de exámenes finales • Promedio Ponderado General (PPG): <strong class="text-on-surface">{historyData.stats.averageGrade}</strong> • {historyData.stats.approvedCount} materias aprobadas
+						{historyData.totalActas} actas • Promedio General: <strong class="text-on-surface">{historyData.stats.averageGrade}</strong> • {historyData.stats.approvedCount} aprobadas
 					</span>
 				</div>
 			</div>
