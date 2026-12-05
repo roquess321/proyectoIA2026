@@ -138,9 +138,6 @@
 				class="flex items-center justify-between text-outline font-body-sm text-body-sm gap-2"
 			>
 				<span>{subject.p1Date}</span>
-				<span class="font-code-num text-code-num"
-					>Promedio histórico: {subject.p1ClassAverage}/{subject.p1Max}</span
-				>
 			</div>
 		</div>
 
