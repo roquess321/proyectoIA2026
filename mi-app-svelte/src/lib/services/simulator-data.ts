@@ -233,7 +233,7 @@ export function buildSimulatorSubjects(
     } else if (p1 >= 60) {
       historicalInsight = `Buen arranque en P1 (${p1}/100). Manteniendo un rendimiento ≥60/100 en las siguientes evaluaciones consolidarás la habilitación.`;
     } else if (p1 >= 35) {
-      historicalInsight = `Rendimiento competitivo en P1 (${p1}/100). El modelo temporal permite proyectar el impacto de tu desempeño en el 2do Parcial.`;
+      historicalInsight = `Rendimiento competitivo en P1 (${p1}/100). Podés simular el impacto de tu desempeño en el 2do Parcial.`;
     } else {
       historicalInsight = `Alerta temprana por P1 bajo (${p1}/100). Prioriza el refuerzo en ${criticalTopic} para revertir la tendencia en el 2do Parcial.`;
     }
@@ -284,19 +284,32 @@ export function buildSimulatorSubjects(
     };
   });
 
-  const primarySubject = subjects[0]?.name || "esta materia";
-
-  const quickPrompts: string[] = [
-    `Predecir si apruebo ${primarySubject} con los 5 modelos de IA (clásicos y temporales LSTM)`,
-    `¿Cuál es mi situación para firmar ${primarySubject}?`,
-    `¿Cuánto necesito en el 2do Parcial para habilitar con buen margen?`,
-    `Plan de estudio intensivo para el examen de ${primarySubject}`,
-    `¿Cómo afecta mi promedio general PPG si saco Nota 4 en esta materia?`,
-  ];
+  const resolvedSubjects = subjects.length > 0 ? subjects : mockSubjects;
 
   return {
-    subjects: subjects.length > 0 ? subjects : mockSubjects,
-    quickPrompts,
+    subjects: resolvedSubjects,
+    quickPrompts: buildQuickPromptsForSubject(resolvedSubjects[0]),
     isRealData: true,
   };
+}
+
+/**
+ * Genera preguntas sugeridas adaptadas a la materia que el estudiante
+ * está observando actualmente en el simulador.
+ */
+export function buildQuickPromptsForSubject(
+  subject?: SubjectSimulation | null,
+): string[] {
+  const name = subject?.name?.trim() || "esta materia";
+  const hasP2 = subject?.p2 !== null && subject?.p2 !== undefined;
+
+  return [
+    `¿Qué probabilidad tengo de aprobar ${name}?`,
+    hasP2
+      ? `¿Cuánto necesito en el final de ${name} para sacar Nota 4?`
+      : `¿Cuánto necesito en el 2do Parcial de ${name} para habilitar?`,
+    `¿Cuál es mi situación actual para firmar ${name}?`,
+    `Plan de estudio para ${name}`,
+    `¿Cómo afecta mi promedio general si saco Nota 4 en ${name}?`,
+  ];
 }

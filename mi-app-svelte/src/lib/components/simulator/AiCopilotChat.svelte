@@ -27,6 +27,7 @@
 	let chatContainer = $state<HTMLDivElement | null>(null);
 	let errorMessage = $state('');
 	let currentSessionId = $state<string | null>(null);
+	let lastContextSubjectId = $state<string | null>(null);
 
 	async function copyMessage(id: string, text: string): Promise<void> {
 		if (typeof navigator === 'undefined' || !navigator.clipboard) return;
@@ -81,6 +82,7 @@
 		messages = [...initialChatMessages];
 		geminiHistory = [];
 		currentSessionId = null;
+		lastContextSubjectId = null;
 		errorMessage = '';
 		scrollToBottom();
 	}
@@ -118,21 +120,28 @@
 		errorMessage = '';
 		scrollToBottom();
 
-		// 2. Construir contexto para el Agente
+		// 2. Construir contexto actualizado para la materia que el usuario está observando
 		const p1Text = subject.p1 !== null ? `${subject.p1}/${subject.p1Max}` : 'Pendiente';
+		const p2Text = subject.p2 !== null ? `${subject.p2}/${subject.p2Max}` : 'Pendiente';
 		const labText = subject.hasLab
 			? subject.lab !== null
 				? `${subject.lab}/${subject.labMax}`
 				: 'Pendiente'
 			: 'No posee laboratorio';
-		const contextPrefix = `[Contexto actual del simulador — Materia: ${subject.name} (${subject.catedra}), ` +
-			`Prof: ${subject.professor}, P1: ${p1Text}, Lab/TP: ${labText}, ` +
-			`Asistencia: ${subject.attendanceRate}%, Tema crítico: ${subject.criticalTopic}]\n\n`;
+		const procesoText =
+			subject.procesoOficial !== null && subject.procesoOficial !== undefined
+				? `, Proceso oficial: ${subject.procesoOficial}%`
+				: '';
+		const contextPrefix =
+			`[Contexto actual del simulador — Materia: ${subject.name} (${subject.catedra}), ` +
+			`P1: ${p1Text}, P2: ${p2Text}, Lab/TP: ${labText}${procesoText}, ` +
+			`Tema clave: ${subject.criticalTopic}]\n\n`;
 
-		// Solo inyectar contexto institucional en el primer mensaje de la sesión
-		const userContent = geminiHistory.length === 0
-			? contextPrefix + text
-			: text;
+		// Inyectar contexto en el primer mensaje o cada vez que el usuario cambie de materia
+		const shouldInjectContext =
+			geminiHistory.length === 0 || lastContextSubjectId !== subject.id;
+		const userContent = shouldInjectContext ? contextPrefix + text : text;
+		lastContextSubjectId = subject.id;
 
 		geminiHistory = [...geminiHistory, { role: 'user', content: userContent }];
 
@@ -245,8 +254,8 @@
 							IA
 						</span>
 					</div>
-					<span class="font-label-sm text-label-sm text-secondary-fixed opacity-90">
-						Asistente académico FIUNA
+					<span class="font-label-sm text-label-sm text-secondary-fixed opacity-90 truncate max-w-[230px] sm:max-w-[270px]" title={subject.name}>
+						{subject.name}
 					</span>
 				</div>
 			</div>
@@ -295,6 +304,23 @@
 				Hoy • Copiloto FIUNA
 			</span>
 		</div>
+
+		{#if messages.length === 0}
+			<div class="flex items-start gap-space-sm">
+				<div
+					class="w-8 h-8 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0 mt-0.5 shadow-xs"
+				>
+					<span class="material-symbols-outlined text-base">smart_toy</span>
+				</div>
+				<div
+					class="bg-surface-container-lowest px-3.5 py-3 rounded-2xl rounded-tl-sm border border-outline-variant/30 shadow-sm text-on-surface max-w-[90%]"
+				>
+					<p class="font-body-md text-[13.5px] leading-relaxed">
+						Estás viendo <strong class="text-primary">{subject.name}</strong>. Preguntame lo que necesites o elegí una sugerencia de abajo.
+					</p>
+				</div>
+			</div>
+		{/if}
 
 		<!-- Messages loop -->
 		{#each messages as msg (msg.id)}
@@ -436,11 +462,15 @@
 				disabled={isTyping}
 			>
 				<span class="material-symbols-outlined text-sm text-secondary">
-					{promptText.includes('plan')
+					{promptText.toLowerCase().includes('plan')
 						? 'calendar_add_on'
-						: promptText.includes('ejercicios')
-							? 'quiz'
-							: 'swap_horiz'}
+						: promptText.toLowerCase().includes('probabilidad')
+							? 'analytics'
+							: promptText.toLowerCase().includes('parcial') || promptText.toLowerCase().includes('final')
+								? 'calculate'
+								: promptText.toLowerCase().includes('promedio')
+									? 'trending_up'
+									: 'verified'}
 				</span>
 				{promptText}
 			</button>

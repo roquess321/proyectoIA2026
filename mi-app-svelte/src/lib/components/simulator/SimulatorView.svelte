@@ -7,7 +7,11 @@
 		getEstudiante,
 		type EstudianteSummary
 	} from '../../services/scraper';
-	import { buildSimulatorSubjects, type SimulatorData } from '../../services/simulator-data';
+	import {
+		buildQuickPromptsForSubject,
+		buildSimulatorSubjects,
+		type SimulatorData
+	} from '../../services/simulator-data';
 	import {
 		getAvailableMLModels,
 		getMLPrediction,
@@ -123,6 +127,8 @@
 	let currentSubject: SubjectSimulation = $derived(
 		simData.subjects.find((s) => s.id === selectedSubjectId) ?? simData.subjects[0]
 	);
+
+	let activeQuickPrompts: string[] = $derived(buildQuickPromptsForSubject(currentSubject));
 
 	let currentSubjectSlug = $derived(slugifySubject(currentSubject.name));
 
@@ -452,7 +458,7 @@
 	<!-- Burbuja Flotante del Copiloto Académico IA -->
 	<AiCopilotChat
 		subject={currentSubject}
-		quickPrompts={simData.quickPrompts}
+		quickPrompts={activeQuickPrompts}
 		onSetP2={handleSetP2}
 		onSwitchSubject={handleSubjectChange}
 	/>

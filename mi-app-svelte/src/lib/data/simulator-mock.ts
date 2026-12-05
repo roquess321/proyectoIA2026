@@ -150,9 +150,9 @@ export const simulationSubjects: SubjectSimulation[] = [
 export const initialChatMessages: ChatMessage[] = [];
 
 export const quickPrompts: string[] = [
-  "Predecir si apruebo la materia con los 5 modelos de IA (clásicos y temporales LSTM)",
+  "¿Qué probabilidad tengo de aprobar esta materia?",
+  "¿Cuánto necesito en el 2do Parcial para habilitar?",
+  "¿Cuál es mi situación actual para firmar esta materia?",
   "Generar plan de estudio para este fin de semana",
-  "Simular escenario con P2 = 75%",
-  "¿Cuánto necesito en el examen final según el Ábaco Vigente (%) para Nota 4?",
-  "Dame 3 ejercicios tipo examen sobre el tema crítico",
+  "¿Cuánto necesito en el examen final para Nota 4?",
 ];
