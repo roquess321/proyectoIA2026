@@ -91,13 +91,6 @@ function nowTimeString(): string {
 
 export const navItems: NavItem[] = [
   {
-    path: "acceso-insweb",
-    href: "/",
-    icon: "sync_alt",
-    title: "Acceso & InsWeb",
-    subtitle: "Vinculación Oficial",
-  },
-  {
     path: "dashboard",
     href: "/dashboard",
     icon: "dashboard",
@@ -117,20 +110,6 @@ export const navItems: NavItem[] = [
     icon: "grid_view",
     title: "Malla Dinámica",
     subtitle: "Correlativas, Horario & Ábaco",
-  },
-  {
-    path: "historial-malla-curricular",
-    href: "/historial-malla-curricular",
-    icon: "history_edu",
-    title: "Historial Académico",
-    subtitle: "Calificaciones & Actas",
-  },
-  {
-    path: "feedback-ajustes-ia",
-    href: "/dashboard#ajustes",
-    icon: "tune",
-    title: "Feedback & Ajustes IA",
-    subtitle: "Afinación del Modelo",
   },
 ];
 

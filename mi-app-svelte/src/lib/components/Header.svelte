@@ -197,20 +197,26 @@
 
 		{#if authState.isLoggedIn && authState.user}
 			<div class="flex items-center gap-1 sm:gap-space-sm pl-0.5 sm:pl-space-xs">
-				<div class="hidden sm:flex flex-col text-right">
-					<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight truncate max-w-[150px]">
-						{authState.user.nombre}
-					</span>
-					<span class="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[150px]">
-						{authState.user.carrera}
-					</span>
-				</div>
-				<div
-					class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-2 ring-surface-container-high shrink-0"
-					title="C.I. {authState.user.cedula} • {authState.user.nombre}"
+				<a
+					href="/perfil"
+					onclick={() => (academicState.activeNav = 'perfil')}
+					class="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-surface-container transition-colors"
+					title="Ir a tu Perfil e Historial"
 				>
-					{authState.user.nombre.slice(0, 2).toUpperCase()}
-				</div>
+					<div class="hidden sm:flex flex-col text-right">
+						<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight truncate max-w-[150px]">
+							{authState.user.nombre}
+						</span>
+						<span class="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[150px]">
+							{authState.user.carrera}
+						</span>
+					</div>
+					<div
+						class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-2 ring-surface-container-high shrink-0"
+					>
+						{authState.user.nombre.slice(0, 2).toUpperCase()}
+					</div>
+				</a>
 				<button
 					type="button"
 					class="p-space-xs rounded text-outline hover:text-error hover:bg-error/10 transition-colors cursor-pointer"

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { academicState, navItems } from "../academic-state.svelte";
+	import { authState } from "../auth-state.svelte";
 
 	function handleNavClick(path: string): void {
 		academicState.activeNav = path;
@@ -89,9 +90,48 @@
 		</nav>
 	</div>
 
-	<!-- Footer sutil del Sidebar -->
-	<div class="px-space-md py-space-sm border-t border-outline-variant/15 flex items-center justify-between text-on-surface-variant">
-		<span class="font-label-sm text-label-sm text-on-surface-variant/80">FIUNA • UNA</span>
-		<span class="font-code-num text-code-num text-xs opacity-70">v2.5.0</span>
+	<!-- Sección inferior fija: Perfil e Historial (o Acceso si no inició sesión) -->
+	<div class="border-t border-outline-variant/20 p-space-md flex flex-col gap-2">
+		{#if authState.isLoggedIn && authState.user}
+			<a
+				href="/perfil"
+				onclick={() => handleNavClick("perfil")}
+				class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-all {academicState.activeNav === 'perfil'
+					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					: 'text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high'}"
+			>
+				<div
+					class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 {academicState.activeNav === 'perfil'
+						? 'bg-white/20 text-white'
+						: 'bg-primary text-on-primary'}"
+				>
+					{authState.user.nombre.slice(0, 2).toUpperCase()}
+				</div>
+				<div class="flex flex-col min-w-0 flex-1">
+					<span class="font-label-md text-sm font-semibold truncate leading-tight">
+						{authState.user.nombre}
+					</span>
+					<span
+						class="font-label-sm text-[11px] truncate {academicState.activeNav === 'perfil'
+							? 'text-secondary-fixed opacity-90'
+							: 'text-on-surface-variant'}"
+					>
+						Perfil e Historial
+					</span>
+				</div>
+				<span class="material-symbols-outlined text-base opacity-70">chevron_right</span>
+			</a>
+		{:else}
+			<a
+				href="/"
+				onclick={() => handleNavClick("acceso-insweb")}
+				class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all {academicState.activeNav === 'acceso-insweb'
+					? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
+					: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high'}"
+			>
+				<span class="material-symbols-outlined text-lg">account_circle</span>
+				<span class="font-label-md text-label-md">Perfil / Acceder</span>
+			</a>
+		{/if}
 	</div>
 </aside>

@@ -8,7 +8,7 @@
 	let { metrics }: Props = $props();
 </script>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 {metrics.length > 2 ? 'xl:grid-cols-4' : ''} gap-space-md">
 	{#each metrics as card (card.id)}
 		<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
 			<div class="flex items-center justify-between text-on-surface-variant">

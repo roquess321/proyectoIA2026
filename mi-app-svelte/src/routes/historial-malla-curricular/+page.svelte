@@ -1,5 +1,8 @@
 <script lang="ts">
-	import AcademicHistoryView from '../../lib/components/history/AcademicHistoryView.svelte';
-</script>
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 
-<AcademicHistoryView />
+	onMount(() => {
+		void goto('/perfil', { replaceState: true });
+	});
+</script>

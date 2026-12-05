@@ -11,7 +11,6 @@
 	} from "../../services/scraper";
 	import { buildDashboardData, type DashboardData } from "../../services/dashboard-stats";
 	import type { ExamEvent } from "../../types/academic";
-	import StatusBanner from "./StatusBanner.svelte";
 	import StatCards from "./StatCards.svelte";
 	import CourseTracker from "./CourseTracker.svelte";
 	import ExamCalendar from "./ExamCalendar.svelte";
@@ -77,6 +76,9 @@
 	});
 
 	let dashboard: DashboardData = $derived(buildDashboardData(studentData, user));
+	let semesterMetrics = $derived(
+		dashboard.metrics.filter((m) => m.id === "carga" || m.id === "habilitaciones")
+	);
 
 	let activeExams = $derived.by<ExamEvent[]>(() => {
 		if (
@@ -123,9 +125,6 @@
 			<div class="h-64 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
 		</div>
 	{:else}
-	<!-- Banner de Estado Académico y Datos del Alumno -->
-	<StatusBanner profile={dashboard.profile} />
-
 	{#if isLoading}
 		<div
 			class="p-space-sm rounded-xl bg-surface-container-low border border-primary/20 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm animate-pulse"
@@ -193,8 +192,8 @@
 		</div>
 	{/if}
 
-	<!-- Bento Grid de Métricas Clave (PPG, Créditos, Malla, Carga, Habilitaciones) -->
-	<StatCards metrics={dashboard.metrics} />
+	<!-- Métricas operativas del semestre actual (Carga Semestral y Habilitaciones) -->
+	<StatCards metrics={semesterMetrics} />
 
 	<!-- Grilla Principal: Seguimiento de Cátedras en Curso y Calendario -->
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">

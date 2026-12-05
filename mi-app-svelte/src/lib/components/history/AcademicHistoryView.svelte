@@ -36,7 +36,7 @@
 	}
 
 	onMount(() => {
-		academicState.activeNav = "historial-malla-curricular";
+		academicState.activeNav = "perfil";
 		if (user?.cedula) {
 			loadHistoryData();
 		}
