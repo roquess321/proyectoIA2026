@@ -115,8 +115,8 @@
 	{#if !hydrated || (authState.isLoggedIn && isLoading && !studentData)}
 		<div class="flex flex-col gap-space-md animate-pulse">
 			<div class="h-24 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
-			<div class="grid grid-cols-2 lg:grid-cols-5 gap-space-md">
-				{#each [1, 2, 3, 4, 5] as _}
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+				{#each [1, 2, 3, 4] as _}
 					<div class="h-28 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
 				{/each}
 			</div>
@@ -190,41 +190,6 @@
 				<span class="material-symbols-outlined text-base">cloud_sync</span>
 				Vincular InsWeb
 			</a>
-		</div>
-	{:else if dashboard.isRealData}
-		<!-- Badge Informativo de Datos Reales Sincronizados -->
-		<div
-			class="rounded-xl p-space-md bg-surface-container-lowest border border-emerald-500/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md"
-		>
-			<div class="flex items-center gap-space-sm">
-				<div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-					<span class="material-symbols-outlined text-xl">verified</span>
-				</div>
-				<div class="flex flex-col">
-					<div class="flex items-center gap-2">
-						<span class="font-label-md text-label-md font-bold text-on-surface">
-							Récord Académico Oficial Sincronizado
-						</span>
-						<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-code-num text-xs font-semibold">
-							C.I. {user?.cedula}
-						</span>
-					</div>
-					<span class="font-body-sm text-body-sm text-on-surface-variant">
-						{dashboard.totalAprobadas} materias aprobadas registradas • Promedio general PPG: <strong class="text-on-surface">{dashboard.promedioPPG}</strong> • {dashboard.courses.length} asignaturas matriculadas
-					</span>
-				</div>
-			</div>
-
-			<div class="flex items-center gap-2 self-start sm:self-auto">
-				<a
-					href="/"
-					class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-sm text-label-sm flex items-center gap-1 transition-colors font-semibold"
-					onclick={() => (academicState.activeNav = "acceso-insweb")}
-				>
-					<span class="material-symbols-outlined text-base">sync</span>
-					Re-sincronizar InsWeb
-				</a>
-			</div>
 		</div>
 	{/if}
 

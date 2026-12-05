@@ -13,36 +13,6 @@ export const studentProfile: StudentProfile = {
 
 export const metricCards: MetricCard[] = [
 	{
-		id: 'ppg',
-		title: 'Promedio PPG',
-		value: '4.12',
-		total: '5.00',
-		icon: 'analytics',
-		footerType: 'badge',
-		badgeText: '+0.18 vs. corte anterior',
-		badgeIcon: 'trending_up'
-	},
-	{
-		id: 'creditos',
-		title: 'Avance Malla',
-		value: '34',
-		total: '62 mat.',
-		icon: 'donut_large',
-		footerType: 'progress',
-		progressPercent: 54.8,
-		badgeText: '54.8% completado'
-	},
-	{
-		id: 'malla',
-		title: 'Malla Curricular',
-		value: '34',
-		unit: 'aprobadas',
-		icon: 'fact_check',
-		footerType: 'split',
-		leftLabel: 'Faltantes: 28 materias',
-		rightLabel: 'Plan 2023'
-	},
-	{
 		id: 'carga',
 		title: 'Carga Semestral',
 		value: '5',
@@ -61,6 +31,26 @@ export const metricCards: MetricCard[] = [
 		safeCount: 4,
 		alertCount: 1,
 		alertMessage: 'Atención en Mec. Materiales 1'
+	},
+	{
+		id: 'malla',
+		title: 'Malla Curricular',
+		value: '34',
+		unit: 'de 62',
+		icon: 'fact_check',
+		footerType: 'split',
+		leftLabel: 'Faltantes: 28 (54.8%)',
+		rightLabel: 'Plan 2023'
+	},
+	{
+		id: 'ppg',
+		title: 'Promedio General',
+		value: '4.12',
+		total: '5.00',
+		icon: 'analytics',
+		footerType: 'badge',
+		badgeText: '+0.18 vs. corte anterior',
+		badgeIcon: 'trending_up'
 	}
 ];
 

@@ -193,8 +193,6 @@ export function buildDashboardData(
     100,
     +((totalAprobadas / totalMateriasMalla) * 100).toFixed(1),
   );
-  const creditosEstimados = totalAprobadas * 4;
-  const totalCreditos = totalMateriasMalla * 4;
   const primaryCareerShort = primaryCurriculum.careerName.replace(
     /^Ingenier[íi]a\s+/i,
     "Ing. ",
@@ -464,38 +462,8 @@ export function buildDashboardData(
     alertMessage = "Todas las asignaturas con habilitación en curso";
   }
 
-  // 6. MÉTRICAS BENTO GRID
+  // 6. MÉTRICAS BENTO GRID (orden: Carga Semestral → Habilitaciones → Malla Curricular → Promedio General)
   const metrics: MetricCard[] = [
-    {
-      id: "ppg",
-      title: "Promedio PPG",
-      value: promedioPPG.toFixed(2),
-      total: "5.00",
-      icon: "analytics",
-      footerType: "badge",
-      badgeText: `${totalNotas} actas registradas`,
-      badgeIcon: "trending_up",
-    },
-    {
-      id: "creditos",
-      title: "Créditos Carrera",
-      value: `${creditosEstimados}`,
-      total: `${totalCreditos} cr`,
-      icon: "donut_large",
-      footerType: "progress",
-      progressPercent,
-      badgeText: `${progressPercent}% completado`,
-    },
-    {
-      id: "malla",
-      title: "Malla Curricular",
-      value: `${totalAprobadas}`,
-      unit: `de ${totalMateriasMalla}`,
-      icon: "fact_check",
-      footerType: "split",
-      leftLabel: `Faltantes: ${faltantes} materias`,
-      rightLabel: primaryCareerShort,
-    },
     {
       id: "carga",
       title: "Carga Semestral",
@@ -503,7 +471,7 @@ export function buildDashboardData(
       unit: "asignaturas",
       icon: "layers",
       footerType: "badge",
-      badgeText: `Ciclo ${semestreActual}º Semestre (${inscripciones.length * 5} hs/sem)`,
+      badgeText: `Ciclo ${semestreActual}º Semestre`,
       badgeIcon: "schedule",
     },
     {
@@ -515,6 +483,26 @@ export function buildDashboardData(
       safeCount: Math.max(0, safeCount),
       alertCount: alertCount,
       alertMessage,
+    },
+    {
+      id: "malla",
+      title: "Malla Curricular",
+      value: `${totalAprobadas}`,
+      unit: `de ${totalMateriasMalla}`,
+      icon: "fact_check",
+      footerType: "split",
+      leftLabel: `Faltantes: ${faltantes} (${progressPercent}%)`,
+      rightLabel: primaryCareerShort,
+    },
+    {
+      id: "ppg",
+      title: "Promedio General",
+      value: promedioPPG.toFixed(2),
+      total: "5.00",
+      icon: "analytics",
+      footerType: "badge",
+      badgeText: `${totalNotas} actas registradas`,
+      badgeIcon: "trending_up",
     },
   ];
 
