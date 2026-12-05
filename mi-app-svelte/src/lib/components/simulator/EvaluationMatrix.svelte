@@ -98,7 +98,7 @@
 					Oficial
 				</span>
 			</div>
-			<div class="my-space-md flex items-baseline justify-between gap-2">
+			<div class="mt-space-md flex items-baseline justify-between gap-2">
 				{#if subject.p1 !== null && p1Percentage !== null}
 					<span
 						class="font-headline-lg text-headline-lg font-bold text-primary font-code-num"
@@ -133,11 +133,6 @@
 						Sin rendir
 					</span>
 				{/if}
-			</div>
-			<div
-				class="flex items-center justify-between text-outline font-body-sm text-body-sm gap-2"
-			>
-				<span>{subject.p1Date}</span>
 			</div>
 		</div>
 
@@ -194,7 +189,7 @@
 				{/if}
 			</div>
 
-			<div class="my-space-md flex items-baseline justify-between gap-2">
+			<div class="mt-space-md flex items-baseline justify-between gap-2">
 				{#if (includeP2Projection || isP2Locked) && p2Percentage !== null}
 					<span
 						class="font-headline-lg text-headline-lg font-bold text-primary font-code-num"
@@ -231,7 +226,7 @@
 				{/if}
 			</div>
 
-			<div class="flex flex-col gap-1">
+			<div class="mt-space-sm flex flex-col gap-1">
 				<input
 					type="range"
 					min="0"
@@ -292,7 +287,7 @@
 					{subject.hasLab ? "Registrado" : "No aplica"}
 				</span>
 			</div>
-			<div class="my-space-md flex items-baseline justify-between gap-2">
+			<div class="mt-space-md flex items-baseline justify-between gap-2">
 				{#if !subject.hasLab}
 					<div class="flex flex-col">
 						<span class="font-headline-md text-headline-md font-bold text-on-surface-variant">
@@ -342,18 +337,6 @@
 					</span>
 				{/if}
 			</div>
-			<div
-				class="flex items-center justify-between text-outline font-body-sm text-body-sm"
-			>
-				{#if !subject.hasLab}
-					<span>Sin evaluaciones prácticas registradas en InsWeb</span>
-				{:else}
-					<span>{subject.labSessionsEvaluated} Registro(s) en periodo</span>
-					<span class="font-code-num text-code-num">
-						Pendientes: {subject.labPendingDeliveries}
-					</span>
-				{/if}
-			</div>
 		</div>
 
 		{#if subject.hasProject}
@@ -381,7 +364,7 @@
 						{subject.project !== null && subject.project !== undefined ? "Oficial" : "Pendiente"}
 					</span>
 				</div>
-				<div class="my-space-sm flex items-baseline justify-between gap-2">
+				<div class="mt-space-md flex items-baseline justify-between gap-2">
 					{#if subject.project !== null && subject.project !== undefined && projectPercentage !== null}
 						<span
 							class="font-headline-lg text-headline-lg font-bold text-primary font-code-num"
@@ -416,15 +399,7 @@
 							Pendiente
 						</span>
 					{/if}
-				</div>
-				<div class="flex items-center justify-between text-outline font-body-sm text-body-sm gap-2">
-					<span>Evaluación de Proyecto incluida en el cálculo de habilitación</span>
-					{#if subject.procesoOficial !== null && subject.procesoOficial !== undefined}
-						<span class="font-code-num text-code-num text-secondary font-semibold">
-							Proceso oficial InsWeb: {subject.procesoOficial}%
-						</span>
-					{/if}
-				</div>
+			</div>
 			</div>
 		{/if}
 
