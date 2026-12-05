@@ -11,18 +11,8 @@
         type LinkInswebResult
     } from "../lib/services/auth";
 
-    let logContainer = $state<HTMLDivElement | null>(null);
-
     onMount(() => {
         academicState.activeNav = "acceso-insweb";
-        void academicState.forceRescrape(authState.user?.cedula);
-    });
-
-    $effect(() => {
-        const count = academicState.logs.length;
-        if (count > 0 && logContainer) {
-            logContainer.scrollTop = logContainer.scrollHeight;
-        }
     });
 
     // Pestaña activa cuando no está autenticado: 'login' | 'register'
@@ -51,6 +41,7 @@
     let syncSuccess = $state(false);
     let syncError = $state<string | null>(null);
     let syncDetails = $state<LinkInswebResult | null>(null);
+    let syncStatusText = $state("");
 
     // Eliminación permanente de datos de usuario (privacidad)
     let showDeletePanel = $state(false);
@@ -58,9 +49,6 @@
     let isDeletingData = $state(false);
     let deleteError = $state<string | null>(null);
     let deleteSuccessMsg = $state<string | null>(null);
-
-    // Monitor técnico de scraping oculto por defecto (Progressive Disclosure UX/UI)
-    let showScraperMonitor = $state(false);
 
     const carrerasDisponibles = [
         "Ingeniería Civil",
@@ -181,36 +169,26 @@
 
         const cedula = authState.user.cedula;
         isSyncing = true;
-        showScraperMonitor = true;
-        academicState.resetPipelineForRun(cedula);
-        let receivedStreamError = false;
+        syncStatusText = "Conectando con InsWeb...";
 
         try {
             const res = await linkInswebAccountStream(cedula, inswebPin, (ev) => {
-                if (ev.type === "error") {
-                    receivedStreamError = true;
+                if (ev.type !== "error" && ev.message) {
+                    syncStatusText = ev.message;
                 }
-                academicState.applyStreamEvent(ev);
             });
             syncDetails = res;
             syncSuccess = true;
+            syncStatusText = "";
 
             const nowStr = new Date().toLocaleString();
             authState.setSynced(true, nowStr);
 
             inswebPin = "";
-            void academicState.forceRescrape(cedula);
         } catch (err: unknown) {
             const errMsg = err instanceof Error ? err.message : "Error al vincular con InsWeb.";
             syncError = errMsg;
-            if (!receivedStreamError) {
-                academicState.applyStreamEvent({
-                    type: "error",
-                    ok: false,
-                    detail: errMsg
-                });
-            }
-            academicState.isScrapingLive = false;
+            syncStatusText = "";
         } finally {
             isSyncing = false;
         }
@@ -256,7 +234,6 @@
                 `${res.message} ` +
                 `(${res.inscripciones_deleted} inscripciones, ${res.parciales_deleted} parciales, ${res.notas_deleted} notas finales` +
                 `${res.snapshot_deleted ? ", snapshot JSON borrado" : ""}).`;
-            void academicState.forceRescrape(null);
         } catch (err: unknown) {
             deleteError = err instanceof Error ? err.message : "Error al eliminar tus datos.";
         } finally {
@@ -299,35 +276,11 @@
                 predicciones de aprobación y cálculo exacto con el Ábaco Oficial.
             </p>
         </div>
-
-        <button
-            type="button"
-            onclick={() => (showScraperMonitor = !showScraperMonitor)}
-            aria-expanded={showScraperMonitor}
-            class="px-3.5 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 font-label-sm text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors self-start md:self-auto cursor-pointer shrink-0"
-        >
-            <span
-                class="w-2 h-2 rounded-full {academicState.isScrapingLive
-                    ? 'bg-emerald-500 animate-ping'
-                    : academicState.backendOnline === true
-                      ? 'bg-emerald-500'
-                      : academicState.backendOnline === false
-                        ? 'bg-error'
-                        : 'bg-slate-400'}"
-            ></span>
-            <span class="material-symbols-outlined text-base text-secondary">monitoring</span>
-            <span>{showScraperMonitor ? "Ocultar monitor en vivo" : "Monitor en vivo"}</span>
-        </button>
     </div>
 
-    <!-- Grilla Principal (centrada cuando el monitor técnico está oculto) -->
-    <div
-        class={showScraperMonitor
-            ? "grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start"
-            : "max-w-2xl mx-auto w-full flex flex-col gap-space-lg"}
-    >
-        <!-- Columna Izquierda: Formulario de Autenticación / Vinculación -->
-        <div class={showScraperMonitor ? "lg:col-span-6 flex flex-col gap-space-lg" : "w-full flex flex-col gap-space-lg"}>
+    <!-- Panel Principal Centrado -->
+    <div class="max-w-2xl mx-auto w-full flex flex-col gap-space-lg">
+        <div class="w-full flex flex-col gap-space-lg">
             <div
                 class="bg-surface-container-lowest rounded-xl shadow-sm p-4 sm:p-space-md lg:p-space-xl flex flex-col gap-space-lg relative overflow-hidden border border-outline-variant/30"
             >
@@ -787,6 +740,13 @@
                                     </div>
                                 {/if}
 
+                                {#if isSyncing && syncStatusText}
+                                    <div class="p-space-sm rounded-lg bg-primary/10 border border-primary/25 text-primary font-body-sm text-body-sm flex items-center gap-space-xs">
+                                        <span class="material-symbols-outlined text-base animate-spin shrink-0">sync</span>
+                                        <span class="flex-1">{syncStatusText}</span>
+                                    </div>
+                                {/if}
+
                                 {#if syncError}
                                     <div class="p-space-sm rounded-lg bg-error/10 border border-error/30 text-error font-body-sm text-body-sm flex items-start gap-space-xs">
                                         <span class="material-symbols-outlined text-base mt-0.5">error</span>
@@ -892,421 +852,5 @@
             </div>
         </div>
 
-        <!-- Columna Derecha: Monitor de Scraping en Vivo (Oculto por defecto) -->
-        {#if showScraperMonitor}
-        <div class="lg:col-span-6 flex flex-col gap-space-lg">
-            <div
-                class="bg-surface-container-lowest rounded-xl shadow-sm p-4 sm:p-space-md lg:p-space-xl flex flex-col gap-space-lg border border-outline-variant/30"
-            >
-                <div
-                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-xs"
-                >
-                    <div class="flex items-center gap-space-sm">
-                        <div
-                            class="w-2.5 h-2.5 rounded-full {academicState.isScrapingLive
-                                ? 'bg-emerald-500 animate-ping'
-                                : academicState.backendOnline === true
-                                  ? 'bg-emerald-500'
-                                  : academicState.backendOnline === false
-                                    ? 'bg-error'
-                                    : 'bg-slate-400 animate-pulse'}"
-                        ></div>
-                        <div>
-                            <h2
-                                class="font-headline-sm text-headline-sm text-on-surface font-bold"
-                            >
-                                Monitor de Scraping en Vivo
-                            </h2>
-                            <span
-                                class="font-body-sm text-body-sm text-on-surface-variant"
-                            >
-                                Diagnóstico de Pipeline &amp; Telemetría Headless
-                            </span>
-                        </div>
-                    </div>
-                    <button
-                        class="px-space-sm py-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface rounded font-label-sm text-label-sm flex items-center gap-space-xs shadow-sm transition-all active:scale-95 self-start sm:self-auto disabled:opacity-60 cursor-pointer"
-                        disabled={academicState.isRescraping}
-                        onclick={() => academicState.forceRescrape(authState.user?.cedula)}
-                        type="button"
-                    >
-                        <span
-                            class="material-symbols-outlined text-sm text-secondary {academicState.isRescraping
-                                ? 'animate-spin'
-                                : ''}"
-                        >
-                            refresh
-                        </span>
-                        <span>Verificar Diagnóstico</span>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-space-sm">
-                    <div
-                        class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5"
-                    >
-                        <span
-                            class="font-label-sm text-label-sm uppercase text-outline"
-                        >
-                            Latencia API FastAPI
-                        </span>
-                        <div class="flex items-baseline gap-1">
-                            <span
-                                class="font-code-num text-headline-sm font-bold text-on-surface"
-                            >
-                                {academicState.latency !== null ? academicState.latency : "--"}
-                            </span>
-                            <span
-                                class="font-code-num text-code-num text-on-surface-variant"
-                                >ms</span
-                            >
-                        </div>
-                        {#if academicState.backendOnline === true}
-                            <span
-                                class="font-label-sm text-label-sm text-emerald-700 dark:text-emerald-400 flex items-center gap-0.5"
-                            >
-                                <span class="material-symbols-outlined text-xs">check_circle</span>
-                                Servidor Online
-                            </span>
-                        {:else if academicState.backendOnline === false}
-                            <span
-                                class="font-label-sm text-label-sm text-error flex items-center gap-0.5"
-                            >
-                                <span class="material-symbols-outlined text-xs">error</span>
-                                Sin conexión
-                            </span>
-                        {:else}
-                            <span
-                                class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-0.5"
-                            >
-                                <span class="material-symbols-outlined text-xs">schedule</span>
-                                Verificando...
-                            </span>
-                        {/if}
-                    </div>
-
-                    <div
-                        class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5"
-                    >
-                        <span
-                            class="font-label-sm text-label-sm uppercase text-outline"
-                        >
-                            Estado Scraper
-                        </span>
-                        <div class="flex items-baseline gap-1">
-                            <span
-                                class="font-code-num text-headline-sm font-bold text-on-surface"
-                            >
-                                {#if academicState.isScrapingLive || academicState.activeJobs > 0}
-                                    Ejecutando
-                                {:else if academicState.playwrightReady === true}
-                                    Listo
-                                {:else if academicState.playwrightReady === false}
-                                    Inactivo
-                                {:else}
-                                    --
-                                {/if}
-                            </span>
-                        </div>
-                        <span
-                            class="font-label-sm text-label-sm {academicState.playwrightReady === false
-                                ? 'text-error'
-                                : academicState.isScrapingLive
-                                  ? 'text-emerald-700 dark:text-emerald-400'
-                                  : 'text-secondary'} flex items-center gap-0.5"
-                        >
-                            <span class="material-symbols-outlined text-xs">
-                                {academicState.isScrapingLive ? "autorenew" : "bolt"}
-                            </span>
-                            {academicState.playwrightReady === false
-                                ? "Playwright no instalado"
-                                : academicState.isScrapingLive
-                                  ? "Playwright activo"
-                                  : "Headless Chromium"}
-                        </span>
-                    </div>
-
-                    <div
-                        class="col-span-2 md:col-span-1 bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-0.5"
-                    >
-                        <span
-                            class="font-label-sm text-label-sm uppercase text-outline"
-                            >Persistencia</span
-                        >
-                        <div class="flex items-baseline gap-1">
-                            <span
-                                class="font-code-num text-headline-sm font-bold text-on-surface"
-                                >SQLite</span
-                            >
-                        </div>
-                        <span
-                            class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-0.5 truncate"
-                        >
-                            <span class="material-symbols-outlined text-xs shrink-0">storage</span>
-                            {#if academicState.sqliteReady === false}
-                                <span class="text-error">Sin conexión</span>
-                            {:else if academicState.studentCounts}
-                                <span class="truncate">
-                                    {academicState.studentCounts.inscripciones} insc. • {academicState.studentCounts.parciales} parc. • {academicState.studentCounts.notas} actas
-                                </span>
-                            {:else if academicState.estudiantesCount !== null}
-                                <span class="truncate">
-                                    {academicState.estudiantesCount} perfiles en copilot.db
-                                </span>
-                            {:else}
-                                <span>copilot.db</span>
-                            {/if}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="flex flex-col gap-space-xs pt-space-xs">
-                    <div class="flex items-center justify-between gap-2 mb-space-xs">
-                        <span
-                            class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-                        >
-                            Fases del Pipeline de Extracción
-                        </span>
-                        <span
-                            class="font-code-num text-code-num text-secondary font-semibold truncate max-w-[60%] text-right"
-                            id="pipeline-status-text"
-                            title={academicState.pipelineStatus}
-                        >
-                            {academicState.pipelineStatus}
-                        </span>
-                    </div>
-
-                    <div
-                        class="flex flex-col gap-3 relative before:absolute before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-surface-container-high"
-                    >
-                        {#each academicState.steps as step (step.id)}
-                            <div class="flex items-start gap-space-md relative pl-1">
-                                <span
-                                    class="z-10 flex h-5 w-5 rounded-full items-center justify-center shadow-sm shrink-0 {step.status === 'done'
-                                        ? 'bg-emerald-500 text-white'
-                                        : step.status === 'running'
-                                          ? 'bg-primary text-on-primary'
-                                          : step.status === 'error'
-                                            ? 'bg-error text-on-error'
-                                            : 'bg-surface-container-high text-on-surface-variant'}"
-                                >
-                                    <span
-                                        class="material-symbols-outlined text-xs {step.status === 'running'
-                                            ? 'animate-spin'
-                                            : ''}"
-                                    >
-                                        {#if step.status === "done"}
-                                            done
-                                        {:else if step.status === "running"}
-                                            autorenew
-                                        {:else if step.status === "error"}
-                                            error
-                                        {:else}
-                                            schedule
-                                        {/if}
-                                    </span>
-                                </span>
-                                <div
-                                    class="flex-1 bg-surface-container-low p-space-sm rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-1 shadow-sm border {step.status === 'running'
-                                        ? 'border-primary/40'
-                                        : step.status === 'error'
-                                          ? 'border-error/40 bg-error/5'
-                                          : 'border-transparent'}"
-                                >
-                                    <div class="flex flex-col min-w-0">
-                                        <span
-                                            class="font-body-md text-body-md font-semibold text-on-surface leading-snug"
-                                        >
-                                            {step.title}
-                                        </span>
-                                        <span
-                                            class="font-label-sm text-label-sm {step.status === 'error'
-                                                ? 'text-error'
-                                                : 'text-on-surface-variant'} break-words"
-                                        >
-                                            {step.description}
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-space-xs shrink-0">
-                                        <span
-                                            class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold uppercase {step.status === 'done'
-                                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                                                : step.status === 'running'
-                                                  ? 'bg-primary/15 text-primary'
-                                                  : step.status === 'error'
-                                                    ? 'bg-error/15 text-error'
-                                                    : 'bg-surface-container-high text-on-surface-variant'}"
-                                        >
-                                            {step.badgeText}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        {/each}
-                    </div>
-                </div>
-
-                <!-- Barra de Progreso Real -->
-                <div
-                    class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs"
-                >
-                    <div class="flex items-center justify-between">
-                        <span
-                            class="font-label-sm text-label-sm uppercase font-semibold text-on-surface"
-                        >
-                            Progreso de Extracción en Vivo
-                        </span>
-                        <span
-                            class="font-code-num text-code-num font-semibold {academicState.steps.some((s) => s.status === 'error')
-                                ? 'text-error'
-                                : academicState.progress === 100
-                                  ? 'text-emerald-700 dark:text-emerald-400'
-                                  : 'text-secondary'}"
-                        >
-                            {academicState.progress}%
-                        </span>
-                    </div>
-                    <div
-                        class="w-full bg-surface-container-high h-2 rounded overflow-hidden"
-                    >
-                        <div
-                            class="h-full rounded transition-all duration-500 {academicState.steps.some((s) => s.status === 'error')
-                                ? 'bg-error'
-                                : academicState.progress === 100
-                                  ? 'bg-emerald-500'
-                                  : 'bg-secondary'}"
-                            style="width: {academicState.progress}%;"
-                        ></div>
-                    </div>
-                    <div
-                        class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mt-0.5 gap-2"
-                    >
-                        <span class="truncate">Modo Headless (Playwright) • SSE</span>
-                        <span class="shrink-0">
-                            {academicState.lastCheckTime
-                                ? `Último chequeo: ${academicState.lastCheckTime}`
-                                : "Sin chequeo previo"}
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Consola de Telemetría en Vivo -->
-                <div
-                    class="bg-surface-container-low rounded-lg border border-outline-variant/30 flex flex-col overflow-hidden"
-                >
-                    <div
-                        class="px-space-sm py-1.5 bg-surface-container flex items-center justify-between border-b border-outline-variant/20"
-                    >
-                        <div class="flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-sm text-secondary">terminal</span>
-                            <span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">
-                                Consola de Telemetría en Vivo
-                            </span>
-                        </div>
-                        {#if academicState.logs.length > 0}
-                            <button
-                                type="button"
-                                class="font-label-sm text-[11px] text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-                                onclick={() => academicState.clearLogs()}
-                            >
-                                Limpiar
-                            </button>
-                        {/if}
-                    </div>
-                    <div
-                        bind:this={logContainer}
-                        class="p-space-sm max-h-40 overflow-y-auto font-code-num text-xs flex flex-col gap-1"
-                    >
-                        {#if academicState.logs.length === 0}
-                            <span class="text-on-surface-variant">
-                                Esperando eventos de diagnóstico o sincronización...
-                            </span>
-                        {:else}
-                            {#each academicState.logs as entry (entry.id)}
-                                <div class="flex items-start gap-2 leading-snug">
-                                    <span class="text-outline shrink-0">[{entry.time}]</span>
-                                    <span
-                                        class="{entry.level === 'error'
-                                            ? 'text-error'
-                                            : entry.level === 'warn'
-                                              ? 'text-amber-700 dark:text-amber-400'
-                                              : entry.level === 'success'
-                                                ? 'text-emerald-700 dark:text-emerald-400'
-                                                : 'text-on-surface'} break-words"
-                                    >
-                                        {entry.message}
-                                    </span>
-                                </div>
-                            {/each}
-                        {/if}
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-                <div
-                    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md border border-outline-variant/30"
-                >
-                    <div
-                        class="h-12 w-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary shrink-0"
-                    >
-                        <span class="material-symbols-outlined text-2xl">dns</span>
-                    </div>
-                    <div class="flex flex-col min-w-0">
-                        <span class="font-label-sm text-label-sm text-on-surface-variant">
-                            Servidor Principal
-                        </span>
-                        <span class="font-body-md text-body-md font-semibold text-on-surface truncate">
-                            insweb.ing.una.py:443
-                        </span>
-                        {#if academicState.inswebReachable === true}
-                            <span class="font-code-num text-code-num text-emerald-700 dark:text-emerald-400">
-                                Online ({academicState.inswebLatencyMs ?? "--"} ms)
-                            </span>
-                        {:else if academicState.inswebReachable === false}
-                            <span class="font-code-num text-code-num text-error">
-                                Sin respuesta / Timeout
-                            </span>
-                        {:else}
-                            <span class="font-code-num text-code-num text-on-surface-variant">
-                                Verificando...
-                            </span>
-                        {/if}
-                    </div>
-                </div>
-
-                <div
-                    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md border border-outline-variant/30"
-                >
-                    <div
-                        class="h-12 w-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary shrink-0"
-                    >
-                        <span class="material-symbols-outlined text-2xl">security_update_good</span>
-                    </div>
-                    <div class="flex flex-col min-w-0">
-                        <span class="font-label-sm text-label-sm text-on-surface-variant">
-                            API Backend
-                        </span>
-                        <span class="font-body-md text-body-md font-semibold text-on-surface truncate">
-                            FastAPI /api/auth
-                        </span>
-                        {#if academicState.backendOnline === true && academicState.sqliteReady !== false}
-                            <span class="font-code-num text-code-num text-emerald-700 dark:text-emerald-400">
-                                SQLite Conectado
-                            </span>
-                        {:else if academicState.backendOnline === false}
-                            <span class="font-code-num text-code-num text-error">
-                                Desconectado
-                            </span>
-                        {:else}
-                            <span class="font-code-num text-code-num text-on-surface-variant">
-                                Verificando...
-                            </span>
-                        {/if}
-                    </div>
-                </div>
-            </div>
-        </div>
-        {/if}
     </div>
 </div>
