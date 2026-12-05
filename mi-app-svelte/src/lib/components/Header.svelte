@@ -33,21 +33,22 @@
 </script>
 
 <header
-	class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface/90 border-b border-outline-variant/30 dark:border-surface-container-high/60 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:shadow-none z-40 flex items-center justify-between px-3 sm:px-space-md lg:px-space-lg transition-all"
+	class="fixed top-0 left-0 right-0 h-16 bg-surface/90 border-b border-outline-variant/30 dark:border-surface-container-high/60 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:shadow-none z-40 flex items-center justify-between px-3 sm:px-space-md lg:px-space-lg transition-all"
 >
 	<div class="flex items-center gap-1 sm:gap-space-md">
-		<!-- Botón Hamburguesa para Móvil -->
+		<!-- Botón Hamburguesa para abrir/cerrar barra lateral retráctil -->
 		<button
 			type="button"
-			class="lg:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors cursor-pointer mr-0.5"
+			class="p-2 rounded-lg text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors cursor-pointer mr-0.5"
 			onclick={() => academicState.toggleMobileMenu()}
 			aria-label="Abrir menú de navegación"
+			title="Menú de navegación"
 		>
 			<span class="material-symbols-outlined text-2xl">menu</span>
 		</button>
 
-		<!-- Logo / Marca visible solo en móvil -->
-		<div class="lg:hidden flex items-center gap-1.5 mr-1">
+		<!-- Logo / Marca -->
+		<div class="flex items-center gap-1.5 mr-1">
 			<span class="font-headline-sm text-base font-bold text-primary dark:text-white leading-none">FIUNA</span>
 			<span class="text-[10px] uppercase font-bold text-secondary px-1.5 py-0.5 rounded bg-secondary-fixed/60 dark:bg-secondary-container/40">AI</span>
 		</div>

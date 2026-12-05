@@ -36,8 +36,8 @@
 	<!-- Barra lateral institucional -->
 	<Sidebar />
 
-	<!-- Contenedor principal con offset para el sidebar en pantallas grandes -->
-	<div class="pl-0 lg:pl-72 transition-[padding] duration-300">
+	<!-- Contenedor principal en ancho completo (barra lateral retráctil) -->
+	<div class="w-full">
 		<!-- Barra superior con usuario y estado -->
 		<Header />
 

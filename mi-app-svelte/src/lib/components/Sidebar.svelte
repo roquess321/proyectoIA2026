@@ -7,10 +7,12 @@
 	}
 </script>
 
-<!-- Backdrop / Overlay para versión móvil -->
+<svelte:window onkeydown={(e) => e.key === "Escape" && academicState.closeMobileMenu()} />
+
+<!-- Backdrop / Overlay retráctil para escritorio y móvil -->
 {#if academicState.isMobileMenuOpen}
 	<div
-		class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+		class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 transition-opacity"
 		onclick={() => academicState.closeMobileMenu()}
 		onkeydown={(e) => e.key === "Escape" && academicState.closeMobileMenu()}
 		tabindex="0"
@@ -20,9 +22,9 @@
 {/if}
 
 <aside
-	class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.06)] z-50 flex flex-col justify-between transition-transform duration-300 ease-in-out {academicState.isMobileMenuOpen
+	class="fixed left-0 top-0 h-full w-68 bg-surface-container-lowest shadow-xl z-50 flex flex-col justify-between transition-transform duration-300 ease-in-out {academicState.isMobileMenuOpen
 		? 'translate-x-0'
-		: '-translate-x-full lg:translate-x-0'}"
+		: '-translate-x-full'}"
 >
 	<div class="flex flex-col">
 		<!-- Brand / Logo -->
@@ -49,10 +51,10 @@
 				</div>
 			</div>
 
-			<!-- Botón de cerrar solo en móvil -->
+			<!-- Botón de cerrar menú -->
 			<button
 				type="button"
-				class="lg:hidden p-1.5 rounded-lg hover:bg-white/15 text-on-primary transition-colors cursor-pointer"
+				class="p-1.5 rounded-lg hover:bg-white/15 text-on-primary transition-colors cursor-pointer"
 				onclick={() => academicState.closeMobileMenu()}
 				aria-label="Cerrar menú"
 			>
@@ -60,14 +62,14 @@
 			</button>
 		</div>
 
-		<!-- Nav Links -->
+		<!-- Nav Links (solo icono + título, sin descripción) -->
 		<nav
 			class="flex flex-col gap-1 px-space-md mt-space-md overflow-y-auto flex-1"
 		>
 			{#each navItems as item (item.path)}
 				<a
 					href={item.href}
-					class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left transition-all {academicState.activeNav ===
+					class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-left transition-all {academicState.activeNav ===
 					item.path
 						? 'bg-primary-container text-white dark:bg-[#132c4d] dark:text-[#d3e4fe] font-semibold shadow-sm'
 						: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface dark:hover:bg-surface-container-high dark:hover:text-on-surface'}"
@@ -81,19 +83,7 @@
 					>
 						{item.icon}
 					</span>
-					<div class="flex flex-col">
-						<span class="font-label-md text-label-md"
-							>{item.title}</span
-						>
-						<span
-							class="font-label-sm text-label-sm {academicState.activeNav ===
-							item.path
-								? 'text-white/80 dark:text-[#b1c7f0]/80'
-								: 'opacity-80'}"
-						>
-							{item.subtitle}
-						</span>
-					</div>
+					<span class="font-label-md text-label-md">{item.title}</span>
 				</a>
 			{/each}
 		</nav>
