@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { slide } from 'svelte/transition';
 	import type { Course } from '../../types/academic';
 	import { academicState } from '../../academic-state.svelte';
 	import { goto } from '$app/navigation';
@@ -9,10 +10,12 @@
 	}
 
 	let { course, onSimulatePlan }: Props = $props();
+
+	let isExpanded = $state(false);
 </script>
 
 <div
-	class="group flex flex-col rounded-xl bg-surface-container-lowest p-space-md shadow-sm transition-all hover:shadow-md relative overflow-hidden {course.hasAlertBorder
+	class="group flex flex-col rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md relative overflow-hidden {course.hasAlertBorder
 		? 'ring-1 ring-red-500/40 dark:ring-red-400/45'
 		: course.status === 'en_curso'
 			? 'ring-1 ring-amber-500/35 dark:ring-amber-400/35'
@@ -24,88 +27,105 @@
 		<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500 dark:bg-amber-400"></div>
 	{/if}
 
-	<div
-		class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 {course.hasAlertBorder ||
+	<button
+		type="button"
+		aria-expanded={isExpanded}
+		onclick={() => (isExpanded = !isExpanded)}
+		class="w-full text-left p-space-md flex items-center justify-between gap-3 cursor-pointer hover:bg-surface-container-low/60 transition-colors {course.hasAlertBorder ||
 		course.status === 'en_curso'
-			? 'pl-2'
+			? 'pl-5'
 			: ''}"
 	>
-		<div>
-			<div class="flex items-center gap-space-xs">
-				<span
-					class="font-label-sm text-label-sm font-semibold {course.hasAlertBorder
-						? 'text-error'
-						: 'text-secondary'} font-code-num uppercase"
-				>
-					{course.code}
-				</span>
-				<span class="text-outline-variant">•</span>
-				<span class="font-label-sm text-label-sm text-on-surface-variant">
-					{course.professor}
-				</span>
+		<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 flex-1 min-w-0">
+			<div class="min-w-0">
+				<div class="flex items-center gap-space-xs">
+					<span
+						class="font-label-sm text-label-sm font-semibold {course.hasAlertBorder
+							? 'text-error'
+							: 'text-secondary'} font-code-num uppercase"
+					>
+						{course.code}
+					</span>
+					<span class="text-outline-variant">•</span>
+					<span class="font-label-sm text-label-sm text-on-surface-variant truncate">
+						{course.professor}
+					</span>
+				</div>
+				<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5 truncate">
+					{course.name}
+				</h3>
 			</div>
-			<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
-				{course.name}
-			</h3>
+
+			<!-- Status badge -->
+			{#if course.statusBadge.type === 'error'}
+				<span
+					class="inline-flex items-center gap-1.5 rounded bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-300/70 dark:border-red-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center shrink-0"
+				>
+					{#if course.statusBadge.icon}
+						<span class="material-symbols-outlined text-xs">{course.statusBadge.icon}</span>
+					{/if}
+					{course.statusBadge.text}
+				</span>
+			{:else if course.status === 'en_curso'}
+				<span
+					class="inline-flex items-center gap-1.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center shrink-0"
+				>
+					{#if course.statusBadge.dot}
+						<span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
+					{/if}
+					{course.statusBadge.text}
+				</span>
+			{:else if course.statusBadge.type === 'highest'}
+				<span
+					class="inline-flex items-center gap-1.5 rounded bg-surface-container-highest px-2.5 py-1 font-label-sm text-label-sm font-semibold text-primary self-start sm:self-center shrink-0"
+				>
+					{#if course.statusBadge.icon}
+						<span class="material-symbols-outlined text-xs text-secondary">
+							{course.statusBadge.icon}
+						</span>
+					{/if}
+					{course.statusBadge.text}
+				</span>
+			{:else if course.statusBadge.type === 'secondary'}
+				<span
+					class="inline-flex items-center gap-1.5 rounded bg-surface-container-low px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-secondary-container self-start sm:self-center shrink-0"
+				>
+					{#if course.statusBadge.dot}
+						<span class="h-2 w-2 rounded-full bg-secondary"></span>
+					{/if}
+					{course.statusBadge.text}
+				</span>
+			{:else}
+				<span
+					class="inline-flex items-center gap-1.5 rounded bg-surface-container-high px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-surface self-start sm:self-center shrink-0"
+				>
+					{#if course.statusBadge.dot}
+						<span class="h-2 w-2 rounded-full bg-secondary"></span>
+					{/if}
+					{course.statusBadge.text}
+				</span>
+			{/if}
 		</div>
 
-		<!-- Status badge -->
-		{#if course.statusBadge.type === 'error'}
-			<span
-				class="inline-flex items-center gap-1.5 rounded bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-300/70 dark:border-red-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center"
-			>
-				{#if course.statusBadge.icon}
-					<span class="material-symbols-outlined text-xs">{course.statusBadge.icon}</span>
-				{/if}
-				{course.statusBadge.text}
+		<span
+			class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-on-surface shrink-0 transition-colors"
+			title={isExpanded ? 'Comprimir materia' : 'Expandir materia'}
+		>
+			<span class="material-symbols-outlined text-xl">
+				{isExpanded ? 'expand_less' : 'expand_more'}
 			</span>
-		{:else if course.status === 'en_curso'}
-			<span
-				class="inline-flex items-center gap-1.5 rounded bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/40 px-2.5 py-1 font-label-sm text-label-sm font-semibold self-start sm:self-center"
-			>
-				{#if course.statusBadge.dot}
-					<span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
-				{/if}
-				{course.statusBadge.text}
-			</span>
-		{:else if course.statusBadge.type === 'highest'}
-			<span
-				class="inline-flex items-center gap-1.5 rounded bg-surface-container-highest px-2.5 py-1 font-label-sm text-label-sm font-semibold text-primary self-start sm:self-center"
-			>
-				{#if course.statusBadge.icon}
-					<span class="material-symbols-outlined text-xs text-secondary">
-						{course.statusBadge.icon}
-					</span>
-				{/if}
-				{course.statusBadge.text}
-			</span>
-		{:else if course.statusBadge.type === 'secondary'}
-			<span
-				class="inline-flex items-center gap-1.5 rounded bg-surface-container-low px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-secondary-container self-start sm:self-center"
-			>
-				{#if course.statusBadge.dot}
-					<span class="h-2 w-2 rounded-full bg-secondary"></span>
-				{/if}
-				{course.statusBadge.text}
-			</span>
-		{:else}
-			<span
-				class="inline-flex items-center gap-1.5 rounded bg-surface-container-high px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-surface self-start sm:self-center"
-			>
-				{#if course.statusBadge.dot}
-					<span class="h-2 w-2 rounded-full bg-secondary"></span>
-				{/if}
-				{course.statusBadge.text}
-			</span>
-		{/if}
-	</div>
+		</span>
+	</button>
 
-	<!-- Grades grid -->
-	<div
-		class="mt-space-md grid grid-cols-2 sm:grid-cols-4 gap-space-sm bg-surface-container-low p-space-sm rounded-lg {course.hasAlertBorder
-			? 'pl-3'
-			: ''}"
-	>
+	{#if isExpanded}
+		<div transition:slide={{ duration: 180 }} class="px-space-md pb-space-md pt-0">
+			<!-- Grades grid -->
+			<div
+				class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm bg-surface-container-low p-space-sm rounded-lg {course.hasAlertBorder ||
+				course.status === 'en_curso'
+					? 'pl-3'
+					: ''}"
+			>
 		{#each course.grades as grade, idx}
 			<div class="flex flex-col">
 				<span class="font-label-sm text-label-sm text-on-surface-variant">{grade.label}</span>
@@ -189,4 +209,6 @@
 			{course.accumulatedScore}
 		</span>
 	</div>
+		</div>
+	{/if}
 </div>
