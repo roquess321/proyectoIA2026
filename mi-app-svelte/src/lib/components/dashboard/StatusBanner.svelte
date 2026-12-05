@@ -127,7 +127,7 @@
 		<div class="flex items-center gap-2 sm:gap-space-sm w-full sm:w-auto self-start lg:self-center">
 			<button
 				type="button"
-				class="flex-1 sm:flex-none flex items-center justify-center gap-space-xs rounded bg-primary-container px-space-md py-2.5 sm:py-space-sm text-on-primary font-label-md text-label-md font-semibold transition-all hover:bg-primary shadow-sm active:scale-98"
+				class="flex-1 sm:flex-none flex items-center justify-center gap-space-xs rounded bg-primary-container px-space-md py-2.5 sm:py-space-sm text-on-primary font-label-md text-label-md font-semibold transition-all hover:opacity-90 shadow-sm active:scale-98 cursor-pointer"
 				onclick={() => {
 					if (onSimulate) {
 						onSimulate();
